@@ -49,8 +49,8 @@ public final class Archive {
                     q.append(" AND title:(").append(query.trim().replace("(", " ").replace(")", " ")).append(")");
                 }
                 String url = "https://archive.org/advancedsearch.php?q=" + URLEncoder.encode(q.toString(), "UTF-8")
-                        + "&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year"
-                        + "&sort%5B%5D=" + URLEncoder.encode("downloads desc", "UTF-8")
+                        + "&fl=identifier,title,year"
+                        + "&sort=" + URLEncoder.encode("downloads desc", "UTF-8")
                         + "&rows=" + PAGE_SIZE + "&page=" + page + "&output=json";
                 JSONObject json = new JSONObject(new String(get(url), "UTF-8"));
                 JSONArray docs = json.getJSONObject("response").getJSONArray("docs");
