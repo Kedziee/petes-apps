@@ -1,4 +1,4 @@
-name: Build APK
+name: Build all apps
 
 on:
   push:
@@ -7,6 +7,12 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -20,20 +26,40 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build debug APK
-        run: gradle assembleDebug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ForceLandscape-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
-      - name: Publish APK to the apk branch
+
+      - name: Build every app in apps/
         run: |
-          mkdir out
-          cp app/build/outputs/apk/debug/app-debug.apk out/ForceLandscape.apk
-          cd out
+          set -e
+          mkdir -p site
+          for d in apps/*/; do
+            id=$(basename "$d")
+            echo "::group::Building $id"
+            gradle -p "$d" assembleDebug
+            cp "$d/app/build/outputs/apk/debug/app-debug.apk" "site/$id.apk"
+            echo "::endgroup::"
+          done
+          python3 scripts/build_site.py
+
+      - name: Publish APKs and page to the apk branch
+        run: |
+          cd site
           git init -q -b apk
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add ForceLandscape.apk
-          git commit -qm "APK built from ${GITHUB_SHA::7}"
+          git add -A
+          git commit -qm "Build ${GITHUB_RUN_NUMBER} from ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" apk
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

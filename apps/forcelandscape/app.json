@@ -1,0 +1,5 @@
+{
+  "name": "Force Landscape",
+  "description": "Forces landscape rotation system-wide (great for Phone Link mirroring). Quick Settings tile included.",
+  "platforms": ["phone"]
+}
