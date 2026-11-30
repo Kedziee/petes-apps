@@ -11,6 +11,14 @@ public final class CamStore {
 
     public static final String DEFAULT_CAMS =
             "# One cam per line:  Name | EarthCam page URL\n"
+            + "# With more than one line, it switches cams on the timer below.\n"
+            + "Skydeck Chicago | https://www.earthcam.com/usa/illinois/chicago/skydeck/?cam=chicagoskydeck\n"
+            + "Skydeck Chicago - North View | https://www.earthcam.com/usa/illinois/chicago/skydeck/?cam=chicagoskydeck2\n"
+            + "Skydeck Chicago - West View | https://www.earthcam.com/usa/illinois/chicago/skydeck/?cam=chicagoskydeck3\n";
+
+    /** Default from the first version; saved copies of it get upgraded to the new default. */
+    private static final String OLD_DEFAULT_CAMS =
+            "# One cam per line:  Name | EarthCam page URL\n"
             + "# Add more lines to rotate between cams.\n"
             + "Skydeck Chicago - North View | https://www.earthcam.com/usa/illinois/chicago/skydeck/?cam=chicagoskydeck2\n";
 
@@ -26,7 +34,10 @@ public final class CamStore {
         p = c.getSharedPreferences("cams", Context.MODE_PRIVATE);
     }
 
-    public String camText() { return p.getString("cams", DEFAULT_CAMS); }
+    public String camText() {
+        String saved = p.getString("cams", DEFAULT_CAMS);
+        return saved.trim().equals(OLD_DEFAULT_CAMS.trim()) ? DEFAULT_CAMS : saved;
+    }
     public int rotateMinutes() { return p.getInt("rotate", 10); }
     public boolean shuffle() { return p.getBoolean("shuffle", false); }
     public boolean crop() { return p.getBoolean("crop", true); }

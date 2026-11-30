@@ -1,5 +1,5 @@
 {
   "name": "EarthCam Live",
-  "description": "Live EarthCam screensaver for Android TV / Shield (Skydeck Chicago North View). Open the app for Watch now and cam settings.",
+  "description": "Live EarthCam screensaver for Android TV / Shield (rotates the 3 Skydeck Chicago cams every 10 min). Open the app for Watch now and cam settings.",
   "platforms": ["tv"]
 }
