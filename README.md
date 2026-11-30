@@ -17,3 +17,4 @@ scripts/build_site.py     generates the app list page
 | id | name |
 |----|------|
 | forcelandscape | Force Landscape |
+| earthcamdream | EarthCam Live |

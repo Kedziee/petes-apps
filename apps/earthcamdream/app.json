@@ -1,0 +1,5 @@
+{
+  "name": "EarthCam Live",
+  "description": "Live EarthCam screensaver for Android TV / Shield (Skydeck Chicago North View). Open the app for Watch now and cam settings.",
+  "platforms": ["tv"]
+}
