@@ -1,0 +1,24 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNumber = Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
+
+android {
+    namespace 'com.pete.retroarcade'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.pete.retroarcade"
+        minSdk 22
+        targetSdk 35
+        versionCode runNumber
+        versionName "1.0." + runNumber
+    }
+
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

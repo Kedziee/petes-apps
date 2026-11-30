@@ -18,3 +18,4 @@ scripts/build_site.py     generates the app list page
 |----|------|
 | forcelandscape | Force Landscape |
 | earthcamdream | EarthCam Live |
+| retroarcade | Retro Arcade |
