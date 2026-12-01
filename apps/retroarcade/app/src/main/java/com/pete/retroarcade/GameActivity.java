@@ -11,6 +11,7 @@ import android.os.SystemClock;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.InputDevice;
+import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
@@ -23,9 +24,13 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 /**
- * Runs an Internet Archive game in a WebView (archive.org/embed/ID) and translates
- * controller / remote buttons into the keyboard keys the Archive's MAME/DOSBox emulators expect.
+ * Runs an Internet Archive game (archive.org/embed/ID) in a WebView and turns up to two
+ * controllers into the keyboard keys MAME uses for Player 1 and Player 2.
  */
 public class GameActivity extends Activity {
 
@@ -33,13 +38,58 @@ public class GameActivity extends Activity {
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
             + "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
 
+    // Button slots
+    private static final int UP = 0, DOWN = 1, LEFT = 2, RIGHT = 3, B1 = 4, B2 = 5, B3 = 6, B4 = 7,
+            B5 = 8, B6 = 9, START = 10, COIN = 11;
+
+    /** [player][slot] = {android keycode, linux scancode}. MAME default keyboard layout. */
+    private static final int[][][] KEYS = {
+            { // Player 1: arrows, LCtrl LAlt Space LShift Z X, 1 = start, 5 = coin
+                    {KeyEvent.KEYCODE_DPAD_UP, 103}, {KeyEvent.KEYCODE_DPAD_DOWN, 108},
+                    {KeyEvent.KEYCODE_DPAD_LEFT, 105}, {KeyEvent.KEYCODE_DPAD_RIGHT, 106},
+                    {KeyEvent.KEYCODE_CTRL_LEFT, 29}, {KeyEvent.KEYCODE_ALT_LEFT, 56},
+                    {KeyEvent.KEYCODE_SPACE, 57}, {KeyEvent.KEYCODE_SHIFT_LEFT, 42},
+                    {KeyEvent.KEYCODE_Z, 44}, {KeyEvent.KEYCODE_X, 45},
+                    {KeyEvent.KEYCODE_1, 2}, {KeyEvent.KEYCODE_5, 6}},
+            { // Player 2: R F D G, A S Q W I K, 2 = start, 6 = coin
+                    {KeyEvent.KEYCODE_R, 19}, {KeyEvent.KEYCODE_F, 33},
+                    {KeyEvent.KEYCODE_D, 32}, {KeyEvent.KEYCODE_G, 34},
+                    {KeyEvent.KEYCODE_A, 30}, {KeyEvent.KEYCODE_S, 31},
+                    {KeyEvent.KEYCODE_Q, 16}, {KeyEvent.KEYCODE_W, 17},
+                    {KeyEvent.KEYCODE_I, 23}, {KeyEvent.KEYCODE_K, 37},
+                    {KeyEvent.KEYCODE_2, 3}, {KeyEvent.KEYCODE_6, 7}},
+    };
+    private static final int[] ENTER = {KeyEvent.KEYCODE_ENTER, 28};
+    private static final int[] ESC_SAFE_TAB = {KeyEvent.KEYCODE_TAB, 15};
+
+    /** Fixes layout (full-screen centered canvas, hides the page's skip link), unmutes audio, focuses the game. */
+    private static final String FIX_JS = "(function(){"
+            + "var st=document.getElementById('__pete');"
+            + "if(!st){st=document.createElement('style');st.id='__pete';"
+            + "st.textContent='a[href=\"#maincontent\"],a[href=\"#main-content\"]{display:none!important}'"
+            + "+'html,body{margin:0!important;padding:0!important;background:#000!important;overflow:hidden!important}'"
+            + "+'canvas{position:fixed!important;left:0!important;top:0!important;right:0!important;bottom:0!important;'"
+            + "+'width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;'"
+            + "+'margin:0!important;object-fit:contain!important;z-index:2147483646!important;background:#000!important;outline:none!important}';"
+            + "(document.head||document.documentElement).appendChild(st);}"
+            + "if(!window.__peteAudio){window.__peteAudio=1;window.__acs=[];"
+            + " ['AudioContext','webkitAudioContext'].forEach(function(n){var O=window[n];if(!O)return;"
+            + "  var W=function(a){var c=(a===undefined)?new O():new O(a);window.__acs.push(c);return c;};"
+            + "  W.prototype=O.prototype;try{Object.setPrototypeOf(W,O);}catch(e){}window[n]=W;});}"
+            + "(window.__acs||[]).forEach(function(c){try{if(c.state!=='running')c.resume();}catch(e){}});"
+            + "var a=document.activeElement;if(a&&a.tagName==='A'){try{a.blur();}catch(e){}}"
+            + "var c=document.querySelector('canvas');"
+            + "if(c){if(!c.hasAttribute('tabindex'))c.setAttribute('tabindex','-1');"
+            + " if(document.activeElement!==c){try{c.focus({preventScroll:true});}catch(e){}}}"
+            + "window.scrollTo(0,0);"
+            + "return c?'GAME':'MENU';})()";
+
     private final Handler main = new Handler(Looper.getMainLooper());
     private WebView web;
     private TextView help;
     private long lastBack = 0;
-
-    // Analog stick -> arrow keys state
-    private int stickX = 0, stickY = 0;
+    private final int[][] stick = new int[2][2]; // [player][x,y]
+    private final int[] lastPlayerToast = {0};
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -61,24 +111,26 @@ public class GameActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setUserAgentString(DESKTOP_UA);
-        s.setUseWideViewPort(true);
-        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(false);
+        s.setLoadWithOverviewMode(false);
+        s.setSupportZoom(false);
+        web.setVerticalScrollBarEnabled(false);
+        web.setHorizontalScrollBarEnabled(false);
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
-                // The Archive shows a "click to start" screen; press it for the user.
-                main.postDelayed(GameActivity.this::tapCenter, 2500);
-                main.postDelayed(GameActivity.this::tapCenter, 6000);
+                fixPage();
+                // The Archive shows a "Click to Begin" button in the middle; press it for the user.
+                main.postDelayed(GameActivity.this::tapCenter, 2000);
             }
         });
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
 
         help = new TextView(this);
         help.setText((title == null ? "" : title + "\n")
-                + "A / OK = button 1   B = button 2   X = button 3   Y = button 4\n"
-                + "START or ▶❚❚ = start   SELECT or ◀◀ = insert coin   L1 / R1 = Z / X\n"
-                + "R3 or MENU = click/start game   L2 = Enter   Back twice = exit");
+                + "A B X Y LB RB = buttons 1–6     ☰ Menu = start     ⧉ View = insert coin\n"
+                + "Second controller = Player 2     Right stick click = restart click     Xbox button or Back twice = exit");
         help.setTextColor(Color.WHITE);
         help.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
         help.setLineSpacing(0, 1.2f);
@@ -92,12 +144,25 @@ public class GameActivity extends Activity {
         FrameLayout.LayoutParams hp = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         hp.bottomMargin = dp(28);
         root.addView(help, hp);
-        main.postDelayed(() -> help.setVisibility(View.GONE), 9000);
+        main.postDelayed(() -> help.setVisibility(View.GONE), 10000);
 
         setContentView(root);
         hideSystemUi();
         web.loadUrl("https://archive.org/embed/" + id);
         web.requestFocus();
+        main.postDelayed(fixLoop, 3000);
+    }
+
+    /** Re-applies the page fixes every couple of seconds (the emulator rebuilds its canvas and audio). */
+    private final Runnable fixLoop = new Runnable() {
+        @Override public void run() {
+            fixPage();
+            main.postDelayed(this, 2000);
+        }
+    };
+
+    private void fixPage() {
+        if (web != null) web.evaluateJavascript(FIX_JS, null);
     }
 
     private void hideSystemUi() {
@@ -106,7 +171,6 @@ public class GameActivity extends Activity {
                         | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
     }
 
-    /** Synthetic tap in the middle of the game, to start it and give the emulator keyboard focus. */
     private void tapCenter() {
         if (web == null) return;
         float x = web.getWidth() / 2f, y = web.getHeight() / 2f;
@@ -120,31 +184,64 @@ public class GameActivity extends Activity {
         down.recycle();
         up.recycle();
         web.requestFocus();
+        main.postDelayed(this::fixPage, 300);
     }
 
-    /** Controller / remote key -> keyboard key the emulator understands (MAME defaults). 0 = not mapped. */
-    private static int map(int code) {
+    // ---------- Players ----------
+
+    private static boolean isGamepad(InputDevice d) {
+        if (d == null || d.isVirtual()) return false;
+        int s = d.getSources();
+        return (s & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD
+                || (s & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK;
+    }
+
+    /** 0 = Player 1, 1 = Player 2. Gamepads are ordered by Android's controller number. Remotes = Player 1. */
+    private int playerFor(int deviceId) {
+        InputDevice dev = InputDevice.getDevice(deviceId);
+        if (!isGamepad(dev)) return 0;
+        List<int[]> pads = new ArrayList<>(); // {controllerNumber (0 => last), deviceId}
+        for (int id : InputDevice.getDeviceIds()) {
+            InputDevice d = InputDevice.getDevice(id);
+            if (!isGamepad(d)) continue;
+            int n = d.getControllerNumber();
+            pads.add(new int[]{n == 0 ? Integer.MAX_VALUE : n, id});
+        }
+        Collections.sort(pads, (a, b) -> a[0] != b[0] ? Integer.compare(a[0], b[0]) : Integer.compare(a[1], b[1]));
+        for (int i = 0; i < pads.size(); i++) {
+            if (pads.get(i)[1] == deviceId) {
+                int p = Math.min(i, 1);
+                if (p == 1 && lastPlayerToast[0] == 0) {
+                    lastPlayerToast[0] = 1;
+                    Toast.makeText(this, "Player 2 controller ready", Toast.LENGTH_SHORT).show();
+                }
+                return p;
+            }
+        }
+        return 0;
+    }
+
+    /** Controller / remote key -> button slot, or -1. */
+    private static int slotFor(int code) {
         switch (code) {
-            case KeyEvent.KEYCODE_DPAD_UP: return KeyEvent.KEYCODE_DPAD_UP;
-            case KeyEvent.KEYCODE_DPAD_DOWN: return KeyEvent.KEYCODE_DPAD_DOWN;
-            case KeyEvent.KEYCODE_DPAD_LEFT: return KeyEvent.KEYCODE_DPAD_LEFT;
-            case KeyEvent.KEYCODE_DPAD_RIGHT: return KeyEvent.KEYCODE_DPAD_RIGHT;
+            case KeyEvent.KEYCODE_DPAD_UP: return UP;
+            case KeyEvent.KEYCODE_DPAD_DOWN: return DOWN;
+            case KeyEvent.KEYCODE_DPAD_LEFT: return LEFT;
+            case KeyEvent.KEYCODE_DPAD_RIGHT: return RIGHT;
             case KeyEvent.KEYCODE_BUTTON_A:
-            case KeyEvent.KEYCODE_DPAD_CENTER: return KeyEvent.KEYCODE_CTRL_LEFT;
+            case KeyEvent.KEYCODE_DPAD_CENTER: return B1;
             case KeyEvent.KEYCODE_BUTTON_B:
-            case KeyEvent.KEYCODE_MEDIA_FAST_FORWARD: return KeyEvent.KEYCODE_ALT_LEFT;
-            case KeyEvent.KEYCODE_BUTTON_X: return KeyEvent.KEYCODE_SPACE;
-            case KeyEvent.KEYCODE_BUTTON_Y: return KeyEvent.KEYCODE_SHIFT_LEFT;
-            case KeyEvent.KEYCODE_BUTTON_L1: return KeyEvent.KEYCODE_Z;
-            case KeyEvent.KEYCODE_BUTTON_R1: return KeyEvent.KEYCODE_X;
+            case KeyEvent.KEYCODE_MEDIA_FAST_FORWARD: return B2;
+            case KeyEvent.KEYCODE_BUTTON_X: return B3;
+            case KeyEvent.KEYCODE_BUTTON_Y: return B4;
+            case KeyEvent.KEYCODE_BUTTON_L1: return B5;
+            case KeyEvent.KEYCODE_BUTTON_R1: return B6;
             case KeyEvent.KEYCODE_BUTTON_START:
             case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE:
-            case KeyEvent.KEYCODE_MEDIA_PLAY: return KeyEvent.KEYCODE_1;
+            case KeyEvent.KEYCODE_MEDIA_PLAY: return START;
             case KeyEvent.KEYCODE_BUTTON_SELECT:
-            case KeyEvent.KEYCODE_MEDIA_REWIND: return KeyEvent.KEYCODE_5;
-            case KeyEvent.KEYCODE_BUTTON_L2: return KeyEvent.KEYCODE_ENTER;
-            case KeyEvent.KEYCODE_BUTTON_R2: return KeyEvent.KEYCODE_2;
-            default: return 0;
+            case KeyEvent.KEYCODE_MEDIA_REWIND: return COIN;
+            default: return -1;
         }
     }
 
@@ -157,54 +254,69 @@ public class GameActivity extends Activity {
         }
     }
 
-    private void sendKey(int action, int code) {
+    /** Sends a real-looking keyboard key (with hardware scancode, so the page gets KeyboardEvent.code). */
+    private void sendKey(int action, int[] key) {
+        if (web == null) return;
         long t = SystemClock.uptimeMillis();
-        web.dispatchKeyEvent(new KeyEvent(t, t, action, code, 0, metaFor(code)));
+        KeyEvent k = new KeyEvent(t, t, action, key[0], 0, action == KeyEvent.ACTION_DOWN ? metaFor(key[0]) : 0,
+                KeyCharacterMap.VIRTUAL_KEYBOARD, key[1],
+                KeyEvent.FLAG_FROM_SYSTEM, InputDevice.SOURCE_KEYBOARD);
+        web.dispatchKeyEvent(k);
     }
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         int code = e.getKeyCode();
+        int action = e.getAction();
 
         if (code == KeyEvent.KEYCODE_BACK) {
-            if (e.getAction() == KeyEvent.ACTION_UP) {
+            if (action == KeyEvent.ACTION_UP) {
                 long now = SystemClock.elapsedRealtime();
-                if (now - lastBack < 2000) {
-                    finish();
-                } else {
+                if (now - lastBack < 2000) finish();
+                else {
                     lastBack = now;
                     Toast.makeText(this, "Press Back again to exit", Toast.LENGTH_SHORT).show();
                 }
             }
             return true;
         }
-
+        if (code == KeyEvent.KEYCODE_BUTTON_MODE) { // Xbox / guide button
+            if (action == KeyEvent.ACTION_UP) finish();
+            return true;
+        }
         if (code == KeyEvent.KEYCODE_MENU || code == KeyEvent.KEYCODE_BUTTON_THUMBR) {
-            if (e.getAction() == KeyEvent.ACTION_UP) tapCenter();
+            if (action == KeyEvent.ACTION_UP) tapCenter();
             return true;
         }
-
         if (code == KeyEvent.KEYCODE_BUTTON_THUMBL) {
-            if (e.getAction() == KeyEvent.ACTION_UP) {
+            if (action == KeyEvent.ACTION_UP)
                 help.setVisibility(help.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
-            }
+            return true;
+        }
+        if (code == KeyEvent.KEYCODE_BUTTON_L2) {
+            if (e.getRepeatCount() == 0) sendKey(action, ENTER);
+            return true;
+        }
+        if (code == KeyEvent.KEYCODE_BUTTON_R2) {
+            if (e.getRepeatCount() == 0) sendKey(action, ESC_SAFE_TAB);
             return true;
         }
 
-        int mapped = map(code);
-        if (mapped != 0) {
-            if (e.getRepeatCount() > 0) return true; // emulator handles held keys itself
-            sendKey(e.getAction(), mapped);
+        int slot = slotFor(code);
+        if (slot >= 0) {
+            if (e.getRepeatCount() > 0) return true; // MAME handles held keys itself
+            sendKey(action, KEYS[playerFor(e.getDeviceId())][slot]);
             return true;
         }
         return super.dispatchKeyEvent(e);
     }
 
-    /** Left analog stick and hat switch -> arrow keys. */
+    /** Left stick + d-pad hat -> that player's directions. */
     @Override
     public boolean onGenericMotionEvent(MotionEvent ev) {
         if ((ev.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK
                 && ev.getAction() == MotionEvent.ACTION_MOVE) {
+            int p = playerFor(ev.getDeviceId());
             float x = ev.getAxisValue(MotionEvent.AXIS_X);
             float y = ev.getAxisValue(MotionEvent.AXIS_Y);
             float hx = ev.getAxisValue(MotionEvent.AXIS_HAT_X);
@@ -213,15 +325,16 @@ public class GameActivity extends Activity {
             if (Math.abs(hy) > Math.abs(y)) y = hy;
             int nx = x > 0.5f ? 1 : (x < -0.5f ? -1 : 0);
             int ny = y > 0.5f ? 1 : (y < -0.5f ? -1 : 0);
-            if (nx != stickX) {
-                if (stickX != 0) sendKey(KeyEvent.ACTION_UP, stickX > 0 ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT);
-                if (nx != 0) sendKey(KeyEvent.ACTION_DOWN, nx > 0 ? KeyEvent.KEYCODE_DPAD_RIGHT : KeyEvent.KEYCODE_DPAD_LEFT);
-                stickX = nx;
+            int[][] k = KEYS[p];
+            if (nx != stick[p][0]) {
+                if (stick[p][0] != 0) sendKey(KeyEvent.ACTION_UP, stick[p][0] > 0 ? k[RIGHT] : k[LEFT]);
+                if (nx != 0) sendKey(KeyEvent.ACTION_DOWN, nx > 0 ? k[RIGHT] : k[LEFT]);
+                stick[p][0] = nx;
             }
-            if (ny != stickY) {
-                if (stickY != 0) sendKey(KeyEvent.ACTION_UP, stickY > 0 ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP);
-                if (ny != 0) sendKey(KeyEvent.ACTION_DOWN, ny > 0 ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP);
-                stickY = ny;
+            if (ny != stick[p][1]) {
+                if (stick[p][1] != 0) sendKey(KeyEvent.ACTION_UP, stick[p][1] > 0 ? k[DOWN] : k[UP]);
+                if (ny != 0) sendKey(KeyEvent.ACTION_DOWN, ny > 0 ? k[DOWN] : k[UP]);
+                stick[p][1] = ny;
             }
             return true;
         }
