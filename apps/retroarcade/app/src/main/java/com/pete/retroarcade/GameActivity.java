@@ -16,6 +16,7 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.CookieManager;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -76,9 +77,17 @@ public class GameActivity extends Activity {
             + " ['AudioContext','webkitAudioContext'].forEach(function(n){var O=window[n];if(!O)return;"
             + "  var W=function(a){var c=(a===undefined)?new O():new O(a);window.__acs.push(c);return c;};"
             + "  W.prototype=O.prototype;try{Object.setPrototypeOf(W,O);}catch(e){}window[n]=W;});}"
+            + "try{var M=window.Module;if(M&&M.cwrap&&document.querySelector('canvas')){M.cwrap('SDL_PauseAudio','',['number'])(0);}}catch(e){}"
             + "(window.__acs||[]).forEach(function(c){try{if(c.state!=='running')c.resume();}catch(e){}});"
             + "var a=document.activeElement;if(a&&a.tagName==='A'){try{a.blur();}catch(e){}}"
+            + "try{if(document.cookie.indexOf('unmute=1')<0)document.cookie='unmute=1; path=/; max-age=31536000';}catch(e){}"
             + "var c=document.querySelector('canvas');"
+            // position:fixed is relative to any ancestor with a transform/filter (the Archive centers its
+            // player box with one), which pushed the game down. Strip those so the canvas fills the screen.
+            + "if(c){var n=c;while(n&&n.style){['transform','filter','perspective','backdrop-filter'].forEach(function(k){n.style.setProperty(k,'none','important');});"
+            + " n.style.setProperty('will-change','auto','important');n.style.setProperty('contain','none','important');n=n.parentElement;}"
+            + " var s=c.style;s.setProperty('position','fixed','important');s.setProperty('left','0','important');s.setProperty('top','0','important');"
+            + " s.setProperty('width','100vw','important');s.setProperty('height','100vh','important');s.setProperty('margin','0','important');}"
             + "if(c){if(!c.hasAttribute('tabindex'))c.setAttribute('tabindex','-1');"
             + " if(document.activeElement!==c){try{c.focus({preventScroll:true});}catch(e){}}}"
             + "window.scrollTo(0,0);"
@@ -148,6 +157,11 @@ public class GameActivity extends Activity {
 
         setContentView(root);
         hideSystemUi();
+        // The Archive's emulator starts muted (SDL audio paused) unless this cookie is set.
+        CookieManager cm = CookieManager.getInstance();
+        cm.setAcceptCookie(true);
+        cm.setCookie("https://archive.org", "unmute=1; path=/; max-age=31536000");
+        cm.flush();
         web.loadUrl("https://archive.org/embed/" + id);
         web.requestFocus();
         main.postDelayed(fixLoop, 3000);
