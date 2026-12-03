@@ -25,9 +25,6 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 /**
  * Runs an Internet Archive game (archive.org/embed/ID) in a WebView and turns up to two
@@ -98,7 +95,6 @@ public class GameActivity extends Activity {
     private TextView help;
     private long lastBack = 0;
     private final int[][] stick = new int[2][2]; // [player][x,y]
-    private final int[] lastPlayerToast = {0};
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -203,36 +199,38 @@ public class GameActivity extends Activity {
 
     // ---------- Players ----------
 
-    private static boolean isGamepad(InputDevice d) {
+    /** A real controller: has a gamepad A button and a left stick. Remotes (even ones that call themselves gamepads) don't. */
+    private static boolean isRealPad(InputDevice d) {
         if (d == null || d.isVirtual()) return false;
         int s = d.getSources();
-        return (s & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD
+        boolean pad = (s & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD
                 || (s & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK;
+        if (!pad) return false;
+        boolean hasA = d.hasKeys(KeyEvent.KEYCODE_BUTTON_A)[0];
+        boolean hasStick = d.getMotionRange(MotionEvent.AXIS_X) != null;
+        return hasA && hasStick;
     }
 
-    /** 0 = Player 1, 1 = Player 2. Gamepads are ordered by Android's controller number. Remotes = Player 1. */
+    private final java.util.HashMap<Integer, Integer> padPlayer = new java.util.HashMap<>(); // deviceId -> player
+
+    /**
+     * 0 = Player 1, 1 = Player 2. The first controller that presses anything is Player 1, the next one is
+     * Player 2. Remotes and anything that isn't a real controller always count as Player 1.
+     */
     private int playerFor(int deviceId) {
+        Integer known = padPlayer.get(deviceId);
+        if (known != null) return known;
         InputDevice dev = InputDevice.getDevice(deviceId);
-        if (!isGamepad(dev)) return 0;
-        List<int[]> pads = new ArrayList<>(); // {controllerNumber (0 => last), deviceId}
-        for (int id : InputDevice.getDeviceIds()) {
-            InputDevice d = InputDevice.getDevice(id);
-            if (!isGamepad(d)) continue;
-            int n = d.getControllerNumber();
-            pads.add(new int[]{n == 0 ? Integer.MAX_VALUE : n, id});
-        }
-        Collections.sort(pads, (a, b) -> a[0] != b[0] ? Integer.compare(a[0], b[0]) : Integer.compare(a[1], b[1]));
-        for (int i = 0; i < pads.size(); i++) {
-            if (pads.get(i)[1] == deviceId) {
-                int p = Math.min(i, 1);
-                if (p == 1 && lastPlayerToast[0] == 0) {
-                    lastPlayerToast[0] = 1;
-                    Toast.makeText(this, "Player 2 controller ready", Toast.LENGTH_SHORT).show();
-                }
-                return p;
-            }
-        }
-        return 0;
+        if (!isRealPad(dev)) return 0;
+        // Forget controllers that have disconnected.
+        java.util.Iterator<Integer> it = padPlayer.keySet().iterator();
+        while (it.hasNext()) if (InputDevice.getDevice(it.next()) == null) it.remove();
+        boolean p1Taken = padPlayer.containsValue(0);
+        int p = p1Taken ? 1 : 0;
+        if (padPlayer.containsValue(0) && padPlayer.containsValue(1)) p = 0; // 3rd+ pad shares Player 1
+        padPlayer.put(deviceId, p);
+        Toast.makeText(this, "Player " + (p + 1) + " controller ready", Toast.LENGTH_SHORT).show();
+        return p;
     }
 
     /** Controller / remote key -> button slot, or -1. */
@@ -327,7 +325,7 @@ public class GameActivity extends Activity {
 
     /** Left stick + d-pad hat -> that player's directions. */
     @Override
-    public boolean onGenericMotionEvent(MotionEvent ev) {
+    public boolean dispatchGenericMotionEvent(MotionEvent ev) {
         if ((ev.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK
                 && ev.getAction() == MotionEvent.ACTION_MOVE) {
             int p = playerFor(ev.getDeviceId());
@@ -352,7 +350,7 @@ public class GameActivity extends Activity {
             }
             return true;
         }
-        return super.onGenericMotionEvent(ev);
+        return super.dispatchGenericMotionEvent(ev);
     }
 
     @Override
