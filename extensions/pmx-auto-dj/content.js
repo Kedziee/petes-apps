@@ -1,4 +1,4 @@
-// PMX Auto-DJ v0.5.1 — live beat-matched mixing of YouTube tracks.
+// PMX Auto-DJ v0.5.2 — live beat-matched mixing of YouTube tracks.
 // Two hidden-ish "decks" are same-origin YouTube watch pages in iframes.
 // Their <video> elements are routed through one Web Audio graph in this tab,
 // so we can analyse the kicks, beat-match, phase-lock and crossfade.
@@ -1365,7 +1365,7 @@
 
     const panel = el('div', { class: 'p' },
       el('div', { class: 'hd' },
-        el('span', { class: 'logo', text: 'PMX' }), el('span', { text: 'Auto-DJ' }), el('span', { class: 'sp' }),
+        el('span', { class: 'logo', text: 'PMX' }), el('span', { text: 'Auto-DJ' }), el('span', { style: 'color:#777;font-size:11px', text: HAS_CHROME ? 'v' + chrome.runtime.getManifest().version : '' }), el('span', { class: 'sp' }),
         el('button', { class: 'x', title: 'Minimise', text: '–', onclick: () => panel.classList.toggle('min') }),
         el('button', { class: 'x', title: 'Hide (toolbar button brings it back)', text: '×', onclick: () => (host.style.display = 'none') })),
       el('div', { class: 'bd' },
