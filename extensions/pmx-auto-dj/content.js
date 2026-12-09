@@ -1,4 +1,4 @@
-// PMX Auto-DJ v0.5.0 — live beat-matched mixing of YouTube tracks.
+// PMX Auto-DJ v0.5.1 — live beat-matched mixing of YouTube tracks.
 // Two hidden-ish "decks" are same-origin YouTube watch pages in iframes.
 // Their <video> elements are routed through one Web Audio graph in this tab,
 // so we can analyse the kicks, beat-match, phase-lock and crossfade.
@@ -773,7 +773,9 @@
     // drums right from the top: come in 8 bars into B so there's room to lock up silently first
     if (Math.floor((drop + 0.05) / b.barLen) < lockBars) drop += 8 * b.barLen;
     const avail = Math.floor((drop + 0.05) / b.barLen);               // bars of B before its drop
-    let intro = avail >= lockBars + 4 ? Math.min(16, Math.floor((avail - lockBars) / 4) * 4) : 0;
+    // with "start at drums" the next track stays silent until its first drum bar;
+    // otherwise its intro rolls in under this track's last phrase
+    let intro = (!S.atDrums && avail >= lockBars + 4) ? Math.min(16, Math.floor((avail - lockBars) / 4) * 4) : 0;
     const pre = intro > 0 ? intro + lockBars : Math.min(avail, lockBars);
     const startAt = outAt - (pre + 1) * barA;                          // when to kick off (A media time)
     const now = a.mediaAt(ctx.currentTime);
@@ -786,7 +788,7 @@
   // Where do the drums first come in? Walk the track bar by bar along its beat grid and score
   // each bar by the strongest kick/snare hits that land on its 8th-note positions (pads,
   // basslines and noise rarely hit right on the grid). The drums start at the first bar that
-  // reaches half the level of the drum section we just analysed and holds it for 3 bars.
+  // reaches 30% of the level of the drum section we just analysed and holds it for 2 bars.
   function findDrumStart(d, upTo) {
     if (!d.bpm) return null;
     const fr = d.frames.filter((f) => f.mt >= 0 && f.mt < upTo);
@@ -813,8 +815,9 @@
     const recent = bars.slice(-8).map((x) => x.sc).sort((x, y) => x - y);
     const ref = recent[4];
     if (!(ref > 0)) return null;
-    for (let i = 0; i + 2 < bars.length; i++) {
-      if (bars[i].sc >= ref * 0.5 && bars[i + 1].sc >= ref * 0.5 && bars[i + 2].sc >= ref * 0.5) {
+    // first sign of a beat: a bar with at least 30% of the main drum level, held for 2 bars
+    for (let i = 0; i + 1 < bars.length; i++) {
+      if (bars[i].sc >= ref * 0.3 && bars[i + 1].sc >= ref * 0.3) {
         return bars[i].t > upTo - 6 ? null : bars[i].t;
       }
     }
@@ -967,9 +970,11 @@
     const up = new Float32Array(N), down = new Float32Array(N);
     // DJ-style: B comes up over the first quarter (bass cut), bass swap at the halfway bar,
     // then A fades out over the second half.
+    // with "start at drums" B hits right away (within one beat) so its first drums are heard
+    const upFrac = (S.atDrums && entry != null) ? 0.25 / S.mixBars : 0.25;
     for (let i = 0; i < N; i++) {
       const x = i / (N - 1);
-      up[i] = Math.sin(Math.min(1, x / 0.25) * Math.PI / 2);
+      up[i] = Math.sin(Math.min(1, x / upFrac) * Math.PI / 2);
       down[i] = x < 0.5 ? 1 : Math.cos(((x - 0.5) / 0.5) * Math.PI / 2);
     }
     a.fader.gain.cancelScheduledValues(now); a.fader.gain.setValueAtTime(a.fader.gain.value, now);
