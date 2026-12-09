@@ -1,17 +1,17 @@
 {
   "manifest_version": 3,
   "name": "PMX Auto-DJ",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Live auto-DJ for YouTube: beat-matches and crossfades the next track kick to kick.",
   "action": {
     "default_title": "Show / hide PMX Auto-DJ"
   },
   "background": {
-    "service_worker": "background.js",
-    "type": "module"
+    "service_worker": "background.js"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "offscreen"
   ],
   "content_scripts": [
     {
@@ -31,7 +31,13 @@
     "128": "icon128.png"
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'",
+    "sandbox": "sandbox allow-scripts; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; object-src 'self'"
   },
-  "minimum_chrome_version": "116"
+  "minimum_chrome_version": "116",
+  "sandbox": {
+    "pages": [
+      "engine.html"
+    ]
+  }
 }

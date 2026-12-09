@@ -1,4 +1,4 @@
-// PMX Auto-DJ v0.3.0 — live beat-matched mixing of YouTube tracks.
+// PMX Auto-DJ v0.3.1 — live beat-matched mixing of YouTube tracks.
 // Two hidden-ish "decks" are same-origin YouTube watch pages in iframes.
 // Their <video> elements are routed through one Web Audio graph in this tab,
 // so we can analyse the kicks, beat-match, phase-lock and crossfade.

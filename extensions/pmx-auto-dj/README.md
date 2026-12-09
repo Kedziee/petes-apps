@@ -1,4 +1,4 @@
-# PMX Auto-DJ (v0.3.0)
+# PMX Auto-DJ (v0.3.1)
 
 Brave/Chrome extension that live-mixes YouTube tracks: it finds the beat of the playing track and the next one, beat-matches them, lines the downbeats up and does a 16-bar crossfade with a bass swap.
 
