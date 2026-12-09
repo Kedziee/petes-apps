@@ -1,4 +1,4 @@
-# PMX Auto-DJ (v0.2.0)
+# PMX Auto-DJ (v0.3.0)
 
 Brave/Chrome extension that live-mixes YouTube tracks: it finds the beat of the playing track and the next one, beat-matches them, lines the downbeats up and does a 16-bar crossfade with a bass swap.
 
@@ -16,6 +16,11 @@ Brave/Chrome extension that live-mixes YouTube tracks: it finds the beat of the 
 4. **MIX NOW** mixes immediately. With **Auto** ticked, it mixes by itself before the track ends.
 
 **UP NEXT** is the rest of the playlist after the current video, or YouTube's suggestions if there's no playlist. You can paste links to queue tracks and use **Skip next** to replace what's on deck B.
+
+## Beat analysis
+PMX uses **Essentia** (from the Music Technology Group in Barcelona) to find every beat, much like Traktor's track analysis. Its RhythmExtractor2013 beat tracker runs inside the extension, and PMX fits a straight beat grid through the beats it finds. A snare/kick detector then picks the "1" (snares on 2 and 4). A ◆ next to the BPM means the deck has an Essentia grid. If Essentia can't run, PMX falls back to its own simpler detector.
+
+Essentia.js is AGPL-3.0 licensed; see `lib/ESSENTIA-LICENSE.txt`.
 
 ## Notes
 - Keep the YouTube tab open. You can switch to other tabs.

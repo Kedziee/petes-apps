@@ -1,4 +1,4 @@
-// PMX Auto-DJ v0.2.0 — live beat-matched mixing of YouTube tracks.
+// PMX Auto-DJ v0.3.0 — live beat-matched mixing of YouTube tracks.
 // Two hidden-ish "decks" are same-origin YouTube watch pages in iframes.
 // Their <video> elements are routed through one Web Audio graph in this tab,
 // so we can analyse the kicks, beat-match, phase-lock and crossfade.
@@ -108,19 +108,28 @@
       this.fader.gain.value = 0;
       this.input.connect(this.shelf).connect(this.fader).connect(master);
 
-      const lp1 = ctx.createBiquadFilter(); lp1.type = 'lowpass'; lp1.frequency.value = 140;
-      const lp2 = ctx.createBiquadFilter(); lp2.type = 'lowpass'; lp2.frequency.value = 140;
-      this.proc = ctx.createScriptProcessor(1024, 1, 1);
+      // three detector bands: kick (<140Hz), snare body (150–400Hz), snare crack (2–6kHz)
+      const filt = (type, f, q) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; return b; };
+      const merge = ctx.createChannelMerger(4);
+      const mono = ctx.createGain(); mono.channelCount = 1; mono.channelCountMode = 'explicit';
+      this.input.connect(mono);
+      mono.connect(filt('lowpass', 140)).connect(filt('lowpass', 140)).connect(merge, 0, 0);
+      mono.connect(filt('highpass', 150)).connect(filt('lowpass', 400)).connect(merge, 0, 1);
+      mono.connect(filt('highpass', 2000)).connect(filt('lowpass', 6000)).connect(merge, 0, 2);
+      mono.connect(merge, 0, 3);   // raw audio for the Essentia beat tracker
+      this.proc = ctx.createScriptProcessor(1024, 4, 1);
       const sink = ctx.createGain(); sink.gain.value = 0;
-      this.input.connect(lp1).connect(lp2).connect(this.proc).connect(sink).connect(ctx.destination);
-      this.prevLog = 0;
+      merge.connect(this.proc).connect(sink).connect(ctx.destination);
+      this.prevLog = [0, 0, 0];
       this.proc.onaudioprocess = (e) => this.onAudio(e);
     }
     reset() {
       this.videoId = null;
       this.title = '';
       this.state = 'empty';    // empty | loading | analyzing | ready | playing
-      this.frames = [];        // {mt, ct, o} onset frames: media time, audio-clock time, strength
+      this.frames = [];        // {mt, ct, o, s}: media time, audio-clock time, kick onset, snare onset
+      this.raw = [];           // [{mt, d: Float32Array}] recent raw audio blocks (for Essentia)
+      this.engine = '';
       this.bpm = 0;
       this.barPhase = 0;       // media time of a downbeat
       this.conf = 0;
@@ -152,16 +161,29 @@
       if (!v) return;
       this.updateAnchor();
       if (!this.anchor || this.anchor.rate === 0 || this.adShowing()) return;
-      const data = e.inputBuffer.getChannelData(0);
-      const hop = 512, sr = ctx.sampleRate;
-      for (let h = 0; h < data.length; h += hop) {
-        let s = 0;
-        for (let i = h; i < h + hop; i++) s += data[i] * data[i];
-        const l = Math.log(1 + 2000 * s / hop);
-        const o = Math.max(0, l - this.prevLog);
-        this.prevLog = l;
+      const ch = [0, 1, 2].map((c) => e.inputBuffer.getChannelData(c));
+      const hop = 512, sr = ctx.sampleRate, n = ch[0].length;
+      // keep ~45s of raw audio, tagged with media time; start over after any jump (seek)
+      const blkMt = this.mediaAt(e.playbackTime);
+      const prev = this.raw[this.raw.length - 1];
+      if (prev && Math.abs(blkMt - (prev.mt + n / sr * this.anchor.rate)) > 0.05) this.raw = [];
+      this.raw.push({ mt: blkMt, d: new Float32Array(e.inputBuffer.getChannelData(3)) });
+      const maxBlocks = Math.ceil(45 * sr / n);
+      if (this.raw.length > maxBlocks) this.raw.splice(0, this.raw.length - maxBlocks);
+      for (let h = 0; h < n; h += hop) {
+        const on = [0, 0, 0];
+        for (let c = 0; c < 3; c++) {
+          const d = ch[c];
+          let s = 0;
+          for (let i = h; i < h + hop; i++) s += d[i] * d[i];
+          const l = Math.log(1 + 2000 * s / hop);
+          on[c] = Math.max(0, l - this.prevLog[c]);
+          this.prevLog[c] = l;
+        }
+        // a snare = body AND crack jump together (kicks have no crack, hats have no body)
+        const sn = Math.sqrt(on[1] * on[2]);
         const ct = e.playbackTime + h / sr;
-        this.frames.push({ mt: this.mediaAt(ct), ct, o });
+        this.frames.push({ mt: this.mediaAt(ct), ct, o: on[0], s: sn });
       }
       if (this.frames.length > 7000) this.frames.splice(0, this.frames.length - 6000);
     }
@@ -250,10 +272,20 @@
       try { await v.play(); } catch (e) { console.warn('[PMX] play failed', e); }
     }
     // ---- beat grid ----
-    analyze(fromMt, toMt) {
+    // Essentia beat tracker first (like Traktor's analysis); built-in detector as a fallback.
+    async analyze(fromMt, toMt) {
       const [minB, maxB] = RANGES[S.range] || RANGES.dnb;
-      const res = findBeatGrid(this.frames, fromMt, toMt, minB, maxB);
-      if (res) { this.bpm = res.bpm; this.barPhase = res.barPhase; this.conf = res.conf; }
+      let res = null;
+      if (engineOk()) {
+        try { res = await essentiaGrid(this, fromMt, toMt, minB, maxB); } catch (e) { engineFailed(e); }
+      }
+      if (!res) {
+        const r = findBeatGrid(this.frames, fromMt, toMt, minB, maxB);
+        if (r) res = { ...r, good: r.conf > 0.04, engine: 'built-in' };
+      }
+      if (this.lockGrid) return res;   // never move a grid mid-mix
+      if (res && res.good) { this.bpm = res.bpm; this.barPhase = res.barPhase; this.conf = res.conf; this.snare = res.snareClarity; this.engine = res.engine; }
+      else if (res && !this.bpm) { this.bpm = res.bpm; this.barPhase = res.barPhase; this.conf = res.conf; this.engine = res.engine; }
       return res;
     }
     get barLen() { return this.bpm ? 240 / this.bpm : 0; } // media seconds
@@ -274,18 +306,22 @@
     const dt = 0.01;
     const n = Math.floor((toMt - fromMt) / dt);
     if (n < 600) return null;
-    const arr = new Float32Array(n);
-    let cnt = 0;
-    for (const f of frames) {
-      if (f.mt < fromMt || f.mt >= toMt) continue;
+    const win = frames.filter((f) => f.mt >= fromMt && f.mt < toMt);
+    if (win.length < n * 0.5) return null;
+    // normalise kick and snare so neither swamps the other
+    let mo = 0, ms = 0;
+    for (const f of win) { mo += f.o; ms += f.s || 0; }
+    mo = mo / win.length || 1; ms = ms / win.length || 1;
+    const K = new Float32Array(n), SN = new Float32Array(n), arr = new Float32Array(n);
+    for (const f of win) {
       const i = Math.floor((f.mt - fromMt) / dt);
-      if (f.o > arr[i]) arr[i] = f.o;
-      cnt++;
+      const k = f.o / mo, sn = (f.s || 0) / ms;
+      if (k > K[i]) K[i] = k;
+      if (sn > SN[i]) SN[i] = sn;
+      if (k + sn > arr[i]) arr[i] = k + sn;
     }
-    if (cnt < n * 0.5) return null;
-    // light smoothing
-    const sm = new Float32Array(n);
-    for (let i = 0; i < n; i++) sm[i] = 0.25 * (arr[i - 1] || 0) + 0.5 * arr[i] + 0.25 * (arr[i + 1] || 0);
+    const smooth = (x) => { const y = new Float32Array(n); for (let i = 0; i < n; i++) y[i] = 0.25 * (x[i - 1] || 0) + 0.5 * x[i] + 0.25 * (x[i + 1] || 0); return y; };
+    const sm = smooth(arr), sK = smooth(K), sS = smooth(SN);
     let mean = 0; for (const x of sm) mean += x; mean /= n;
     const z = new Float32Array(n); for (let i = 0; i < n; i++) z[i] = sm[i] - mean;
     const maxLag = Math.ceil(4 * 60 / minB / dt) + 2;
@@ -302,20 +338,18 @@
     let best = minB, bestS = -Infinity;
     const scores = [];
     for (let b = minB; b <= maxB; b += 0.1) { const s = score(b); scores.push(s); if (s > bestS) { bestS = s; best = b; } }
-    for (let b = best - 0.15; b <= best + 0.15; b += 0.01) { const s = score(b); if (s > bestS) { bestS = s; best = b; } }
     scores.sort((a, b) => a - b);
     const med = scores[Math.floor(scores.length / 2)];
     const conf = (bestS - med) / (ac[0] * 3.1);
-    // Fine tempo: phase coherence of the raw onsets at the bar, half-bar, beat and 8th-note
-    // rates together. DnB grooves cancel out at any single rate (kick on 1 and the "and" of 2),
-    // but together they peak sharply at the real tempo.
-    const win = frames.filter((f) => f.mt >= fromMt && f.mt < toMt && f.o > 0);
+    // Fine tempo: phase coherence of kick+snare onsets at the bar, half-bar, beat and 8th rates
+    // together (a DnB groove cancels out at any one rate but peaks sharply when they're combined).
+    const pts = win.map((f) => ({ t: f.mt, w: f.o / mo + (f.s || 0) / ms })).filter((q) => q.w > 0);
     const coh = (b) => {
       let tot = 0;
       for (const h of [0.25, 0.5, 1, 2]) {
         const w = 2 * Math.PI * b * h / 60;
         let re = 0, im = 0;
-        for (const f of win) { const x = w * f.mt; re += f.o * Math.cos(x); im += f.o * Math.sin(x); }
+        for (const q of pts) { const x = w * q.t; re += q.w * Math.cos(x); im += q.w * Math.sin(x); }
         tot += Math.hypot(re, im);
       }
       return tot;
@@ -326,27 +360,138 @@
       if (s > fineS) { fineS = s; fine = b; }
     }
     best = fine;
-    // beat phase: comb over the most recent ~12s at the final tempo
     const P = 60 / best;
-    const phFrom = Math.max(0, (toMt - fromMt) - 12);
-    let bestPh = 0, bestPS = -1;
-    for (let ph = 0; ph < P; ph += 0.005) {
-      let s = 0;
-      const k0 = Math.ceil((phFrom - ph) / P);
-      for (let t = ph + Math.max(0, k0) * P; t < (n - 1) * dt; t += P) s += sm[Math.round(t / dt)];
-      if (s > bestPS) { bestPS = s; bestPh = ph; }
-    }
-    // downbeat: which of the 4 beats carries the strongest low-end hit (the kick on "1")
-    let bestB = 0, bestBS = -1;
-    for (let b = 0; b < 4; b++) {
-      let s = 0;
-      for (let t = bestPh + b * P; t < (n - 1) * dt; t += 4 * P) {
-        const i = Math.round(t / dt);
-        s += Math.max(sm[i - 1] || 0, sm[i], sm[i + 1] || 0);
+    // Beat phase AND downbeat in one go: slide a one-bar DnB template across the window —
+    // snares on 2 and 4, kick on 1 and the "and" of 2 — and keep the best fit. Fitting the
+    // whole bar stops the grid flipping onto the off-beat (the syncopated kick fools a plain
+    // beat comb), and the snares on 2 & 4 tell us where the "1" is.
+    const at = (x, t) => { const i = Math.round(t / dt); return Math.max(x[i - 1] || 0, x[i] || 0, x[i + 1] || 0); };
+    const Bl = 4 * P, end = (n - 1) * dt;
+    let bestPh = 0, bestPS = -Infinity;
+    for (let ph = 0; ph < Bl; ph += 0.005) {
+      let sc = 0;
+      for (let t = ph; t + Bl < end; t += Bl) {
+        sc += 2 * at(sS, t + P) + 2 * at(sS, t + 3 * P) - at(sS, t) - at(sS, t + 2 * P)
+            + at(sK, t) + 0.5 * at(sK, t + 2.5 * P) + 0.5 * (at(sm, t) + at(sm, t + P) + at(sm, t + 2 * P) + at(sm, t + 3 * P));
       }
-      if (s > bestBS) { bestBS = s; bestB = b; }
+      if (sc > bestPS) { bestPS = sc; bestPh = ph; }
     }
-    return { bpm: Math.round(best * 100) / 100, barPhase: fromMt + bestPh + bestB * P, conf };
+    const beatSum = (x, off) => { let s = 0, c = 0; for (let t = bestPh + off * P; t < end; t += Bl) { s += at(x, t); c++; } return c ? s / c : 0; };
+    const snB = [0, 1, 2, 3].map((k) => beatSum(sS, k));
+    const bestB = 0;
+    // how clearly the snares sit on 2 & 4 (0 = no idea, 1 = textbook)
+    const s24 = snB[1] + snB[3], s13 = snB[0] + snB[2];
+    const snareClarity = s24 > 0 ? Math.max(0, (s24 - s13) / (s24 + s13)) : 0;
+    return { bpm: Math.round(best * 100) / 100, barPhase: fromMt + bestPh + bestB * P, conf, snareClarity: Math.round(snareClarity * 100) / 100 };
+  }
+
+  // =====================================================================
+  //  ESSENTIA BEAT TRACKER (runs in the extension's background worker)
+  // =====================================================================
+  let engineFails = 0, engineNote = '';
+  const engineOk = () => HAS_CHROME && engineFails < 3;
+  function engineFailed(e) {
+    engineFails++;
+    engineNote = String(e && e.message || e);
+    console.warn('[PMX] beat engine problem:', engineNote);
+  }
+  function sendToEngine(msg) {
+    return new Promise((res, rej) => {
+      try {
+        chrome.runtime.sendMessage(msg, (r) => {
+          if (chrome.runtime.lastError) rej(new Error(chrome.runtime.lastError.message));
+          else if (!r || r.error) rej(new Error((r && r.error) || 'no answer'));
+          else res(r);
+        });
+      } catch (e) { rej(e); }
+    });
+  }
+  // raw blocks in [fromMt, toMt] -> 44.1kHz Int16 (base64) + a map back to media time
+  function takeAudio(deck, fromMt, toMt) {
+    const sr = ctx.sampleRate;
+    const blocks = deck.raw.filter((b) => b.mt >= fromMt && b.mt < toMt);
+    if (!blocks.length) return null;
+    const bl = blocks[0].d.length;
+    const total = blocks.length * bl;
+    if (total / sr < 12) return null;
+    const ratio = sr / 44100;
+    const outN = Math.floor(total / ratio);
+    const pcm = new Int16Array(outN);
+    const get = (j) => { const k = Math.floor(j / bl); return k < blocks.length ? blocks[k].d[j - k * bl] : 0; };
+    for (let i = 0; i < outN; i++) {
+      const x = i * ratio, j = Math.floor(x), f = x - j;
+      const v = get(j) * (1 - f) + get(j + 1) * f;
+      pcm[i] = Math.max(-32767, Math.min(32767, Math.round(v * 32767)));
+    }
+    // media time of an output sample index
+    const mtAt = (i) => {
+      const j = i * ratio, k = Math.min(blocks.length - 1, Math.floor(j / bl)), f = (j - k * bl) / bl;
+      const m0 = blocks[k].mt;
+      const m1 = k + 1 < blocks.length ? blocks[k + 1].mt : m0 + (bl / sr) * (deck.anchor ? deck.anchor.rate || 1 : 1);
+      return m0 + (m1 - m0) * f;
+    };
+    const u8 = new Uint8Array(pcm.buffer);
+    let bin = '';
+    for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    return { b64: btoa(bin), mtAt };
+  }
+  async function essentiaGrid(deck, fromMt, toMt, minB, maxB) {
+    const chunk = takeAudio(deck, fromMt, toMt);
+    if (!chunk) return null;
+    const r = await sendToEngine({ type: 'pmx-beats', pcm: chunk.b64 });
+    if (!r.ticks || r.ticks.length < 16) return null;
+    // beat times (seconds into the chunk) -> media time
+    const ticks = r.ticks.map((t) => chunk.mtAt(t * 44100));
+    // robust straight-line fit: beat number vs time (electronic music holds its tempo)
+    const d = [];
+    for (let i = 1; i < ticks.length; i++) d.push(ticks[i] - ticks[i - 1]);
+    d.sort((x, y) => x - y);
+    const P0 = d[d.length >> 1];
+    let pts = ticks.map((t) => ({ k: Math.round((t - ticks[0]) / P0), t }));
+    let P = P0, t0 = ticks[0];
+    for (let pass = 0; pass < 3; pass++) {
+      const n = pts.length;
+      let sx = 0, sy = 0, sxx = 0, sxy = 0;
+      for (const q of pts) { sx += q.k; sy += q.t; sxx += q.k * q.k; sxy += q.k * q.t; }
+      P = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+      t0 = (sy - P * sx) / n;
+      const kept = pts.filter((q) => Math.abs(q.t - (t0 + P * q.k)) < 0.03);
+      if (kept.length < 12 || kept.length === pts.length) break;
+      pts = kept;
+    }
+    let bpm = 60 / P;
+    // fold into the chosen tempo range (a DnB track can be tracked at half speed)
+    let sub = 1;
+    if (bpm * 2 >= minB - 3 && bpm * 2 <= maxB + 3 && !(bpm >= minB - 3 && bpm <= maxB + 3)) { bpm *= 2; P /= 2; }
+    else if (bpm / 2 >= minB - 3 && bpm / 2 <= maxB + 3 && !(bpm >= minB - 3 && bpm <= maxB + 3)) { bpm /= 2; P *= 2; sub = 2; }
+    // downbeat: which beat is "1"? snares on 2 & 4, kick on 1 and the "and" of 2
+    const bar = 4 * P;
+    const win = deck.frames.filter((f) => f.mt >= fromMt && f.mt < toMt);
+    let mo = 0, ms = 0;
+    for (const f of win) { mo += f.o; ms += f.s || 0; }
+    mo = mo / (win.length || 1) || 1; ms = ms / (win.length || 1) || 1;
+    const near = (t, key, m) => { let v = 0; for (const f of win) if (Math.abs(f.mt - t) < 0.015) v = Math.max(v, (f[key] || 0) / m); return v; };
+    const cands = 4 * sub;
+    let bestK = 0, bestSc = -Infinity;
+    const scoreOf = [];
+    for (let k = 0; k < cands; k++) {
+      const ph = t0 + k * (P / sub);
+      let sc = 0;
+      const first = ph - Math.floor((ph - fromMt) / bar) * bar;
+      for (let t = first; t + bar < toMt; t += bar) {
+        sc += 2 * near(t + P, 's', ms) + 2 * near(t + 3 * P, 's', ms) - near(t, 's', ms) - near(t + 2 * P, 's', ms)
+            + near(t, 'o', mo) + 0.5 * near(t + 2.5 * P, 'o', mo);
+      }
+      scoreOf.push(sc);
+      if (sc > bestSc) { bestSc = sc; bestK = k; }
+    }
+    const sorted = scoreOf.slice().sort((x, y) => y - x);
+    const snareClarity = sorted[0] > 0 ? Math.max(0, Math.min(1, (sorted[0] - (sorted[1] || 0)) / sorted[0])) : 0;
+    const barPhase = t0 + bestK * (P / sub);
+    return {
+      bpm: Math.round(bpm * 100) / 100, barPhase, conf: r.confidence, snareClarity: Math.round(snareClarity * 100) / 100,
+      good: r.confidence >= 1.5 && pts.length >= 16, engine: 'Essentia',
+    };
   }
 
   // =====================================================================
@@ -468,8 +613,8 @@
       const now = d.mediaAt(ctx.currentTime);
       const span = d.frames.length ? now - Math.max(d.frames[0].mt, now - 30) : 0;
       if (span >= ANALYZE_SEC) {
-        const r = d.analyze(now - Math.min(span, 30), now);
-        if (r && r.conf > 0.04) return true;
+        const r = await d.analyze(now - Math.min(span, 30), now);
+        if (r && r.good) return true;
       }
       if (Date.now() - t0 > 60000) return false;
       await sleep(500);
@@ -506,8 +651,8 @@
       // 24s gives a tight tempo; if MIX NOW is waiting, 14s is enough
       const need = wantMix ? ANALYZE_SEC : 24;
       if (mt >= need) {
-        res = b.analyze(Math.max(0.5, mt - 30), mt);
-        if (res && (res.conf > 0.06 || mt > 34)) break;
+        res = await b.analyze(Math.max(0.5, mt - 30), mt);
+        if (res && (res.good || mt > 34)) break;
       }
       if (Date.now() - t0 > 45000) break;
       await sleep(400);
@@ -515,7 +660,7 @@
     if (b !== B() || !running || !b.video) return false;
     try { b.video.pause(); } catch (e) {}
     if (!res) { b.bpm = 0; setStatus('Next track loaded (no clear beat — will blend instead of beatmatch).'); }
-    else setStatus('Next ready: ' + b.title + ' — ' + b.bpm.toFixed(1) + ' BPM');
+    else setStatus('Next ready: ' + b.title + ' — ' + b.bpm.toFixed(1) + ' BPM (' + (b.engine || 'built-in') + ' beat grid)' + (engineFails >= 3 ? ' — Essentia off: ' + engineNote : ''));
     b.state = 'ready';
     renderDecks();
     return true;
@@ -533,7 +678,7 @@
         if (prepBusy) { while (prepBusy && running) await sleep(200); }
         if (B().state !== 'ready') { const ok = await prepareNext(); if (!ok) { mixLock = false; return; } }
       }
-      if (!a.bpm) a.analyze(Math.max(0, a.mediaAt(ctx.currentTime) - 20), a.mediaAt(ctx.currentTime));
+      if (!a.bpm) await a.analyze(Math.max(0, a.mediaAt(ctx.currentTime) - 20), a.mediaAt(ctx.currentTime));
       wantMix = false;
       await doMix();
     } catch (e) {
@@ -552,6 +697,7 @@
   async function doMix() {
     const a = A(), b = B();
     mixing = true;
+    a.lockGrid = b.lockGrid = true;
     renderButtons();
     const canMatch = a.bpm > 0 && b.bpm > 0 && Math.abs(a.bpm * a.video.playbackRate / b.bpm - 1) <= MAX_RATE_CHANGE;
     const rateA = a.video.playbackRate;
@@ -622,6 +768,7 @@
     sync = null;
     // hand over: B becomes the playing deck
     a.unload();
+    a.lockGrid = b.lockGrid = false;
     active = 1 - active;
     mixing = false;
     renderButtons();
@@ -661,18 +808,24 @@
     const t1 = Math.min(fa[fa.length - 1].ct, fb[fb.length - 1].ct);
     const t0 = t1 - span;
     const dt = 0.005, n = Math.floor((t1 - t0) / dt);
+    // envelope = snare hits (main) + a little kick. Snares sit on 2 & 4 in nearly every DnB
+    // track, so snare-to-snare is a far cleaner match than kick-to-kick.
     const env = (fr) => {
       const e = new Float32Array(n);
+      let mo = 0, ms = 0, c = 0;
+      for (let i = fr.length - 1; i >= 0 && fr[i].ct >= t0; i--) { mo += fr[i].o; ms += fr[i].s || 0; c++; }
+      mo = mo / c || 1; ms = ms / c || 1;
       for (let i = fr.length - 1; i >= 0 && fr[i].ct >= t0; i--) {
         const k = Math.floor((fr[i].ct - t0) / dt);
-        if (k >= 0 && k < n) { e[k] += fr[i].o; if (k + 1 < n) e[k + 1] += fr[i].o * 0.5; if (k > 0) e[k - 1] += fr[i].o * 0.5; }
+        const w = (fr[i].s || 0) / ms + 0.3 * fr[i].o / mo;
+        if (k >= 0 && k < n) { e[k] += w; if (k + 1 < n) e[k + 1] += w * 0.5; if (k > 0) e[k - 1] += w * 0.5; }
       }
       return e;
     };
     const ea = env(fa), eb = env(fb);
     let sa = 0, sb = 0;
     for (let i = 0; i < n; i++) { sa += ea[i]; sb += eb[i]; }
-    if (sa < 1 || sb < 1) return null;
+    if (sa < 20 || sb < 20) return null;
     const M = Math.floor(maxLag / dt);
     const corr = [];
     let best = 0, bestV = -Infinity;
@@ -804,13 +957,12 @@
     if (a && a.video && !mixing) {
       const mt = a.mediaAt(ctx.currentTime);
       // refine the playing track's grid every ~10s
-      if (Date.now() > reAnalyzeAt && a.frames.length) {
-        reAnalyzeAt = Date.now() + 10000;
+      if (Date.now() > reAnalyzeAt && a.frames.length && !a.reBusy) {
+        reAnalyzeAt = Date.now() + 15000;
         const span = mt - Math.max(a.frames[0].mt, mt - 30);
         if (span >= ANALYZE_SEC) {
-          const keep = { bpm: a.bpm, barPhase: a.barPhase, conf: a.conf };
-          const r = a.analyze(mt - span, mt);
-          if (!r || r.conf < 0.03) Object.assign(a, keep);
+          a.reBusy = true;
+          a.analyze(mt - span, mt).finally(() => { a.reBusy = false; });   // only keeps a good result
         }
       }
       // auto mix
@@ -959,7 +1111,7 @@
       u.title.textContent = d.title;
       u.title.title = d.title;
       const rate = d.video ? d.video.playbackRate : 1;
-      u.bpm.textContent = d.bpm ? (d.bpm * rate).toFixed(1) + ' BPM' + (Math.abs(rate - 1) > 0.001 ? ' (' + (rate > 1 ? '+' : '') + ((rate - 1) * 100).toFixed(1) + '%)' : '') : (d.state === 'analyzing' ? 'analysing…' : d.state);
+      u.bpm.textContent = d.bpm ? (d.engine === 'Essentia' ? '◆ ' : '') + (d.bpm * rate).toFixed(1) + ' BPM' + (Math.abs(rate - 1) > 0.001 ? ' (' + (rate > 1 ? '+' : '') + ((rate - 1) * 100).toFixed(1) + '%)' : '') : (d.state === 'analyzing' ? 'analysing…' : d.state);
       if (d.video && isFinite(d.video.duration)) {
         u.time.textContent = fmtT(d.video.currentTime) + ' / ' + fmtT(d.video.duration);
         u.prog.style.width = (100 * d.video.currentTime / d.video.duration).toFixed(1) + '%';
