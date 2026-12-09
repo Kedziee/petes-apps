@@ -1,4 +1,4 @@
-// PMX Auto-DJ v0.4.0 — live beat-matched mixing of YouTube tracks.
+// PMX Auto-DJ v0.4.1 — live beat-matched mixing of YouTube tracks.
 // Two hidden-ish "decks" are same-origin YouTube watch pages in iframes.
 // Their <video> elements are routed through one Web Audio graph in this tab,
 // so we can analyse the kicks, beat-match, phase-lock and crossfade.
@@ -33,6 +33,9 @@
   let decks = [];
   let active = 0;            // index of the deck you're hearing
   let mixing = false;
+  let paused = false, pausedAt = 0, pausedTotal = 0, pausedVideos = [];
+  // wall clock that stands still while PMX is paused (so timeouts don't fire during a pause)
+  const pclock = () => Date.now() - pausedTotal - (paused ? Date.now() - pausedAt : 0);
   let mixLock = false;       // prevents double-triggering
   let queue = [];            // [{id, title}]
   let tickTimer = null, syncTimer = null;
@@ -584,9 +587,31 @@
     schedulePrep();
   }
 
+  // Pause / resume everything: the decks and the mix automation (the audio clock is frozen).
+  async function togglePause() {
+    if (!running || !ctx) return;
+    if (!paused) {
+      paused = true;
+      pausedAt = Date.now();
+      pausedVideos = decks.filter((d) => d.video && !d.video.paused).map((d) => d.video);
+      for (const v of pausedVideos) { try { v.pause(); } catch (e) {} }
+      try { await ctx.suspend(); } catch (e) {}
+      setStatus('Paused.');
+    } else {
+      try { await ctx.resume(); } catch (e) {}
+      for (const v of pausedVideos) { try { await v.play(); } catch (e) {} }
+      pausedVideos = [];
+      pausedTotal += Date.now() - pausedAt;
+      paused = false;
+      setStatus(mixing ? 'Mixing…' : 'Playing.');
+    }
+    renderButtons();
+  }
+
   function stop() {
     running = false;
     mixing = false; mixLock = false;
+    paused = false; pausedVideos = [];
     clearInterval(tickTimer); clearInterval(syncTimer);
     for (const d of decks) d.unload();
     decks = [];
@@ -614,7 +639,7 @@
 
   async function analyzeActive() {
     const d = A();
-    const t0 = Date.now();
+    const t0 = pclock();
     while (running && d === A()) {
       const now = d.mediaAt(ctx.currentTime);
       const span = d.frames.length ? now - Math.max(d.frames[0].mt, now - 30) : 0;
@@ -622,7 +647,7 @@
         const r = await d.analyze(now - Math.min(span, 30), now);
         if (r && r.good) return true;
       }
-      if (Date.now() - t0 > 60000) return false;
+      if (pclock() - t0 > 60000) return false;
       await sleep(500);
     }
     return false;
@@ -688,7 +713,7 @@
     b.video.playbackRate = 1;
     await b.play();
     let res = null, lastTry = 0;
-    const t0 = Date.now();
+    const t0 = pclock();
     // With "start at drums" on, keep listening (silently) until the drums have come in and
     // we have a solid beat grid from the drum section — up to 100s into the track.
     const maxScan = S.atDrums ? (wantMix ? 60 : 100) : 34;
@@ -708,7 +733,7 @@
         }
         if (mt > maxScan) break;
       }
-      if (Date.now() - t0 > (maxScan + 20) * 1000) break;
+      if (pclock() - t0 > (maxScan + 20) * 1000) break;
       await sleep(400);
     }
     if (b !== B() || !running || !b.video) return false;
@@ -723,6 +748,7 @@
 
   async function mixNow() {
     if (!running) { setStatus('Press START first.'); return; }
+    if (paused) { setStatus('Paused — press RESUME first.'); return; }
     if (mixing || mixLock) { setStatus('Already mixing…'); return; }
     mixLock = true;
     try {
@@ -781,9 +807,9 @@
       await b.play();
       // phase-lock (B still silent)
       sync = { lockCount: 0 };
-      const t0 = Date.now();
+      const t0 = pclock();
       // wait until the grids are locked and the kicks are confirmed lined up by ear (max ~8s)
-      while (running && Date.now() - t0 < 8000 && !(sync.lockCount >= 6 && (sync.earGood >= 1 || Date.now() - t0 > 4500))) await sleep(50);
+      while (running && pclock() - t0 < 8000 && !(sync.lockCount >= 6 && (sync.earGood >= 1 || pclock() - t0 > 4500))) await sleep(50);
       if (!running) return;
     } else {
       b.baseRate = 1;
@@ -924,7 +950,7 @@
   // Grid loop every 50ms (small tempo nudges); while B is still silent, an "ear check"
   // also compares the real kicks and fine-tunes B's grid.
   function syncTick() {
-    if (!running || !sync || !mixing) return;
+    if (!running || !sync || !mixing || paused) return;
     const a = A(), b = B();
     if (!a.video || !b.video || b.video.paused) return;
     a.updateAnchor(); b.updateAnchor();
@@ -1038,7 +1064,7 @@
       }
       // auto mix
       const remaining = (a.video.duration - mt) / (a.video.playbackRate || 1);
-      if (S.auto && isFinite(remaining) && remaining > 0 && remaining <= S.startBefore && b.state === 'ready' && !mixLock) {
+      if (S.auto && !paused && isFinite(remaining) && remaining > 0 && remaining <= S.startBefore && b.state === 'ready' && !mixLock) {
         mixNow();
       }
     }
@@ -1062,7 +1088,7 @@
       .x { background: none; border: 0; color: #aaa; font-size: 16px; cursor: pointer; }
       .bd { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
       .row { display: flex; gap: 6px; align-items: center; }
-      button.b { flex: 1; padding: 8px; border-radius: 8px; border: 0; font-weight: 700; cursor: pointer; background: #2a2a31; color: #eee; }
+      button.b { flex: 1; padding: 8px 4px; white-space: nowrap; font-size: 12px; border-radius: 8px; border: 0; font-weight: 700; cursor: pointer; background: #2a2a31; color: #eee; }
       button.b:hover { background: #34343c; }
       button.b:disabled { opacity: .4; cursor: default; }
       button.go { background: #ff3d6e; color: #fff; }
@@ -1103,6 +1129,7 @@
     ui.startBtn = el('button', { class: 'b go', text: '▶ START', onclick: () => (running ? stop() : start()) });
     ui.mixBtn = el('button', { class: 'b go', text: 'MIX NOW', onclick: () => mixNow() });
     ui.skipBtn = el('button', { class: 'b', text: 'Skip next', onclick: skipNext });
+    ui.pauseBtn = el('button', { class: 'b', text: '⏸ PAUSE', onclick: togglePause });
     ui.status = el('div', { class: 'st', text: 'Open a YouTube track or playlist, then press START.' });
 
     const sel = (opts, val, onch) => {
@@ -1132,7 +1159,7 @@
         el('button', { class: 'x', title: 'Hide (toolbar button brings it back)', text: '×', onclick: () => (host.style.display = 'none') })),
       el('div', { class: 'bd' },
         el('div', { class: 'decks' }, ui.deck[0].box, ui.deck[1].box),
-        el('div', { class: 'row' }, ui.startBtn, ui.mixBtn, ui.skipBtn),
+        el('div', { class: 'row' }, ui.startBtn, ui.pauseBtn, ui.mixBtn, ui.skipBtn),
         ui.status,
         el('div', { class: 'row' },
           el('label', {}, 'Mix length', ui.selBars),
@@ -1172,8 +1199,11 @@
     if (!ui.startBtn) return;
     ui.startBtn.textContent = running ? '■ STOP' : '▶ START';
     ui.startBtn.classList.toggle('go', !running);
-    ui.mixBtn.disabled = !running || mixing;
+    ui.mixBtn.disabled = !running || mixing || paused;
     ui.mixBtn.textContent = mixing ? 'MIXING…' : 'MIX NOW';
+    ui.pauseBtn.disabled = !running;
+    ui.pauseBtn.textContent = paused ? '▶ RESUME' : '⏸ PAUSE';
+    ui.skipBtn.disabled = !running || mixing || paused;
   }
   function renderDecks() {
     if (!ui.deck) return;
@@ -1210,7 +1240,7 @@
     setStatus('Queued next. (Applies after the track that’s already loaded, unless you press Skip next.)');
   }
   async function skipNext() {
-    if (!running || mixing) return;
+    if (!running || mixing || paused) return;
     const b = B();
     b.unload();
     renderDecks();

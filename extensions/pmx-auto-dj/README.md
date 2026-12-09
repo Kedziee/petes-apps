@@ -1,4 +1,4 @@
-# PMX Auto-DJ (v0.4.0)
+# PMX Auto-DJ (v0.4.1)
 
 Brave/Chrome extension that live-mixes YouTube tracks: it finds the beat of the playing track and the next one, beat-matches them, lines the downbeats up and does a 16-bar crossfade with a bass swap.
 
@@ -13,7 +13,7 @@ Brave/Chrome extension that live-mixes YouTube tracks: it finds the beat of the 
 1. Open a YouTube playlist (or any video) and let it start.
 2. Press **▶ START** in the PMX panel. The track moves onto deck A.
 3. PMX listens for about 15 seconds, then loads and analyses the next track on deck B with the volume at zero (about 25 seconds).
-4. **MIX NOW** mixes immediately. With **Auto** ticked, it mixes by itself before the track ends.
+4. **MIX NOW** mixes immediately. **⏸ PAUSE** stops both decks, even in the middle of a mix, and **▶ RESUME** carries on from the same spot. With **Auto** ticked, it mixes by itself before the track ends.
 
 **UP NEXT** is the rest of the playlist after the current video, or YouTube's suggestions if there's no playlist. You can paste links to queue tracks and use **Skip next** to replace what's on deck B.
 
