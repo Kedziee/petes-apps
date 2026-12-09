@@ -1,4 +1,4 @@
-# PMX Auto-DJ (v0.4.1)
+# PMX Auto-DJ (v0.5.0)
 
 Brave/Chrome extension that live-mixes YouTube tracks: it finds the beat of the playing track and the next one, beat-matches them, lines the downbeats up and does a 16-bar crossfade with a bass swap.
 
@@ -16,6 +16,14 @@ Brave/Chrome extension that live-mixes YouTube tracks: it finds the beat of the 
 4. **MIX NOW** mixes immediately. **⏸ PAUSE** stops both decks, even in the middle of a mix, and **▶ RESUME** carries on from the same spot. With **Auto** ticked, it mixes by itself before the track ends.
 
 **UP NEXT** is the rest of the playlist after the current video, or YouTube's suggestions if there's no playlist. You can paste links to queue tracks and use **Skip next** to replace what's on deck B.
+
+## Smart mix points (auto mix)
+With **Smart mix** ticked (default), PMX plays the end of the current track silently at double speed on the idle deck, ahead of time. It looks for the outro: the last 8-bar phrase where the music thins out but the drums keep rolling. Then it plans the auto mix:
+- The next track's intro rolls in under the current track's last phrase, with its bass cut.
+- The next track's drop (its first drum bar) lands exactly on the first downbeat of the outro, with the bass swap.
+- The current track rides its outro out over 16 bars.
+
+If no clear outro is found, PMX uses the last 16-bar phrase that still leaves room to mix out. The status line shows the plan, e.g. "drops at 4:24 (this track's outro)". **MIX NOW** still mixes straight away.
 
 ## Start at drums
 With **Start at drums** ticked (default), PMX listens to the next track silently, finds the first bar where its drums come in, and brings it in right there. Those drums land on a downbeat of the current track. The next track starts up to 8 bars early with the volume at zero so it's locked before then. The mix then goes DJ-style: the new track comes up with its bass cut, the basses swap at the halfway bar, and the old track fades out.

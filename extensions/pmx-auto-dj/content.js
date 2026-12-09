@@ -1,4 +1,4 @@
-// PMX Auto-DJ v0.4.1 — live beat-matched mixing of YouTube tracks.
+// PMX Auto-DJ v0.5.0 — live beat-matched mixing of YouTube tracks.
 // Two hidden-ish "decks" are same-origin YouTube watch pages in iframes.
 // Their <video> elements are routed through one Web Audio graph in this tab,
 // so we can analyse the kicks, beat-match, phase-lock and crossfade.
@@ -16,6 +16,7 @@
     range: 'dnb',
     auto: true,
     atDrums: true,          // bring the next track in where its drums start (skip the intro)
+    smart: true,            // auto-mix on phrase: next track's drop lands where this one's outro starts
   };
   const RANGES = {
     dnb: [150, 185, 'DnB / Jungle (150–185)'],
@@ -135,6 +136,8 @@
       this.raw = [];           // [{mt, d: Float32Array}] recent raw audio blocks (for Essentia)
       this.engine = '';
       this.drumAt = null;      // media time where this track's drums first come in
+      this.outro = null;       // {outAt, drumEnd, how} where this track's outro starts / drums stop
+      this.plan = null;        // planned auto-mix into the next track
       this.bpm = 0;
       this.barPhase = 0;       // media time of a downbeat
       this.conf = 0;
@@ -187,8 +190,11 @@
         }
         // a snare = body AND crack jump together (kicks have no crack, hats have no body)
         const sn = Math.sqrt(on[1] * on[2]);
+        const rw = e.inputBuffer.getChannelData(3);
+        let pw = 0;
+        for (let i = h; i < h + hop; i++) pw += rw[i] * rw[i];
         const ct = e.playbackTime + h / sr;
-        this.frames.push({ mt: this.mediaAt(ct), ct, o: on[0], s: sn });
+        this.frames.push({ mt: this.mediaAt(ct), ct, o: on[0], s: sn, e: 10 * Math.log10(pw / hop + 1e-10) });
       }
       if (this.frames.length > 12000) this.frames.splice(0, this.frames.length - 10000);
     }
@@ -629,7 +635,9 @@
     prepBusy = true;
     try {
       await analyzeActive();
+      if (running && !mixing && S.smart && !A().outro) await scoutOutro();
       if (running && !mixing && B().state !== 'ready') await prepareNext();
+      if (running && !mixing) makePlan();
     } catch (e) {
       console.warn('[PMX]', e);
       setStatus('Error: ' + e.message);
@@ -651,6 +659,128 @@
       await sleep(500);
     }
     return false;
+  }
+
+  // ---------------------------------------------------------------------------------------
+  //  SMART MIX POINTS
+  // ---------------------------------------------------------------------------------------
+  // Bar-by-bar drum score (strongest kick/snare hits on the 8th-note grid) and loudness.
+  function barProfile(frames, grid, from, to) {
+    const fr = frames.filter((f) => f.mt >= from - 0.1 && f.mt < to + 0.1);
+    if (fr.length < 300) return null;
+    const pct = (key, q) => { const v = fr.map((f) => f[key] || 0).sort((x, y) => x - y); return v[Math.floor(v.length * q)] || 1; };
+    const ko = pct('o', 0.995), ks = pct('s', 0.995);
+    const t0 = fr[0].mt, hop = (fr[fr.length - 1].mt - t0) / (fr.length - 1);
+    const idx = (t) => Math.max(0, Math.min(fr.length - 1, Math.round((t - t0) / hop)));
+    const peakAt = (t) => {
+      let v = 0;
+      for (let i = idx(t - 0.03); i <= idx(t + 0.03); i++) v = Math.max(v, fr[i].o / ko + 1.5 * (fr[i].s || 0) / ks);
+      return v;
+    };
+    const bar = 240 / grid.bpm, P = bar / 4;
+    let t = grid.barPhase + Math.ceil((from - grid.barPhase) / bar) * bar;
+    const bars = [];
+    for (; t + bar <= to; t += bar) {
+      let d = 0;
+      for (let k = 0; k < 8; k++) d += Math.min(3, peakAt(t + k * P / 2));
+      let e = 0, c = 0;
+      for (let i = idx(t); i <= idx(t + bar); i++) { e += fr[i].e || -100; c++; }
+      bars.push({ t, d, e: e / (c || 1) });
+    }
+    return bars;
+  }
+
+  // Listen ahead to the end of the playing track on the idle deck (silently, at double speed)
+  // and find its outro: the last place the music thins out while the drums keep going
+  // (a DJ-friendly outro), plus where the drums finally stop.
+  async function scoutOutro() {
+    const a = A(), b = B();
+    if (!a.video || !a.bpm || b.state === 'ready') return;
+    const dur = a.video.duration;
+    const mt = a.mediaAt(ctx.currentTime);
+    if (!isFinite(dur) || dur - mt < 150) { a.outro = { how: 'too late to scout' }; return; }
+    const from = Math.max(mt + 30, dur - 130);
+    setStatus('Listening ahead to the end of this track…');
+    try {
+      await b.load(a.videoId, a.title, from);
+    } catch (e) { a.outro = { how: 'scout failed' }; b.unload(); return; }
+    if (b !== B() || !b.video || A() !== a) return;
+    b.state = 'scouting';
+    b.title = 'Listening ahead: ' + a.title;
+    b.fader.gain.value = 0;
+    b.video.currentTime = from;
+    b.video.playbackRate = 2;
+    await b.play();
+    const t0 = pclock();
+    while (running && b === B() && A() === a && b.video && !wantMix) {
+      if (b.video.ended || b.video.currentTime >= dur - 0.5) break;
+      setStatus('Listening ahead to the end of this track… ' + fmtT(b.video.currentTime));
+      if (pclock() - t0 > 90000) break;
+      await sleep(400);
+    }
+    const frames = b.frames.slice();
+    b.unload();
+    if (A() !== a) return;
+    const bars = barProfile(frames, a, from, dur);
+    a.outro = findOutro(bars, a, dur) || { how: 'no outro found' };
+    console.log('[PMX] outro', a.outro);
+  }
+
+  function findOutro(bars, a, dur) {
+    if (!bars || bars.length < 24) return null;
+    const ref = bars.map((x) => x.d).sort((x, y) => x - y)[Math.floor(bars.length * 0.75)] || 1;
+    // where the drums finally stop
+    let last = -1;
+    for (let i = 0; i < bars.length; i++) if (bars[i].d >= ref * 0.5) last = i;
+    const drumEnd = last >= 0 ? bars[last].t + a.barLen : dur;
+    // phrase anchor: count phrases from the drop if we know it, otherwise any 4-bar line
+    const anchor = a.drumAt != null ? a.drumAt : a.barPhase;
+    const phraseOK = (t) => { const k = Math.round((t - anchor) / a.barLen); return a.drumAt != null ? k % 8 === 0 : k % 4 === 0; };
+    let best = null, bestDrop = 1.5;    // need at least ~1.5 dB quieter after the boundary
+    for (let i = 8; i + 8 <= bars.length; i++) {
+      if (!phraseOK(bars[i].t)) continue;
+      if (bars[i].t + 8 * a.barLen > drumEnd + 0.1) continue;          // 8 bars of drums must remain
+      const before = bars.slice(i - 8, i), after = bars.slice(i, i + 8);
+      const eB = before.reduce((s, x) => s + x.e, 0) / 8, eA = after.reduce((s, x) => s + x.e, 0) / 8;
+      const dA = after.reduce((s, x) => s + x.d, 0) / 8;
+      if (dA < ref * 0.4) continue;                                       // drums still rolling
+      const drop = eB - eA;
+      if (drop > bestDrop) { bestDrop = drop; best = bars[i].t; }
+    }
+    return { outAt: best, drumEnd, how: best != null ? 'outro detected' : 'phrase' };
+  }
+
+  // Plan the auto-mix: B's first drum bar ("drop") lands exactly where A's outro starts, with
+  // B's intro rolling in underneath A's last phrase. Falls back to the last 16-bar phrase that
+  // still leaves room to mix out.
+  function makePlan() {
+    const a = A(), b = B();
+    a.plan = null;
+    if (!S.smart || !a.video || !a.bpm || !b.bpm || b.state !== 'ready') return;
+    if (Math.abs(a.bpm * a.video.playbackRate / b.bpm - 1) > MAX_RATE_CHANGE) return;
+    const dur = a.video.duration;
+    const end = Math.min(dur, (a.outro && a.outro.drumEnd) || dur);
+    const barA = a.barLen;
+    const outBars = 16;
+    let outAt = a.outro && a.outro.outAt;
+    if (outAt == null || outAt + 8 * barA > end) {
+      const anchor = a.drumAt != null ? a.drumAt : a.barPhase;
+      const k = Math.floor((end - outBars * barA - anchor) / (16 * barA));
+      outAt = anchor + k * 16 * barA;
+    }
+    let drop = (S.atDrums && b.drumAt != null) ? b.drumAt : b.barPhase - Math.floor(b.barPhase / b.barLen) * b.barLen;
+    const lockBars = 6;
+    // drums right from the top: come in 8 bars into B so there's room to lock up silently first
+    if (Math.floor((drop + 0.05) / b.barLen) < lockBars) drop += 8 * b.barLen;
+    const avail = Math.floor((drop + 0.05) / b.barLen);               // bars of B before its drop
+    let intro = avail >= lockBars + 4 ? Math.min(16, Math.floor((avail - lockBars) / 4) * 4) : 0;
+    const pre = intro > 0 ? intro + lockBars : Math.min(avail, lockBars);
+    const startAt = outAt - (pre + 1) * barA;                          // when to kick off (A media time)
+    const now = a.mediaAt(ctx.currentTime);
+    if (startAt < now + 2) return;                                     // too late for this one
+    a.plan = { outAt, drop, intro, pre, startAt, outBars: Math.max(8, Math.min(outBars, Math.floor((end - outAt) / barA))), how: a.outro && a.outro.outAt != null && a.outro.outAt === outAt ? 'outro' : 'phrase' };
+    setStatus('Mix plan: ' + b.title + ' drops at ' + fmtT(outAt) + ' (' + (a.plan.how === 'outro' ? "this track's outro" : '16-bar phrase') + ')' + (intro ? ', its intro rolls in ' + intro + ' bars before' : ''));
+    renderDecks();
   }
 
   // Where do the drums first come in? Walk the track bar by bar along its beat grid and score
@@ -746,7 +876,7 @@
     return true;
   }
 
-  async function mixNow() {
+  async function mixNow(plan) {
     if (!running) { setStatus('Press START first.'); return; }
     if (paused) { setStatus('Paused — press RESUME first.'); return; }
     if (mixing || mixLock) { setStatus('Already mixing…'); return; }
@@ -761,7 +891,7 @@
       }
       if (!a.bpm) await a.analyze(Math.max(0, a.mediaAt(ctx.currentTime) - 20), a.mediaAt(ctx.currentTime));
       wantMix = false;
-      await doMix();
+      await (plan && plan === a.plan ? doPlannedMix(plan) : doMix());
     } catch (e) {
       console.warn('[PMX] mix failed', e);
       setStatus('Mix error: ' + e.message);
@@ -864,6 +994,79 @@
     if (!running) return;
     sync = null;
     // hand over: B becomes the playing deck
+    a.unload();
+    a.lockGrid = b.lockGrid = false;
+    active = 1 - active;
+    mixing = false;
+    renderButtons();
+    setStatus('Now playing: ' + A().title);
+    glideRateHome(A());
+    schedulePrep();
+  }
+
+  // Auto-mix on the plan: B's intro rolls in under A's last phrase (bass cut), B's drop lands
+  // on A's outro downbeat with the bass swap, then A fades out over its outro.
+  async function doPlannedMix(plan) {
+    const a = A(), b = B();
+    if (!a.bpm || !b.bpm || Math.abs(a.bpm * a.video.playbackRate / b.bpm - 1) > MAX_RATE_CHANGE) return doMix();
+    mixing = true;
+    a.lockGrid = b.lockGrid = true;
+    renderButtons();
+    const rateA = a.video.playbackRate || 1;
+    b.baseRate = (a.bpm * rateA) / b.bpm;
+    b.video.playbackRate = b.baseRate;
+    const ratio = b.barLen / a.barLen;               // B media seconds per A media second
+    // cue B so that it reaches its drop exactly when A reaches its outro
+    let target;
+    for (;;) {
+      const T = ctx.currentTime + 0.4;
+      target = plan.drop - (plan.outAt - a.mediaAt(T)) * ratio;
+      if (target >= 0.02 || !running) break;
+      await sleep(Math.min(2000, (-target / ratio / rateA) * 1000 + 20));
+    }
+    if (!running) return;
+    b.video.currentTime = target;
+    await waitSeek(b.video);
+    b.fader.gain.value = 0;
+    await b.play();
+    sync = { lockCount: 0 };
+    setStatus('Lining up ' + b.title + ' — drop at ' + fmtT(plan.outAt));
+
+    const now = ctx.currentTime;
+    const realBarA = a.barLen / rateA, beat = realBarA / 4;
+    const tDrop = now + (plan.outAt - a.mediaAt(now)) / rateA;
+    const tIn = Math.max(now + 0.1, tDrop - plan.intro * realBarA);
+    const outDur = plan.outBars * realBarA;
+    const N = 128;
+    const curve = (fn) => { const c = new Float32Array(N); for (let i = 0; i < N; i++) c[i] = fn(i / (N - 1)); return c; };
+    for (const p of [a.fader.gain, b.fader.gain, a.shelf.gain, b.shelf.gain]) holdAt(p, now);
+    b.fader.gain.setValueAtTime(0, now);
+    b.shelf.gain.setValueAtTime(LOW_SHELF_CUT, now);
+    if (plan.intro > 0 && tDrop - tIn > 2 * beat) {
+      // intro comes up under A (bass cut), then full on the drop
+      b.fader.gain.setValueCurveAtTime(curve((x) => 0.85 * Math.sin(x * Math.PI / 2)), tIn, tDrop - beat - tIn);
+      b.fader.gain.linearRampToValueAtTime(1, tDrop);
+    } else {
+      b.fader.gain.setValueAtTime(0, tDrop - beat / 4);
+      b.fader.gain.linearRampToValueAtTime(1, tDrop);
+    }
+    // bass swap on the drop
+    b.shelf.gain.setValueAtTime(LOW_SHELF_CUT, tDrop - beat / 2);
+    b.shelf.gain.linearRampToValueAtTime(0, tDrop);
+    a.shelf.gain.setValueAtTime(0, tDrop - beat / 2);
+    a.shelf.gain.linearRampToValueAtTime(LOW_SHELF_CUT, tDrop);
+    // A rides its outro out
+    a.fader.gain.setValueAtTime(1, tDrop);
+    a.fader.gain.setValueCurveAtTime(curve((x) => Math.cos(x * Math.PI / 2)), tDrop + 0.01, outDur);
+    b.state = 'playing';
+    renderDecks();
+    let announced = false;
+    while (running && ctx.currentTime < tDrop + outDur + 0.1 && !(sync && sync.fadeEnd && ctx.currentTime > sync.fadeEnd + 0.1)) {
+      if (!announced && ctx.currentTime >= tIn) { announced = true; setStatus('Mixing in ' + b.title + (plan.intro ? ' — intro under the last phrase' : '') + ', drop at ' + fmtT(plan.outAt)); }
+      await sleep(100);
+    }
+    if (!running) return;
+    sync = null;
     a.unload();
     a.lockGrid = b.lockGrid = false;
     active = 1 - active;
@@ -1064,8 +1267,9 @@
       }
       // auto mix
       const remaining = (a.video.duration - mt) / (a.video.playbackRate || 1);
-      if (S.auto && !paused && isFinite(remaining) && remaining > 0 && remaining <= S.startBefore && b.state === 'ready' && !mixLock) {
-        mixNow();
+      if (S.auto && !paused && b.state === 'ready' && !mixLock) {
+        if (a.plan) { if (mt >= a.plan.startAt) mixNow(a.plan); }
+        else if (isFinite(remaining) && remaining > 0 && remaining <= S.startBefore) mixNow();
       }
     }
     renderDecks();
@@ -1144,6 +1348,8 @@
     ui.auto.checked = S.auto;
     ui.drums = el('input', { type: 'checkbox', onchange: (e) => { S.atDrums = e.target.checked; saveSettings(); } });
     ui.drums.checked = S.atDrums;
+    ui.smart = el('input', { type: 'checkbox', onchange: (e) => { S.smart = e.target.checked; saveSettings(); if (running && !mixing) makePlan(); } });
+    ui.smart.checked = S.smart;
 
     ui.queue = el('div', { class: 'q' });
     ui.addIn = el('input', { type: 'text', placeholder: 'Paste a YouTube link to queue next', style: 'flex:1' });
@@ -1166,7 +1372,8 @@
           el('label', {}, 'Auto mix at', ui.selBefore),
           el('label', { class: 'ck' }, ui.auto, 'Auto')),
         el('div', { class: 'row' }, el('label', {}, 'Tempo range', ui.selRange),
-          el('label', { class: 'ck', title: 'Next track comes in where its drums start' }, ui.drums, 'Start at drums')),
+          el('label', { class: 'ck', title: 'Next track comes in where its drums start' }, ui.drums, 'Start at drums'),
+          el('label', { class: 'ck', title: "Auto mix lands the next track's drop on this track's outro" }, ui.smart, 'Smart mix')),
         el('div', { class: 'row' }, el('span', { style: 'font-size:11px;color:#9a9aa5;flex:1', text: 'UP NEXT' }),
           el('a', { style: 'font-size:11px;color:#9a9aa5;cursor:pointer', text: '↻ refresh', onclick: () => refreshQueue() })),
         ui.queue,
@@ -1211,7 +1418,7 @@
       const u = ui.deck[i], d = decks[i];
       u.box.classList.toggle('on', running && i === active);
       if (!d || !d.videoId) { u.title.textContent = '—'; u.bpm.textContent = ''; u.time.textContent = ''; u.prog.style.width = '0'; continue; }
-      if (d.state !== 'loading') d.updateTitle();
+      if (d.state !== 'loading' && d.state !== 'scouting') d.updateTitle();
       u.title.textContent = d.title;
       u.title.title = d.title;
       const rate = d.video ? d.video.playbackRate : 1;
@@ -1244,7 +1451,7 @@
     const b = B();
     b.unload();
     renderDecks();
-    if (!prepBusy) { prepBusy = true; try { await prepareNext(); } finally { prepBusy = false; } }
+    if (!prepBusy) { prepBusy = true; try { await prepareNext(); makePlan(); } finally { prepBusy = false; } }
   }
 
   // ---------- boot ----------
