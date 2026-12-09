@@ -1,4 +1,4 @@
-// PMX Auto-DJ v0.3.1 — live beat-matched mixing of YouTube tracks.
+// PMX Auto-DJ v0.4.0 — live beat-matched mixing of YouTube tracks.
 // Two hidden-ish "decks" are same-origin YouTube watch pages in iframes.
 // Their <video> elements are routed through one Web Audio graph in this tab,
 // so we can analyse the kicks, beat-match, phase-lock and crossfade.
@@ -15,6 +15,7 @@
     startBefore: 60,        // seconds before end of current track to start auto mix
     range: 'dnb',
     auto: true,
+    atDrums: true,          // bring the next track in where its drums start (skip the intro)
   };
   const RANGES = {
     dnb: [150, 185, 'DnB / Jungle (150–185)'],
@@ -130,6 +131,7 @@
       this.frames = [];        // {mt, ct, o, s}: media time, audio-clock time, kick onset, snare onset
       this.raw = [];           // [{mt, d: Float32Array}] recent raw audio blocks (for Essentia)
       this.engine = '';
+      this.drumAt = null;      // media time where this track's drums first come in
       this.bpm = 0;
       this.barPhase = 0;       // media time of a downbeat
       this.conf = 0;
@@ -185,7 +187,7 @@
         const ct = e.playbackTime + h / sr;
         this.frames.push({ mt: this.mediaAt(ct), ct, o: on[0], s: sn });
       }
-      if (this.frames.length > 7000) this.frames.splice(0, this.frames.length - 6000);
+      if (this.frames.length > 12000) this.frames.splice(0, this.frames.length - 10000);
     }
     adShowing() {
       try {
@@ -555,7 +557,11 @@
     ctx = new AudioContext({ latencyHint: 'playback' });
     await ctx.resume();
     master = ctx.createGain();
-    master.connect(ctx.destination);
+    // gentle bus compressor: both tracks are at full volume for part of each mix
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -10; comp.knee.value = 6; comp.ratio.value = 4;
+    comp.attack.value = 0.003; comp.release.value = 0.25;
+    master.connect(comp).connect(ctx.destination);
     decks = [new Deck(0, ui.frames[0]), new Deck(1, ui.frames[1])];
     active = 0;
     running = true;
@@ -622,6 +628,44 @@
     return false;
   }
 
+  // Where do the drums first come in? Walk the track bar by bar along its beat grid and score
+  // each bar by the strongest kick/snare hits that land on its 8th-note positions (pads,
+  // basslines and noise rarely hit right on the grid). The drums start at the first bar that
+  // reaches half the level of the drum section we just analysed and holds it for 3 bars.
+  function findDrumStart(d, upTo) {
+    if (!d.bpm) return null;
+    const fr = d.frames.filter((f) => f.mt >= 0 && f.mt < upTo);
+    if (fr.length < 500 || fr[0].mt > 2) return null;     // need the track from its start
+    const bar = d.barLen, P = bar / 4;
+    const pk = (key) => { const v = fr.map((f) => f[key] || 0).sort((x, y) => x - y); return v[Math.floor(v.length * 0.995)] || 1; };
+    const ko = pk('o'), ks = pk('s');
+    // index frames by time for quick window lookups
+    const t0 = fr[0].mt, hop = (fr[fr.length - 1].mt - t0) / (fr.length - 1);
+    const peakAt = (t) => {
+      const i0 = Math.max(0, Math.floor((t - 0.03 - t0) / hop)), i1 = Math.min(fr.length - 1, Math.ceil((t + 0.03 - t0) / hop));
+      let v = 0;
+      for (let i = i0; i <= i1; i++) v = Math.max(v, fr[i].o / ko + 1.5 * (fr[i].s || 0) / ks);
+      return v;
+    };
+    let first = d.barPhase - Math.floor(d.barPhase / bar) * bar;   // first downbeat >= 0
+    const bars = [];
+    for (let t = first; t + bar <= upTo; t += bar) {
+      let sc = 0;
+      for (let k = 0; k < 8; k++) sc += Math.min(3, peakAt(t + k * P / 2));
+      bars.push({ t, sc });
+    }
+    if (bars.length < 12) return null;
+    const recent = bars.slice(-8).map((x) => x.sc).sort((x, y) => x - y);
+    const ref = recent[4];
+    if (!(ref > 0)) return null;
+    for (let i = 0; i + 2 < bars.length; i++) {
+      if (bars[i].sc >= ref * 0.5 && bars[i + 1].sc >= ref * 0.5 && bars[i + 2].sc >= ref * 0.5) {
+        return bars[i].t > upTo - 6 ? null : bars[i].t;
+      }
+    }
+    return null;
+  }
+
   async function prepareNext() {
     const b = B();
     if (!queue.length) refreshQueue();
@@ -643,24 +687,35 @@
     b.video.currentTime = 0;
     b.video.playbackRate = 1;
     await b.play();
-    let res = null;
+    let res = null, lastTry = 0;
     const t0 = Date.now();
+    // With "start at drums" on, keep listening (silently) until the drums have come in and
+    // we have a solid beat grid from the drum section — up to 100s into the track.
+    const maxScan = S.atDrums ? (wantMix ? 60 : 100) : 34;
     while (running && b === B() && b.video) {
       const mt = b.video.currentTime;
-      setStatus('Analysing next track… ' + Math.floor(mt) + 's');
+      setStatus((S.atDrums ? 'Listening for the drums in the next track… ' : 'Analysing next track… ') + Math.floor(mt) + 's');
       // 24s gives a tight tempo; if MIX NOW is waiting, 14s is enough
       const need = wantMix ? ANALYZE_SEC : 24;
-      if (mt >= need) {
-        res = await b.analyze(Math.max(0.5, mt - 30), mt);
-        if (res && (res.good || mt > 34)) break;
+      if (mt >= need && Date.now() - lastTry > 1500) {
+        lastTry = Date.now();
+        const r = await b.analyze(Math.max(0.5, mt - 24), mt);
+        if (r && (r.good || !res)) res = r;
+        if (r && r.good) {
+          if (!S.atDrums) break;
+          const d = findDrumStart(b, mt);
+          if (d !== null) { b.drumAt = d; break; }
+        }
+        if (mt > maxScan) break;
       }
-      if (Date.now() - t0 > 45000) break;
+      if (Date.now() - t0 > (maxScan + 20) * 1000) break;
       await sleep(400);
     }
     if (b !== B() || !running || !b.video) return false;
     try { b.video.pause(); } catch (e) {}
     if (!res) { b.bpm = 0; setStatus('Next track loaded (no clear beat — will blend instead of beatmatch).'); }
-    else setStatus('Next ready: ' + b.title + ' — ' + b.bpm.toFixed(1) + ' BPM (' + (b.engine || 'built-in') + ' beat grid)' + (engineFails >= 3 ? ' — Essentia off: ' + engineNote : ''));
+    else setStatus('Next ready: ' + b.title + ' — ' + b.bpm.toFixed(1) + ' BPM (' + (b.engine || 'built-in') + ' beat grid)'
+      + (S.atDrums ? (b.drumAt != null ? ', drums at ' + fmtT(b.drumAt) : ', drums from the start') : '') + (engineFails >= 3 ? ' — Essentia off: ' + engineNote : ''));
     b.state = 'ready';
     renderDecks();
     return true;
@@ -696,6 +751,7 @@
 
   async function doMix() {
     const a = A(), b = B();
+    let entry = null;
     mixing = true;
     a.lockGrid = b.lockGrid = true;
     renderButtons();
@@ -712,8 +768,12 @@
       const T = ctx.currentTime + lead;
       const fa = frac((a.mediaAt(T) - a.barPhase) / a.barLen);
       const firstBar = b.barPhase - Math.floor(b.barPhase / b.barLen) * b.barLen; // first downbeat >= 0
-      let mB = firstBar + fa * b.barLen;
-      if (mB < 0.05) mB += b.barLen;
+      // where B should come in: its first drum downbeat (or simply its first bar)
+      entry = (S.atDrums && b.drumAt != null) ? b.drumAt : firstBar;
+      // start B up to 8 bars early (silent) so it's locked before the entry point
+      const pre = Math.min(8, Math.floor((entry - 0.05) / b.barLen));
+      let mB = entry - Math.max(0, pre) * b.barLen + fa * b.barLen;
+      if (pre <= 0) mB = entry + fa * b.barLen;
       b.video.currentTime = mB;
       await waitSeek(b.video);
       setStatus('Beatmatching ' + b.bpm.toFixed(1) + ' → ' + (a.bpm * rateA).toFixed(1) + ' BPM…');
@@ -728,7 +788,7 @@
     } else {
       b.baseRate = 1;
       b.video.playbackRate = 1;
-      b.video.currentTime = 0;
+      b.video.currentTime = (S.atDrums && b.drumAt != null) ? b.drumAt : 0;
       await waitSeek(b.video);
       await b.play();
       setStatus(b.bpm ? 'Tempos too far apart (' + a.bpm.toFixed(0) + ' vs ' + b.bpm.toFixed(0) + ') — blending.' : 'Blending (no clear beat).');
@@ -738,13 +798,24 @@
     const now = ctx.currentTime;
     let fadeStart = now + 0.1;
     if (canMatch) {
-      const fa = frac((a.mediaAt(now) - a.barPhase) / a.barLen);
-      fadeStart = now + (1 - fa) * realBarA;
-      if (fadeStart - now < 0.15) fadeStart += realBarA;
+      const ahead = entry != null ? (entry - b.mediaAt(now)) / (b.video.playbackRate || 1) : -1;
+      if (ahead > 0.15) {
+        fadeStart = now + ahead;        // B's drums land exactly on one of A's downbeats
+      } else {
+        const fa = frac((a.mediaAt(now) - a.barPhase) / a.barLen);
+        fadeStart = now + (1 - fa) * realBarA;
+        if (fadeStart - now < 0.15) fadeStart += realBarA;
+      }
     }
     const N = 128;
     const up = new Float32Array(N), down = new Float32Array(N);
-    for (let i = 0; i < N; i++) { const x = i / (N - 1); up[i] = Math.sin(x * Math.PI / 2); down[i] = Math.cos(x * Math.PI / 2); }
+    // DJ-style: B comes up over the first quarter (bass cut), bass swap at the halfway bar,
+    // then A fades out over the second half.
+    for (let i = 0; i < N; i++) {
+      const x = i / (N - 1);
+      up[i] = Math.sin(Math.min(1, x / 0.25) * Math.PI / 2);
+      down[i] = x < 0.5 ? 1 : Math.cos(((x - 0.5) / 0.5) * Math.PI / 2);
+    }
     a.fader.gain.cancelScheduledValues(now); a.fader.gain.setValueAtTime(a.fader.gain.value, now);
     b.fader.gain.cancelScheduledValues(now); b.fader.gain.setValueAtTime(0, now);
     b.shelf.gain.cancelScheduledValues(now); b.shelf.gain.setValueAtTime(LOW_SHELF_CUT, now);
@@ -1044,6 +1115,8 @@
     ui.selRange = sel(Object.entries(RANGES).map(([k, v]) => [k, v[2]]), S.range, (v) => { S.range = v; saveSettings(); });
     ui.auto = el('input', { type: 'checkbox', onchange: (e) => { S.auto = e.target.checked; saveSettings(); } });
     ui.auto.checked = S.auto;
+    ui.drums = el('input', { type: 'checkbox', onchange: (e) => { S.atDrums = e.target.checked; saveSettings(); } });
+    ui.drums.checked = S.atDrums;
 
     ui.queue = el('div', { class: 'q' });
     ui.addIn = el('input', { type: 'text', placeholder: 'Paste a YouTube link to queue next', style: 'flex:1' });
@@ -1065,7 +1138,8 @@
           el('label', {}, 'Mix length', ui.selBars),
           el('label', {}, 'Auto mix at', ui.selBefore),
           el('label', { class: 'ck' }, ui.auto, 'Auto')),
-        el('div', { class: 'row' }, el('label', {}, 'Tempo range', ui.selRange)),
+        el('div', { class: 'row' }, el('label', {}, 'Tempo range', ui.selRange),
+          el('label', { class: 'ck', title: 'Next track comes in where its drums start' }, ui.drums, 'Start at drums')),
         el('div', { class: 'row' }, el('span', { style: 'font-size:11px;color:#9a9aa5;flex:1', text: 'UP NEXT' }),
           el('a', { style: 'font-size:11px;color:#9a9aa5;cursor:pointer', text: '↻ refresh', onclick: () => refreshQueue() })),
         ui.queue,
