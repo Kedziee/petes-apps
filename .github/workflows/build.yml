@@ -39,6 +39,13 @@ jobs:
             echo "::endgroup::"
           done
           python3 scripts/build_site.py
+          # browser extensions: zip each one so it downloads from the site
+          if [ -d extensions ]; then
+            for e in extensions/*/; do
+              n=$(basename "$e")
+              (cd extensions && zip -qr "../site/$n.zip" "$n")
+            done
+          fi
 
       - name: Publish APKs and page to the apk branch
         run: |

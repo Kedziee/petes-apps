@@ -1,0 +1,1004 @@
+// PMX Auto-DJ v0.2.0 — live beat-matched mixing of YouTube tracks.
+// Two hidden-ish "decks" are same-origin YouTube watch pages in iframes.
+// Their <video> elements are routed through one Web Audio graph in this tab,
+// so we can analyse the kicks, beat-match, phase-lock and crossfade.
+(() => {
+  if (window.top !== window) return;
+  if (window.__pmxLoaded) return;
+  window.__pmxLoaded = true;
+
+  const HAS_CHROME = typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id;
+
+  // ---------- settings ----------
+  const S = {
+    mixBars: 16,
+    startBefore: 60,        // seconds before end of current track to start auto mix
+    range: 'dnb',
+    auto: true,
+  };
+  const RANGES = {
+    dnb: [150, 185, 'DnB / Jungle (150–185)'],
+    house: [115, 135, 'House / Techno (115–135)'],
+    hiphop: [80, 110, 'Hip-hop / Breaks (80–110)'],
+    any: [80, 185, 'Any (80–185)'],
+  };
+  const ANALYZE_SEC = 14;     // seconds of audio used to find the beat grid
+  const MAX_RATE_CHANGE = 0.08;
+  const LOW_SHELF_CUT = -26;  // dB, bass kill on the incoming deck
+
+  // ---------- state ----------
+  let ctx = null, master = null;
+  let running = false;
+  let decks = [];
+  let active = 0;            // index of the deck you're hearing
+  let mixing = false;
+  let mixLock = false;       // prevents double-triggering
+  let queue = [];            // [{id, title}]
+  let tickTimer = null, syncTimer = null;
+  let lastStatus = '';
+
+  // ---------- helpers ----------
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const frac = (x) => x - Math.floor(x);
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const fmtT = (s) => {
+    if (!isFinite(s) || s < 0) return '--:--';
+    s = Math.floor(s);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  };
+  function el(tag, attrs = {}, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'style') e.style.cssText = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (k === 'text') e.textContent = v;
+      else e.setAttribute(k, v);
+    }
+    for (const k of kids) if (k) e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k);
+    return e;
+  }
+  function videoIdFromUrl(u) {
+    try {
+      const url = new URL(u, location.href);
+      if (url.hostname === 'youtu.be') return url.pathname.slice(1, 12);
+      const v = url.searchParams.get('v');
+      if (v) return v;
+      const m = url.pathname.match(/\/(shorts|embed|live)\/([\w-]{11})/);
+      if (m) return m[2];
+    } catch (e) {}
+    if (/^[\w-]{11}$/.test(u.trim())) return u.trim();
+    return null;
+  }
+
+  // ---------- settings persistence ----------
+  function loadSettings() {
+    if (!HAS_CHROME) return Promise.resolve();
+    return new Promise((res) => {
+      try {
+        chrome.storage.local.get('pmxSettings', (d) => {
+          if (d && d.pmxSettings) Object.assign(S, d.pmxSettings);
+          res();
+        });
+      } catch (e) { res(); }
+    });
+  }
+  function saveSettings() {
+    if (!HAS_CHROME) return;
+    try { chrome.storage.local.set({ pmxSettings: S }); } catch (e) {}
+  }
+
+  // =====================================================================
+  //  DECK
+  // =====================================================================
+  class Deck {
+    constructor(idx, frame) {
+      this.idx = idx;
+      this.frame = frame;
+      this.video = null;
+      this.source = null;
+      this.reset();
+      // audio graph: input -> lowshelf -> fader -> master
+      //              input -> lowpass x2 -> analyser script (kick detector)
+      this.input = ctx.createGain();
+      this.shelf = ctx.createBiquadFilter();
+      this.shelf.type = 'lowshelf';
+      this.shelf.frequency.value = 220;
+      this.shelf.gain.value = 0;
+      this.fader = ctx.createGain();
+      this.fader.gain.value = 0;
+      this.input.connect(this.shelf).connect(this.fader).connect(master);
+
+      const lp1 = ctx.createBiquadFilter(); lp1.type = 'lowpass'; lp1.frequency.value = 140;
+      const lp2 = ctx.createBiquadFilter(); lp2.type = 'lowpass'; lp2.frequency.value = 140;
+      this.proc = ctx.createScriptProcessor(1024, 1, 1);
+      const sink = ctx.createGain(); sink.gain.value = 0;
+      this.input.connect(lp1).connect(lp2).connect(this.proc).connect(sink).connect(ctx.destination);
+      this.prevLog = 0;
+      this.proc.onaudioprocess = (e) => this.onAudio(e);
+    }
+    reset() {
+      this.videoId = null;
+      this.title = '';
+      this.state = 'empty';    // empty | loading | analyzing | ready | playing
+      this.frames = [];        // {mt, ct, o} onset frames: media time, audio-clock time, strength
+      this.bpm = 0;
+      this.barPhase = 0;       // media time of a downbeat
+      this.conf = 0;
+      this.anchor = null;      // {ct, mt, rate}
+      this.baseRate = 1;
+      this.error = '';
+    }
+    // ---- media-time <-> audio-clock mapping ----
+    updateAnchor() {
+      const v = this.video;
+      if (!v) return;
+      const now = ctx.currentTime;
+      const vt = v.currentTime;
+      const r = v.paused || v.seeking ? 0 : v.playbackRate;
+      const a = this.anchor;
+      if (!a || a.rate !== r) { this.anchor = { ct: now, mt: vt, rate: r }; return; }
+      const pred = a.mt + (now - a.ct) * a.rate;
+      const err = vt - pred;
+      if (Math.abs(err) > 0.1) this.anchor = { ct: now, mt: vt, rate: r };
+      else a.mt += err * 0.05;
+    }
+    mediaAt(ct) {
+      const a = this.anchor;
+      if (!a) return this.video ? this.video.currentTime : 0;
+      return a.mt + (ct - a.ct) * a.rate;
+    }
+    onAudio(e) {
+      const v = this.video;
+      if (!v) return;
+      this.updateAnchor();
+      if (!this.anchor || this.anchor.rate === 0 || this.adShowing()) return;
+      const data = e.inputBuffer.getChannelData(0);
+      const hop = 512, sr = ctx.sampleRate;
+      for (let h = 0; h < data.length; h += hop) {
+        let s = 0;
+        for (let i = h; i < h + hop; i++) s += data[i] * data[i];
+        const l = Math.log(1 + 2000 * s / hop);
+        const o = Math.max(0, l - this.prevLog);
+        this.prevLog = l;
+        const ct = e.playbackTime + h / sr;
+        this.frames.push({ mt: this.mediaAt(ct), ct, o });
+      }
+      if (this.frames.length > 7000) this.frames.splice(0, this.frames.length - 6000);
+    }
+    adShowing() {
+      try {
+        const p = this.frame.contentDocument.getElementById('movie_player');
+        return !!(p && p.classList.contains('ad-showing'));
+      } catch (e) { return false; }
+    }
+    // ---- loading ----
+    async load(id, title, startAt = 0) {
+      this.reset();
+      this.videoId = id;
+      this.title = title || id;
+      this.state = 'loading';
+      this.fader.gain.cancelScheduledValues(ctx.currentTime);
+      this.fader.gain.value = 0;
+      this.shelf.gain.cancelScheduledValues(ctx.currentTime);
+      this.shelf.gain.value = 0;
+      if (this.source) { try { this.source.disconnect(); } catch (e) {} this.source = null; }
+      this.video = null;
+      this.frame.src = '/watch?v=' + encodeURIComponent(id) + (startAt > 1 ? '&t=' + Math.floor(startAt) + 's' : '') + '&pmxdeck=1';
+      // grab the <video> as soon as it exists, before YouTube starts it audibly
+      const t0 = Date.now();
+      let v = null;
+      while (Date.now() - t0 < 25000) {
+        await sleep(40);
+        try {
+          const d = this.frame.contentDocument;
+          if (d && d.location.href.includes(id)) {
+            v = d.querySelector('#movie_player video, video');
+            if (v) break;
+          }
+        } catch (e) {}
+      }
+      if (!v) { this.state = 'empty'; this.error = 'Could not load video ' + id; throw new Error(this.error); }
+      v.muted = true;
+      try { v.pause(); } catch (e) {}
+      this.video = v;
+      this.styleFrame();
+      // one MediaElementSource per element, ever
+      if (!v.__pmxSource) v.__pmxSource = ctx.createMediaElementSource(v);
+      this.source = v.__pmxSource;
+      try { this.source.disconnect(); } catch (e) {}
+      this.source.connect(this.input);
+      v.addEventListener('ended', () => onDeckEnded(this));
+      // wait until it has a duration and isn't showing an ad
+      const t1 = Date.now();
+      while (Date.now() - t1 < 60000) {
+        if (v.readyState >= 1 && isFinite(v.duration) && v.duration > 0 && !this.adShowing()) break;
+        if (this.adShowing()) { v.muted = true; try { await v.play(); } catch (e) {} setStatus('Ad on deck ' + 'AB'[this.idx] + ' — waiting for it to finish…'); }
+        await sleep(200);
+      }
+      this.updateTitle();
+      try { v.pause(); } catch (e) {}
+      v.muted = false;
+      v.volume = 1;
+      if (startAt > 1 && Math.abs(v.currentTime - startAt) > 1) v.currentTime = startAt;
+      this.state = 'loaded';
+    }
+    updateTitle() {
+      try {
+        const t = this.frame.contentDocument.title.replace(/^\(\d+\)\s*/, '').replace(/ - YouTube$/, '');
+        if (t && t !== 'YouTube') this.title = t;
+      } catch (e) {}
+    }
+    styleFrame() {
+      try {
+        const d = this.frame.contentDocument;
+        if (d.getElementById('pmx-deck-style')) return;
+        const st = d.createElement('style');
+        st.id = 'pmx-deck-style';
+        st.textContent = `
+          html, body { overflow: hidden !important; background: #000 !important; }
+          #masthead-container, #secondary, #below, #chat, ytd-comments, tp-yt-app-drawer { display: none !important; }
+          #movie_player { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; z-index: 99999 !important; }
+          #movie_player video { width: 100vw !important; height: 100vh !important; left: 0 !important; top: 0 !important; object-fit: cover; }
+          .ytp-chrome-bottom, .ytp-chrome-top, .ytp-gradient-bottom, .ytp-gradient-top, .ytp-pause-overlay, .ytp-ce-element, .ytp-autonav-endscreen-countdown-overlay { display: none !important; }`;
+        (d.head || d.documentElement).appendChild(st);
+      } catch (e) {}
+    }
+    async play() {
+      const v = this.video;
+      if (!v) return;
+      v.muted = false;
+      try { await v.play(); } catch (e) { console.warn('[PMX] play failed', e); }
+    }
+    // ---- beat grid ----
+    analyze(fromMt, toMt) {
+      const [minB, maxB] = RANGES[S.range] || RANGES.dnb;
+      const res = findBeatGrid(this.frames, fromMt, toMt, minB, maxB);
+      if (res) { this.bpm = res.bpm; this.barPhase = res.barPhase; this.conf = res.conf; }
+      return res;
+    }
+    get barLen() { return this.bpm ? 240 / this.bpm : 0; } // media seconds
+    unload() {
+      if (this.video) { try { this.video.pause(); } catch (e) {} }
+      if (this.source) { try { this.source.disconnect(); } catch (e) {} }
+      this.source = null;
+      this.video = null;
+      this.frame.src = 'about:blank';
+      this.reset();
+    }
+  }
+
+  // =====================================================================
+  //  BEAT GRID (tempo + downbeat) from low-band onset frames
+  // =====================================================================
+  function findBeatGrid(frames, fromMt, toMt, minB, maxB) {
+    const dt = 0.01;
+    const n = Math.floor((toMt - fromMt) / dt);
+    if (n < 600) return null;
+    const arr = new Float32Array(n);
+    let cnt = 0;
+    for (const f of frames) {
+      if (f.mt < fromMt || f.mt >= toMt) continue;
+      const i = Math.floor((f.mt - fromMt) / dt);
+      if (f.o > arr[i]) arr[i] = f.o;
+      cnt++;
+    }
+    if (cnt < n * 0.5) return null;
+    // light smoothing
+    const sm = new Float32Array(n);
+    for (let i = 0; i < n; i++) sm[i] = 0.25 * (arr[i - 1] || 0) + 0.5 * arr[i] + 0.25 * (arr[i + 1] || 0);
+    let mean = 0; for (const x of sm) mean += x; mean /= n;
+    const z = new Float32Array(n); for (let i = 0; i < n; i++) z[i] = sm[i] - mean;
+    const maxLag = Math.ceil(4 * 60 / minB / dt) + 2;
+    const ac = new Float32Array(maxLag + 1);
+    for (let L = 0; L <= maxLag; L++) {
+      let s = 0;
+      for (let i = 0; i + L < n; i++) s += z[i] * z[i + L];
+      ac[L] = s / (n - L);
+    }
+    if (ac[0] <= 0) return null;
+    const acAt = (lag) => { const i = Math.floor(lag), f = lag - i; return i + 1 > maxLag ? 0 : ac[i] * (1 - f) + ac[i + 1] * f; };
+    const W = [1, 0.7, 0.5, 0.9];
+    const score = (bpm) => { const p = 60 / bpm / dt; let s = 0; for (let k = 1; k <= 4; k++) s += W[k - 1] * acAt(k * p); return s; };
+    let best = minB, bestS = -Infinity;
+    const scores = [];
+    for (let b = minB; b <= maxB; b += 0.1) { const s = score(b); scores.push(s); if (s > bestS) { bestS = s; best = b; } }
+    for (let b = best - 0.15; b <= best + 0.15; b += 0.01) { const s = score(b); if (s > bestS) { bestS = s; best = b; } }
+    scores.sort((a, b) => a - b);
+    const med = scores[Math.floor(scores.length / 2)];
+    const conf = (bestS - med) / (ac[0] * 3.1);
+    // Fine tempo: phase coherence of the raw onsets at the bar, half-bar, beat and 8th-note
+    // rates together. DnB grooves cancel out at any single rate (kick on 1 and the "and" of 2),
+    // but together they peak sharply at the real tempo.
+    const win = frames.filter((f) => f.mt >= fromMt && f.mt < toMt && f.o > 0);
+    const coh = (b) => {
+      let tot = 0;
+      for (const h of [0.25, 0.5, 1, 2]) {
+        const w = 2 * Math.PI * b * h / 60;
+        let re = 0, im = 0;
+        for (const f of win) { const x = w * f.mt; re += f.o * Math.cos(x); im += f.o * Math.sin(x); }
+        tot += Math.hypot(re, im);
+      }
+      return tot;
+    };
+    let fine = best, fineS = -1;
+    for (let b = Math.max(minB - 1, best - 1.5); b <= Math.min(maxB + 1, best + 1.5); b += 0.01) {
+      const s = coh(b);
+      if (s > fineS) { fineS = s; fine = b; }
+    }
+    best = fine;
+    // beat phase: comb over the most recent ~12s at the final tempo
+    const P = 60 / best;
+    const phFrom = Math.max(0, (toMt - fromMt) - 12);
+    let bestPh = 0, bestPS = -1;
+    for (let ph = 0; ph < P; ph += 0.005) {
+      let s = 0;
+      const k0 = Math.ceil((phFrom - ph) / P);
+      for (let t = ph + Math.max(0, k0) * P; t < (n - 1) * dt; t += P) s += sm[Math.round(t / dt)];
+      if (s > bestPS) { bestPS = s; bestPh = ph; }
+    }
+    // downbeat: which of the 4 beats carries the strongest low-end hit (the kick on "1")
+    let bestB = 0, bestBS = -1;
+    for (let b = 0; b < 4; b++) {
+      let s = 0;
+      for (let t = bestPh + b * P; t < (n - 1) * dt; t += 4 * P) {
+        const i = Math.round(t / dt);
+        s += Math.max(sm[i - 1] || 0, sm[i], sm[i + 1] || 0);
+      }
+      if (s > bestBS) { bestBS = s; bestB = b; }
+    }
+    return { bpm: Math.round(best * 100) / 100, barPhase: fromMt + bestPh + bestB * P, conf };
+  }
+
+  // =====================================================================
+  //  QUEUE
+  // =====================================================================
+  function scanQueue() {
+    const curId = videoIdFromUrl(location.href);
+    const seen = new Set([curId, ...decks.map((d) => d.videoId)]);
+    const items = [];
+    // 1) playlist panel (items after the selected one)
+    const rows = [...document.querySelectorAll('ytd-playlist-panel-video-renderer')];
+    if (rows.length) {
+      let after = false;
+      for (const r of rows) {
+        if (r.hasAttribute('selected')) { after = true; continue; }
+        if (!after) continue;
+        const a = r.querySelector('a#wc-endpoint, a[href*="/watch?v="]');
+        const id = a && videoIdFromUrl(a.href);
+        if (!id || seen.has(id)) continue;
+        seen.add(id);
+        const t = (r.querySelector('#video-title') || {}).textContent || id;
+        items.push({ id, title: t.trim() });
+      }
+    }
+    // 2) otherwise "Up next" recommendations (one card has several links: keep the real title)
+    if (!items.length) {
+      const titles = new Map();
+      for (const a of document.querySelectorAll('#secondary a[href*="/watch?v="]')) {
+        const id = videoIdFromUrl(a.href);
+        if (!id || seen.has(id)) continue;
+        const t = (a.getAttribute('title') || a.getAttribute('aria-label') || a.textContent || '').trim().split('\n')[0].trim();
+        if (!titles.has(id)) titles.set(id, '');
+        if (t && !/^[\d:]+/.test(t) && t.length > titles.get(id).length) titles.set(id, t);
+      }
+      for (const [id, t] of titles) {
+        if (!t) continue;
+        items.push({ id, title: t.slice(0, 120) });
+        if (items.length >= 15) break;
+      }
+    }
+    return items;
+  }
+  function refreshQueue(keepManual = true) {
+    const manual = keepManual ? queue.filter((q) => q.manual) : [];
+    const scanned = scanQueue().filter((q) => !manual.some((m) => m.id === q.id));
+    queue = [...manual, ...scanned];
+    renderQueue();
+  }
+
+  // =====================================================================
+  //  ENGINE
+  // =====================================================================
+  const A = () => decks[active];
+  const B = () => decks[1 - active];
+
+  async function start() {
+    if (running) return;
+    const curId = videoIdFromUrl(location.href);
+    const mainV = document.querySelector('#movie_player video');
+    if (!curId || !mainV) { setStatus('Open a YouTube video (or playlist) first, then press START.'); return; }
+    ctx = new AudioContext({ latencyHint: 'playback' });
+    await ctx.resume();
+    master = ctx.createGain();
+    master.connect(ctx.destination);
+    decks = [new Deck(0, ui.frames[0]), new Deck(1, ui.frames[1])];
+    active = 0;
+    running = true;
+    renderButtons();
+    refreshQueue(false);
+    const startAt = mainV.currentTime;
+    const title = document.title.replace(/^\(\d+\)\s*/, '').replace(/ - YouTube$/, '');
+    try { mainV.pause(); } catch (e) {}
+    setStatus('Loading current track onto deck A…');
+    try {
+      await A().load(curId, title, startAt);
+    } catch (e) { setStatus('Error: ' + e.message); stop(); return; }
+    A().fader.gain.value = 1;
+    A().state = 'playing';
+    await A().play();
+    setStatus('Playing. Listening for the beat…');
+    tickTimer = setInterval(tick, 250);
+    syncTimer = setInterval(syncTick, 50);
+    // analyse current track once enough audio has played
+    schedulePrep();
+  }
+
+  function stop() {
+    running = false;
+    mixing = false; mixLock = false;
+    clearInterval(tickTimer); clearInterval(syncTimer);
+    for (const d of decks) d.unload();
+    decks = [];
+    if (ctx) { try { ctx.close(); } catch (e) {} }
+    ctx = null;
+    renderButtons();
+    renderDecks();
+    setStatus('Stopped.');
+  }
+
+  // Analyse the playing track, then preload + analyse the next one on the idle deck.
+  let prepBusy = false;
+  async function schedulePrep() {
+    if (prepBusy) return;
+    prepBusy = true;
+    try {
+      await analyzeActive();
+      if (running && !mixing && B().state !== 'ready') await prepareNext();
+    } catch (e) {
+      console.warn('[PMX]', e);
+      setStatus('Error: ' + e.message);
+    }
+    prepBusy = false;
+  }
+
+  async function analyzeActive() {
+    const d = A();
+    const t0 = Date.now();
+    while (running && d === A()) {
+      const now = d.mediaAt(ctx.currentTime);
+      const span = d.frames.length ? now - Math.max(d.frames[0].mt, now - 30) : 0;
+      if (span >= ANALYZE_SEC) {
+        const r = d.analyze(now - Math.min(span, 30), now);
+        if (r && r.conf > 0.04) return true;
+      }
+      if (Date.now() - t0 > 60000) return false;
+      await sleep(500);
+    }
+    return false;
+  }
+
+  async function prepareNext() {
+    const b = B();
+    if (!queue.length) refreshQueue();
+    const next = queue.shift();
+    renderQueue();
+    if (!next) { setStatus('Queue is empty — add a URL below or open a playlist.'); return false; }
+    setStatus('Loading next: ' + next.title);
+    try {
+      await b.load(next.id, next.title, 0);
+    } catch (e) {
+      setStatus('Skipped (would not load): ' + next.title);
+      b.unload();
+      return prepareNext();
+    }
+    if (b !== B() || !b.video) return false;
+    // play muted (fader at 0) from the top to find its beat grid
+    b.state = 'analyzing';
+    b.fader.gain.value = 0;
+    b.video.currentTime = 0;
+    b.video.playbackRate = 1;
+    await b.play();
+    let res = null;
+    const t0 = Date.now();
+    while (running && b === B() && b.video) {
+      const mt = b.video.currentTime;
+      setStatus('Analysing next track… ' + Math.floor(mt) + 's');
+      // 24s gives a tight tempo; if MIX NOW is waiting, 14s is enough
+      const need = wantMix ? ANALYZE_SEC : 24;
+      if (mt >= need) {
+        res = b.analyze(Math.max(0.5, mt - 30), mt);
+        if (res && (res.conf > 0.06 || mt > 34)) break;
+      }
+      if (Date.now() - t0 > 45000) break;
+      await sleep(400);
+    }
+    if (b !== B() || !running || !b.video) return false;
+    try { b.video.pause(); } catch (e) {}
+    if (!res) { b.bpm = 0; setStatus('Next track loaded (no clear beat — will blend instead of beatmatch).'); }
+    else setStatus('Next ready: ' + b.title + ' — ' + b.bpm.toFixed(1) + ' BPM');
+    b.state = 'ready';
+    renderDecks();
+    return true;
+  }
+
+  async function mixNow() {
+    if (!running) { setStatus('Press START first.'); return; }
+    if (mixing || mixLock) { setStatus('Already mixing…'); return; }
+    mixLock = true;
+    try {
+      const a = A(), b = B();
+      if (b.state !== 'ready') {
+        wantMix = true;
+        setStatus('Getting the next track ready…');
+        if (prepBusy) { while (prepBusy && running) await sleep(200); }
+        if (B().state !== 'ready') { const ok = await prepareNext(); if (!ok) { mixLock = false; return; } }
+      }
+      if (!a.bpm) a.analyze(Math.max(0, a.mediaAt(ctx.currentTime) - 20), a.mediaAt(ctx.currentTime));
+      wantMix = false;
+      await doMix();
+    } catch (e) {
+      console.warn('[PMX] mix failed', e);
+      setStatus('Mix error: ' + e.message);
+      mixing = false;
+      renderButtons();
+    }
+    wantMix = false;
+    mixLock = false;
+  }
+
+  let wantMix = false;
+  let sync = null; // {target rate, lock count} while B is being phase-locked to A
+
+  async function doMix() {
+    const a = A(), b = B();
+    mixing = true;
+    renderButtons();
+    const canMatch = a.bpm > 0 && b.bpm > 0 && Math.abs(a.bpm * a.video.playbackRate / b.bpm - 1) <= MAX_RATE_CHANGE;
+    const rateA = a.video.playbackRate;
+    const realBarA = canMatch ? a.barLen / rateA : 240 / 172;
+    const mixDur = S.mixBars * realBarA;
+
+    if (canMatch) {
+      b.baseRate = (a.bpm * rateA) / b.bpm;
+      b.video.playbackRate = b.baseRate;
+      // cue B so its bar position matches A's bar position a moment from now
+      const lead = 0.5;
+      const T = ctx.currentTime + lead;
+      const fa = frac((a.mediaAt(T) - a.barPhase) / a.barLen);
+      const firstBar = b.barPhase - Math.floor(b.barPhase / b.barLen) * b.barLen; // first downbeat >= 0
+      let mB = firstBar + fa * b.barLen;
+      if (mB < 0.05) mB += b.barLen;
+      b.video.currentTime = mB;
+      await waitSeek(b.video);
+      setStatus('Beatmatching ' + b.bpm.toFixed(1) + ' → ' + (a.bpm * rateA).toFixed(1) + ' BPM…');
+      b.fader.gain.value = 0;
+      await b.play();
+      // phase-lock (B still silent)
+      sync = { lockCount: 0 };
+      const t0 = Date.now();
+      // wait until the grids are locked and the kicks are confirmed lined up by ear (max ~8s)
+      while (running && Date.now() - t0 < 8000 && !(sync.lockCount >= 6 && (sync.earGood >= 1 || Date.now() - t0 > 4500))) await sleep(50);
+      if (!running) return;
+    } else {
+      b.baseRate = 1;
+      b.video.playbackRate = 1;
+      b.video.currentTime = 0;
+      await waitSeek(b.video);
+      await b.play();
+      setStatus(b.bpm ? 'Tempos too far apart (' + a.bpm.toFixed(0) + ' vs ' + b.bpm.toFixed(0) + ') — blending.' : 'Blending (no clear beat).');
+    }
+
+    // start the fade on A's next downbeat
+    const now = ctx.currentTime;
+    let fadeStart = now + 0.1;
+    if (canMatch) {
+      const fa = frac((a.mediaAt(now) - a.barPhase) / a.barLen);
+      fadeStart = now + (1 - fa) * realBarA;
+      if (fadeStart - now < 0.15) fadeStart += realBarA;
+    }
+    const N = 128;
+    const up = new Float32Array(N), down = new Float32Array(N);
+    for (let i = 0; i < N; i++) { const x = i / (N - 1); up[i] = Math.sin(x * Math.PI / 2); down[i] = Math.cos(x * Math.PI / 2); }
+    a.fader.gain.cancelScheduledValues(now); a.fader.gain.setValueAtTime(a.fader.gain.value, now);
+    b.fader.gain.cancelScheduledValues(now); b.fader.gain.setValueAtTime(0, now);
+    b.shelf.gain.cancelScheduledValues(now); b.shelf.gain.setValueAtTime(LOW_SHELF_CUT, now);
+    a.fader.gain.setValueCurveAtTime(down, fadeStart, mixDur);
+    b.fader.gain.setValueCurveAtTime(up, fadeStart, mixDur);
+    // bass swap at the halfway bar
+    const swap = fadeStart + Math.round(S.mixBars / 2) * realBarA;
+    const beat = realBarA / 4;
+    a.shelf.gain.setValueAtTime(0, swap - beat);
+    a.shelf.gain.linearRampToValueAtTime(LOW_SHELF_CUT, swap);
+    b.shelf.gain.setValueAtTime(LOW_SHELF_CUT, swap - beat);
+    b.shelf.gain.linearRampToValueAtTime(0, swap);
+
+    setStatus('Mixing in ' + b.title + ' over ' + S.mixBars + ' bars…');
+    b.state = 'playing';
+    renderDecks();
+
+    // wait for the fade to finish
+    while (running && ctx.currentTime < fadeStart + mixDur + 0.1 && !(sync && sync.fadeEnd && ctx.currentTime > sync.fadeEnd + 0.1)) await sleep(100);
+    if (!running) return;
+    sync = null;
+    // hand over: B becomes the playing deck
+    a.unload();
+    active = 1 - active;
+    mixing = false;
+    renderButtons();
+    setStatus('Now playing: ' + A().title);
+    glideRateHome(A());
+    schedulePrep();
+  }
+
+  function waitSeek(v) {
+    return new Promise((res) => {
+      if (!v.seeking) return setTimeout(res, 30);
+      const done = () => { v.removeEventListener('seeked', done); res(); };
+      v.addEventListener('seeked', done);
+      setTimeout(done, 3000);
+    });
+  }
+
+  // After a mix, ease the tempo back to the track's own speed over ~16 bars.
+  async function glideRateHome(d) {
+    const v = d.video;
+    if (!v || Math.abs(v.playbackRate - 1) < 0.002) return;
+    const from = v.playbackRate, steps = 40, ms = (S.mixBars * (d.barLen || 1.4) * 1000) / steps;
+    for (let i = 1; i <= steps; i++) {
+      await sleep(ms);
+      if (d.video !== v || mixing) return;
+      v.playbackRate = from + (1 - from) * (i / steps);
+    }
+    d.baseRate = 1;
+  }
+
+  // Compare what you actually hear: cross-correlate the two decks' kick envelopes over the
+  // last few seconds (on the shared audio clock). Returns how many seconds B's kicks land
+  // after A's (+ = B late), or null if there isn't a clear answer (e.g. a breakdown).
+  function measureLag(a, b, maxLag, span = 4) {
+    const fa = a.frames, fb = b.frames;
+    if (fa.length < 100 || fb.length < 100) return null;
+    const t1 = Math.min(fa[fa.length - 1].ct, fb[fb.length - 1].ct);
+    const t0 = t1 - span;
+    const dt = 0.005, n = Math.floor((t1 - t0) / dt);
+    const env = (fr) => {
+      const e = new Float32Array(n);
+      for (let i = fr.length - 1; i >= 0 && fr[i].ct >= t0; i--) {
+        const k = Math.floor((fr[i].ct - t0) / dt);
+        if (k >= 0 && k < n) { e[k] += fr[i].o; if (k + 1 < n) e[k + 1] += fr[i].o * 0.5; if (k > 0) e[k - 1] += fr[i].o * 0.5; }
+      }
+      return e;
+    };
+    const ea = env(fa), eb = env(fb);
+    let sa = 0, sb = 0;
+    for (let i = 0; i < n; i++) { sa += ea[i]; sb += eb[i]; }
+    if (sa < 1 || sb < 1) return null;
+    const M = Math.floor(maxLag / dt);
+    const corr = [];
+    let best = 0, bestV = -Infinity;
+    for (let L = -M; L <= M; L++) {
+      let v = 0;
+      for (let i = Math.max(0, -L); i < n && i + L < n; i++) v += ea[i] * eb[i + L];
+      corr.push(v);
+      if (v > bestV) { bestV = v; best = L; }
+    }
+    const sorted = corr.slice().sort((x, y) => x - y);
+    const med = sorted[Math.floor(sorted.length / 2)];
+    if (!(bestV > med * 2.2 && bestV > 0) || Math.abs(best) > M * 0.7) return null;
+    // sub-sample peak
+    const i = best + M;
+    let off = 0;
+    if (i > 0 && i < corr.length - 1) {
+      const y0 = corr[i - 1], y1 = corr[i], y2 = corr[i + 1];
+      const den = y0 - 2 * y1 + y2;
+      if (den < 0) off = 0.5 * (y0 - y2) / den;
+    }
+    return (best + off) * dt;
+  }
+
+  // Phase-lock loop: keeps B's downbeats on A's downbeats during a mix.
+  // Grid loop every 50ms (small tempo nudges); while B is still silent, an "ear check"
+  // also compares the real kicks and fine-tunes B's grid.
+  function syncTick() {
+    if (!running || !sync || !mixing) return;
+    const a = A(), b = B();
+    if (!a.video || !b.video || b.video.paused) return;
+    a.updateAnchor(); b.updateAnchor();
+    const now = ctx.currentTime;
+    const rateA = a.video.playbackRate || 1;
+    const audible = b.fader.gain.value > 0.02;
+    const fa = frac((a.mediaAt(now) - a.barPhase) / a.barLen);
+    const fb = frac((b.mediaAt(now) - b.barPhase) / b.barLen);
+    let d = fb - fa;
+    if (d >= 0.5) d -= 1;
+    if (d < -0.5) d += 1;
+    const errReal = d * a.barLen / rateA;   // + means B is ahead on the grid
+    if (Math.abs(errReal) > 0.3 && !audible) {
+      if (!sync.seekUntil || now > sync.seekUntil) {
+        b.video.currentTime = Math.max(0, b.video.currentTime - d * b.barLen);
+        sync.seekUntil = now + 0.6;
+        sync.lockCount = 0;
+        sync.nextEar = now + 2;
+      }
+      return;
+    }
+    if (audible && Math.abs(errReal) > 0.12) {
+      sync.badSince = sync.badSince || now;
+      if (now - sync.badSince > 1.2 && !sync.bailed) bailOut(a, b, now);
+    } else sync.badSince = 0;
+    const lim = audible ? 0.03 : 0.06;
+    const corr = clamp(-errReal * (audible ? 0.7 : 1.2), -lim, lim);
+    const want = b.baseRate * (1 + corr);
+    if (Math.abs(b.video.playbackRate - want) > 0.0005) b.video.playbackRate = want;
+    sync.lockCount = Math.abs(errReal) < 0.02 ? sync.lockCount + 1 : 0;
+
+    // ear check — only while B is still silent (lock phase). Real-music kick envelopes are
+    // messy, so a reading must repeat (within 15ms) before it moves the grid, and each move
+    // is capped at 15ms. Once B is audible the grid lock alone carries the mix.
+    if (audible) return;
+    if (!sync.nextEar) sync.nextEar = now + 1.5;
+    if (now < sync.nextEar) return;
+    sync.nextEar = now + 1.5;
+    const beatReal = a.barLen / 4 / rateA;
+    const lag = measureLag(a, b, beatReal * 0.45);
+    if (lag === null) { sync.prevLag = null; return; }
+    sync.earChecks = (sync.earChecks || 0) + 1;
+    const settled = lag + errReal;   // where B's kicks land once the grid loop settles
+    const agrees = sync.prevLag != null && Math.abs(lag - sync.prevLag) < 0.015;
+    sync.prevLag = lag;
+    if (Math.abs(settled) < 0.012) { if (agrees) sync.earGood = (sync.earGood || 0) + 1; return; }
+    sync.earGood = 0;
+    if (agrees) {
+      b.barPhase += clamp(settled * 0.6, -0.015, 0.015) * b.video.playbackRate;
+      sync.prevLag = null;
+    }
+  }
+
+  function holdAt(param, t) {
+    if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(t);
+    else { const v = param.value; param.cancelScheduledValues(0); param.setValueAtTime(v, t); }
+  }
+
+  // Beat-sync lost while both are audible: finish the crossfade over ~2 beats so it
+  // never turns into a long trainwreck.
+  function bailOut(a, b, now) {
+    sync.bailed = true;
+    const t = 2 * (a.barLen / 4) / (a.video.playbackRate || 1);
+    for (const [d, to] of [[a, 0], [b, 1]]) {
+      holdAt(d.fader.gain, now);
+      d.fader.gain.linearRampToValueAtTime(to, now + t);
+      holdAt(d.shelf.gain, now);
+      d.shelf.gain.linearRampToValueAtTime(to ? 0 : LOW_SHELF_CUT, now + t);
+    }
+    sync.fadeEnd = now + t;
+    console.log('[PMX] beat-sync lost, finishing the blend early');
+  }
+
+  function onDeckEnded(d) {
+    if (!running) return;
+    if (d === A() && !mixing) {
+      // track ended before a mix happened — bring the next one in right away
+      mixNow();
+    }
+  }
+
+  // Housekeeping + auto mix trigger.
+  let reAnalyzeAt = 0;
+  function tick() {
+    if (!running) return;
+    const a = A(), b = B();
+    // keep YouTube from un-routing or auto-playing other videos inside decks
+    for (const d of decks) {
+      if (!d.video) continue;
+      if (d.video.muted && d.state !== 'loading') d.video.muted = false;
+      try {
+        const href = d.frame.contentWindow.location.href;
+        if (d.videoId && !href.includes(d.videoId) && !d.video.paused) d.video.pause();
+      } catch (e) {}
+      if (d === b && !mixing && d.state === 'ready' && !d.video.paused) d.video.pause();
+    }
+    // keep the main YouTube player quiet
+    const mainV = document.querySelector('#movie_player video');
+    if (mainV && !mainV.paused && !decks.some((d) => d.video === mainV)) mainV.pause();
+
+    if (a && a.video && !mixing) {
+      const mt = a.mediaAt(ctx.currentTime);
+      // refine the playing track's grid every ~10s
+      if (Date.now() > reAnalyzeAt && a.frames.length) {
+        reAnalyzeAt = Date.now() + 10000;
+        const span = mt - Math.max(a.frames[0].mt, mt - 30);
+        if (span >= ANALYZE_SEC) {
+          const keep = { bpm: a.bpm, barPhase: a.barPhase, conf: a.conf };
+          const r = a.analyze(mt - span, mt);
+          if (!r || r.conf < 0.03) Object.assign(a, keep);
+        }
+      }
+      // auto mix
+      const remaining = (a.video.duration - mt) / (a.video.playbackRate || 1);
+      if (S.auto && isFinite(remaining) && remaining > 0 && remaining <= S.startBefore && b.state === 'ready' && !mixLock) {
+        mixNow();
+      }
+    }
+    renderDecks();
+  }
+
+  // =====================================================================
+  //  UI (shadow DOM panel)
+  // =====================================================================
+  const ui = {};
+  function buildUI() {
+    const host = el('div', { id: 'pmx-host', style: 'position:fixed;z-index:2147483646;right:16px;bottom:16px;' });
+    const root = host.attachShadow({ mode: 'open' });
+    const css = el('style');
+    css.textContent = `
+      :host { all: initial; }
+      .p { font: 13px/1.35 system-ui, Segoe UI, Roboto, sans-serif; color: #eee; background: #121214f2; border: 1px solid #333; border-radius: 12px; width: 360px; box-shadow: 0 8px 30px #000a; overflow: hidden; }
+      .hd { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #1d1d22; cursor: move; user-select: none; }
+      .logo { font-weight: 800; letter-spacing: 1px; color: #ff3d6e; }
+      .hd .sp { flex: 1; }
+      .x { background: none; border: 0; color: #aaa; font-size: 16px; cursor: pointer; }
+      .bd { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+      .row { display: flex; gap: 6px; align-items: center; }
+      button.b { flex: 1; padding: 8px; border-radius: 8px; border: 0; font-weight: 700; cursor: pointer; background: #2a2a31; color: #eee; }
+      button.b:hover { background: #34343c; }
+      button.b:disabled { opacity: .4; cursor: default; }
+      button.go { background: #ff3d6e; color: #fff; }
+      button.go:hover { background: #ff5a84; }
+      .decks { display: flex; gap: 6px; }
+      .deck { flex: 1; background: #1b1b20; border-radius: 8px; padding: 6px; border: 2px solid transparent; min-width: 0; }
+      .deck.on { border-color: #ff3d6e; }
+      .deck iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 4px; background: #000; pointer-events: none; display: block; }
+      .dl { font-weight: 800; color: #888; font-size: 11px; }
+      .tt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; margin-top: 4px; }
+      .meta { font-size: 11px; color: #9a9aa5; display: flex; justify-content: space-between; }
+      .bar { height: 3px; background: #333; border-radius: 2px; margin-top: 3px; }
+      .bar > div { height: 100%; background: #ff3d6e; width: 0; border-radius: 2px; }
+      .st { font-size: 12px; color: #c9c9d2; background: #1b1b20; padding: 6px 8px; border-radius: 6px; min-height: 16px; }
+      select, input[type=text] { background: #1b1b20; color: #eee; border: 1px solid #333; border-radius: 6px; padding: 4px; font-size: 12px; min-width: 0; }
+      label { font-size: 11px; color: #9a9aa5; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+      label.ck { flex-direction: row; align-items: center; gap: 4px; flex: 0 0 auto; }
+      .q { max-height: 120px; overflow: auto; font-size: 12px; }
+      .q div { display: flex; gap: 6px; padding: 2px 0; border-bottom: 1px solid #222; }
+      .q span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .q a { color: #888; cursor: pointer; }
+      .min .bd { display: none; }`;
+    root.appendChild(css);
+
+    ui.frames = [el('iframe', { allow: 'autoplay' }), el('iframe', { allow: 'autoplay' })];
+    const mkDeck = (i) => {
+      const d = { box: el('div', { class: 'deck' }) };
+      d.label = el('div', { class: 'dl', text: 'DECK ' + 'AB'[i] });
+      d.title = el('div', { class: 'tt', text: '—' });
+      d.bpm = el('span', { text: '' });
+      d.time = el('span', { text: '' });
+      d.prog = el('div');
+      d.box.append(d.label, ui.frames[i], d.title, el('div', { class: 'meta' }, d.bpm, d.time), el('div', { class: 'bar' }, d.prog));
+      return d;
+    };
+    ui.deck = [mkDeck(0), mkDeck(1)];
+
+    ui.startBtn = el('button', { class: 'b go', text: '▶ START', onclick: () => (running ? stop() : start()) });
+    ui.mixBtn = el('button', { class: 'b go', text: 'MIX NOW', onclick: () => mixNow() });
+    ui.skipBtn = el('button', { class: 'b', text: 'Skip next', onclick: skipNext });
+    ui.status = el('div', { class: 'st', text: 'Open a YouTube track or playlist, then press START.' });
+
+    const sel = (opts, val, onch) => {
+      const s = el('select', { onchange: (e) => onch(e.target.value) });
+      for (const [v, t] of opts) { const o = el('option', { value: v, text: t }); if (String(v) === String(val)) o.selected = true; s.appendChild(o); }
+      return s;
+    };
+    ui.selBars = sel([[8, '8 bars'], [16, '16 bars'], [32, '32 bars']], S.mixBars, (v) => { S.mixBars = +v; saveSettings(); });
+    ui.selBefore = sel([[30, '30s'], [45, '45s'], [60, '60s'], [90, '90s'], [120, '2 min']], S.startBefore, (v) => { S.startBefore = +v; saveSettings(); });
+    ui.selRange = sel(Object.entries(RANGES).map(([k, v]) => [k, v[2]]), S.range, (v) => { S.range = v; saveSettings(); });
+    ui.auto = el('input', { type: 'checkbox', onchange: (e) => { S.auto = e.target.checked; saveSettings(); } });
+    ui.auto.checked = S.auto;
+
+    ui.queue = el('div', { class: 'q' });
+    ui.addIn = el('input', { type: 'text', placeholder: 'Paste a YouTube link to queue next', style: 'flex:1' });
+    const addBtn = el('button', { class: 'b', style: 'flex:0 0 auto', text: 'Add', onclick: addFromInput });
+    ui.addIn.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') addFromInput(); });
+    ui.addIn.addEventListener('keyup', (e) => e.stopPropagation());
+    ui.addIn.addEventListener('keypress', (e) => e.stopPropagation());
+
+    const panel = el('div', { class: 'p' },
+      el('div', { class: 'hd' },
+        el('span', { class: 'logo', text: 'PMX' }), el('span', { text: 'Auto-DJ' }), el('span', { class: 'sp' }),
+        el('button', { class: 'x', title: 'Minimise', text: '–', onclick: () => panel.classList.toggle('min') }),
+        el('button', { class: 'x', title: 'Hide (toolbar button brings it back)', text: '×', onclick: () => (host.style.display = 'none') })),
+      el('div', { class: 'bd' },
+        el('div', { class: 'decks' }, ui.deck[0].box, ui.deck[1].box),
+        el('div', { class: 'row' }, ui.startBtn, ui.mixBtn, ui.skipBtn),
+        ui.status,
+        el('div', { class: 'row' },
+          el('label', {}, 'Mix length', ui.selBars),
+          el('label', {}, 'Auto mix at', ui.selBefore),
+          el('label', { class: 'ck' }, ui.auto, 'Auto')),
+        el('div', { class: 'row' }, el('label', {}, 'Tempo range', ui.selRange)),
+        el('div', { class: 'row' }, el('span', { style: 'font-size:11px;color:#9a9aa5;flex:1', text: 'UP NEXT' }),
+          el('a', { style: 'font-size:11px;color:#9a9aa5;cursor:pointer', text: '↻ refresh', onclick: () => refreshQueue() })),
+        ui.queue,
+        el('div', { class: 'row' }, ui.addIn, addBtn)));
+    root.appendChild(panel);
+
+    // drag by header
+    const hd = panel.querySelector('.hd');
+    hd.addEventListener('mousedown', (e) => {
+      if (e.target.tagName === 'BUTTON') return;
+      const r = host.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top;
+      const mv = (ev) => { host.style.left = ev.clientX - ox + 'px'; host.style.top = ev.clientY - oy + 'px'; host.style.right = 'auto'; host.style.bottom = 'auto'; };
+      const up = () => { removeEventListener('mousemove', mv); removeEventListener('mouseup', up); };
+      addEventListener('mousemove', mv); addEventListener('mouseup', up);
+    });
+
+    document.documentElement.appendChild(host);
+    ui.host = host;
+    renderButtons();
+    renderQueue();
+  }
+
+  function setStatus(s) {
+    if (s === lastStatus) return;
+    lastStatus = s;
+    if (ui.status) ui.status.textContent = s;
+    console.log('[PMX]', s);
+  }
+  function renderButtons() {
+    if (!ui.startBtn) return;
+    ui.startBtn.textContent = running ? '■ STOP' : '▶ START';
+    ui.startBtn.classList.toggle('go', !running);
+    ui.mixBtn.disabled = !running || mixing;
+    ui.mixBtn.textContent = mixing ? 'MIXING…' : 'MIX NOW';
+  }
+  function renderDecks() {
+    if (!ui.deck) return;
+    for (let i = 0; i < 2; i++) {
+      const u = ui.deck[i], d = decks[i];
+      u.box.classList.toggle('on', running && i === active);
+      if (!d || !d.videoId) { u.title.textContent = '—'; u.bpm.textContent = ''; u.time.textContent = ''; u.prog.style.width = '0'; continue; }
+      if (d.state !== 'loading') d.updateTitle();
+      u.title.textContent = d.title;
+      u.title.title = d.title;
+      const rate = d.video ? d.video.playbackRate : 1;
+      u.bpm.textContent = d.bpm ? (d.bpm * rate).toFixed(1) + ' BPM' + (Math.abs(rate - 1) > 0.001 ? ' (' + (rate > 1 ? '+' : '') + ((rate - 1) * 100).toFixed(1) + '%)' : '') : (d.state === 'analyzing' ? 'analysing…' : d.state);
+      if (d.video && isFinite(d.video.duration)) {
+        u.time.textContent = fmtT(d.video.currentTime) + ' / ' + fmtT(d.video.duration);
+        u.prog.style.width = (100 * d.video.currentTime / d.video.duration).toFixed(1) + '%';
+      }
+    }
+  }
+  function renderQueue() {
+    if (!ui.queue) return;
+    ui.queue.textContent = '';
+    if (!queue.length) { ui.queue.appendChild(el('div', {}, el('span', { style: 'color:#777', text: 'Nothing queued — open a playlist or paste links.' }))); return; }
+    queue.slice(0, 30).forEach((q, i) => {
+      ui.queue.appendChild(el('div', {}, el('span', { text: (i + 1) + '. ' + q.title, title: q.title }),
+        el('a', { text: '✕', title: 'Remove', onclick: () => { queue.splice(i, 1); renderQueue(); } })));
+    });
+  }
+  function addFromInput() {
+    const id = videoIdFromUrl(ui.addIn.value || '');
+    if (!id) { setStatus('That doesn’t look like a YouTube link.'); return; }
+    queue.unshift({ id, title: id, manual: true });
+    ui.addIn.value = '';
+    renderQueue();
+    setStatus('Queued next. (Applies after the track that’s already loaded, unless you press Skip next.)');
+  }
+  async function skipNext() {
+    if (!running || mixing) return;
+    const b = B();
+    b.unload();
+    renderDecks();
+    if (!prepBusy) { prepBusy = true; try { await prepareNext(); } finally { prepBusy = false; } }
+  }
+
+  // ---------- boot ----------
+  loadSettings().then(() => {
+    buildUI();
+    if (HAS_CHROME) {
+      chrome.runtime.onMessage.addListener((m) => {
+        if (m && m.type === 'pmx-toggle') ui.host.style.display = ui.host.style.display === 'none' ? '' : 'none';
+      });
+    }
+  });
+  window.__pmx = { start, stop, mixNow, get decks() { return decks; }, get queue() { return queue; }, findBeatGrid, S };
+})();
