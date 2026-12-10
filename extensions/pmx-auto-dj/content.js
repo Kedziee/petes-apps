@@ -1,4 +1,4 @@
-// PMX Auto-DJ v0.6.0 — live beat-matched mixing of YouTube tracks.
+// PMX Auto-DJ v0.6.1 — live beat-matched mixing of YouTube tracks.
 // Two hidden-ish "decks" are same-origin YouTube watch pages in iframes.
 // Their <video> elements are routed through one Web Audio graph in this tab,
 // so we can analyse the kicks, beat-match, phase-lock and crossfade.
@@ -175,7 +175,7 @@
       // keep ~45s of raw audio, tagged with media time; start over after any jump (seek)
       const blkMt = this.mediaAt(e.playbackTime);
       const prev = this.raw[this.raw.length - 1];
-      if (prev && Math.abs(blkMt - (prev.mt + n / sr * this.anchor.rate)) > 0.05) this.raw = [];
+      if (prev && Math.abs(blkMt - (prev.mt + n / sr * this.anchor.rate)) > 0.25) this.raw = [];
       this.raw.push({ mt: blkMt, d: new Float32Array(e.inputBuffer.getChannelData(3)) });
       const maxBlocks = Math.ceil(45 * sr / n);
       if (this.raw.length > maxBlocks) this.raw.splice(0, this.raw.length - maxBlocks);
@@ -294,8 +294,12 @@
       }
       if (!res) {
         const r = findBeatGrid(this.frames, fromMt, toMt, minB, maxB);
-        if (r) res = { ...r, good: r.conf > 0.04, engine: 'built-in' };
+        if (r) res = { ...r, good: r.conf > 0.04 && r.bpm > minB - 0.5 && r.bpm < maxB + 0.5, engine: 'built-in' + (this.engineMiss ? ' [' + this.engineMiss + ']' : '') };
       }
+      const tag = 'AB'[this.idx];
+      diag[tag] = res ? (res.engine + ' ' + res.bpm.toFixed(1) + ' conf ' + (+res.conf).toFixed(2) + (res.good ? '' : ' (weak)'))
+        : ('no grid (audio ' + Math.round(this.raw.length * 1024 / ctx.sampleRate) + 's)');
+      renderDiag();
       if (this.lockGrid) return res;   // never move a grid mid-mix
       if (res && res.good) { this.bpm = res.bpm; this.barPhase = res.barPhase; this.conf = res.conf; this.snare = res.snareClarity; this.engine = res.engine; }
       else if (res && !this.bpm) { this.bpm = res.bpm; this.barPhase = res.barPhase; this.conf = res.conf; this.engine = res.engine; }
@@ -401,12 +405,15 @@
   // =====================================================================
   //  ESSENTIA BEAT TRACKER (runs in the extension's background worker)
   // =====================================================================
-  let engineFails = 0, engineNote = '';
+  let engineFails = 0, engineNote = '', engineState = 'not tested';
+  const diag = { A: '', B: '' };   // last analysis summary per deck (shown in the panel)
   const engineOk = () => HAS_CHROME && engineFails < 3;
   function engineFailed(e) {
     engineFails++;
     engineNote = String(e && e.message || e);
+    engineState = 'error: ' + engineNote;
     console.warn('[PMX] beat engine problem:', engineNote);
+    renderDiag();
   }
   function sendToEngine(msg) {
     return new Promise((res, rej) => {
@@ -419,6 +426,32 @@
       } catch (e) { rej(e); }
     });
   }
+  // Quick self-test at START: 10s of synthetic 174 BPM drums through the engine.
+  async function testEngine() {
+    if (!HAS_CHROME) { engineState = 'unavailable'; renderDiag(); return; }
+    engineState = 'testing…'; renderDiag();
+    const sr = 44100, n = sr * 10, pcm = new Int16Array(n), P = 60 / 174;
+    for (let b0 = 0.2; b0 < 10; b0 += 4 * P) {
+      for (const [t, f, a] of [[b0, 60, 1], [b0 + P, 0, 0.7], [b0 + 2.5 * P, 60, 0.9], [b0 + 3 * P, 0, 0.7]]) {
+        const i0 = Math.floor(t * sr);
+        for (let i = 0; i < 0.15 * sr && i0 + i < n; i++) {
+          const env = Math.exp(-i / sr * 20) * a * 20000;
+          pcm[i0 + i] += Math.round(env * (f ? Math.sin(2 * Math.PI * f * i / sr) : (Math.random() * 2 - 1)));
+        }
+      }
+    }
+    const u8 = new Uint8Array(pcm.buffer);
+    let bin = '';
+    for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    const t0 = Date.now();
+    try {
+      const r = await sendToEngine({ type: 'pmx-beats', pcm: btoa(bin) });
+      const bpm = r.bpm < 120 ? r.bpm * 2 : r.bpm;
+      engineState = (Math.abs(bpm - 174) < 3 ? 'Essentia OK' : 'Essentia odd result ' + r.bpm.toFixed(1)) + ' (' + (Date.now() - t0) + 'ms)';
+    } catch (e) { engineFailed(e); }
+    renderDiag();
+  }
+
   // raw blocks in [fromMt, toMt] -> 44.1kHz Int16 (base64) + a map back to media time
   function takeAudio(deck, fromMt, toMt) {
     const sr = ctx.sampleRate;
@@ -450,9 +483,9 @@
   }
   async function essentiaGrid(deck, fromMt, toMt, minB, maxB) {
     const chunk = takeAudio(deck, fromMt, toMt);
-    if (!chunk) return null;
+    if (!chunk) { engineState = engineState.startsWith('Essentia OK') ? engineState : engineState; deck.engineMiss = 'not enough clean audio'; return null; }
     const r = await sendToEngine({ type: 'pmx-beats', pcm: chunk.b64 });
-    if (!r.ticks || r.ticks.length < 16) return null;
+    if (!r.ticks || r.ticks.length < 16) { deck.engineMiss = 'too few beats (' + (r.ticks ? r.ticks.length : 0) + ')'; return null; }
     // beat times (seconds into the chunk) -> media time
     const ticks = r.ticks.map((t) => chunk.mtAt(t * 44100));
     // robust straight-line fit: beat number vs time (electronic music holds its tempo)
@@ -589,6 +622,7 @@
     A().state = 'playing';
     await A().play();
     setStatus('Playing. Listening for the beat…');
+    testEngine();
     tickTimer = setInterval(tick, 250);
     syncTimer = setInterval(syncTick, 50);
     // analyse current track once enough audio has played
@@ -1309,7 +1343,7 @@
       .hd .sp { flex: 1; }
       .x { background: none; border: 0; color: #aaa; font-size: 16px; cursor: pointer; }
       .bd { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-      .row { display: flex; gap: 6px; align-items: center; }
+      .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
       button.b { flex: 1; padding: 8px 4px; white-space: nowrap; font-size: 12px; border-radius: 8px; border: 0; font-weight: 700; cursor: pointer; background: #2a2a31; color: #eee; }
       button.b:hover { background: #34343c; }
       button.b:disabled { opacity: .4; cursor: default; }
@@ -1324,6 +1358,7 @@
       .meta { font-size: 11px; color: #9a9aa5; display: flex; justify-content: space-between; }
       .bar { height: 3px; background: #333; border-radius: 2px; margin-top: 3px; }
       .bar > div { height: 100%; background: #ff3d6e; width: 0; border-radius: 2px; }
+      .dg { font-size: 10.5px; color: #8a8a96; white-space: pre-wrap; line-height: 1.3; }
       .st { font-size: 12px; color: #c9c9d2; background: #1b1b20; padding: 6px 8px; border-radius: 6px; min-height: 16px; }
       select, input[type=text] { background: #1b1b20; color: #eee; border: 1px solid #333; border-radius: 6px; padding: 4px; font-size: 12px; min-width: 0; }
       label { font-size: 11px; color: #9a9aa5; display: flex; flex-direction: column; gap: 2px; flex: 1; }
@@ -1353,6 +1388,7 @@
     ui.skipBtn = el('button', { class: 'b', text: 'Skip next', onclick: skipNext });
     ui.pauseBtn = el('button', { class: 'b', text: '⏸ PAUSE', onclick: togglePause });
     ui.status = el('div', { class: 'st', text: 'Open a YouTube track or playlist, then press START.' });
+    ui.diag = el('div', { class: 'dg' });
 
     const sel = (opts, val, onch) => {
       const s = el('select', { onchange: (e) => onch(e.target.value) });
@@ -1387,6 +1423,7 @@
         el('div', { class: 'decks' }, ui.deck[0].box, ui.deck[1].box),
         el('div', { class: 'row' }, ui.startBtn, ui.pauseBtn, ui.mixBtn, ui.skipBtn),
         ui.status,
+        ui.diag,
         el('div', { class: 'row' },
           el('label', {}, 'Mix length', ui.selBars),
           el('label', {}, 'Auto mix at', ui.selBefore),
@@ -1417,6 +1454,10 @@
     renderQueue();
   }
 
+  function renderDiag() {
+    if (!ui.diag) return;
+    ui.diag.textContent = 'Beat engine: ' + engineState + (diag.A ? '\nA: ' + diag.A : '') + (diag.B ? '\nB: ' + diag.B : '');
+  }
   function setStatus(s) {
     if (s === lastStatus) return;
     lastStatus = s;
