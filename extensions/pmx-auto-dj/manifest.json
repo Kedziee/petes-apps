@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PMX Auto-DJ",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Live auto-DJ for YouTube: beat-matches and crossfades the next track kick to kick.",
   "action": {
     "default_title": "Show / hide PMX Auto-DJ"

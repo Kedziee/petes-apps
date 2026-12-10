@@ -1,4 +1,4 @@
-// PMX Auto-DJ v0.5.2 — live beat-matched mixing of YouTube tracks.
+// PMX Auto-DJ v0.6.0 — live beat-matched mixing of YouTube tracks.
 // Two hidden-ish "decks" are same-origin YouTube watch pages in iframes.
 // Their <video> elements are routed through one Web Audio graph in this tab,
 // so we can analyse the kicks, beat-match, phase-lock and crossfade.
@@ -17,6 +17,7 @@
     auto: true,
     atDrums: true,          // bring the next track in where its drums start (skip the intro)
     smart: true,            // auto-mix on phrase: next track's drop lands where this one's outro starts
+    keylock: false,         // off = speed changes the pitch like a turntable (cleaner, tighter beats)
   };
   const RANGES = {
     dnb: [150, 185, 'DnB / Jungle (150–185)'],
@@ -280,6 +281,7 @@
       const v = this.video;
       if (!v) return;
       v.muted = false;
+      v.preservesPitch = !!S.keylock;
       try { await v.play(); } catch (e) { console.warn('[PMX] play failed', e); }
     }
     // ---- beat grid ----
@@ -1184,11 +1186,22 @@
       sync.badSince = sync.badSince || now;
       if (now - sync.badSince > 1.2 && !sync.bailed) bailOut(a, b, now);
     } else sync.badSince = 0;
-    const lim = audible ? 0.03 : 0.06;
-    const corr = clamp(-errReal * (audible ? 0.7 : 1.2), -lim, lim);
-    const want = b.baseRate * (1 + corr);
-    if (Math.abs(b.video.playbackRate - want) > 0.0005) b.video.playbackRate = want;
-    sync.lockCount = Math.abs(errReal) < 0.02 ? sync.lockCount + 1 : 0;
+    // Smooth the error (currentTime readings jitter by a few ms) and steer gently, like a DJ
+    // nudging the platter: hold the base speed while within 6ms, and let small persistent
+    // errors slowly correct the base speed itself so it stops needing nudges.
+    sync.ef = sync.ef == null ? errReal : sync.ef + 0.15 * (errReal - sync.ef);
+    const ef = sync.ef;
+    sync.err = ef;
+    if (!sync.nextRate || now >= sync.nextRate) {
+      sync.nextRate = now + 0.25;
+      let want;
+      if (!audible) want = b.baseRate * (1 + clamp(-ef * 1.2, -0.06, 0.06));
+      else if (Math.abs(ef) < 0.006) want = b.baseRate;
+      else want = b.baseRate * (1 + clamp(-ef * 0.5, -0.012, 0.012));
+      if (Math.abs(ef) < 0.05) b.baseRate *= 1 - 0.02 * ef;
+      if (Math.abs(b.video.playbackRate - want) > 0.0003) b.video.playbackRate = want;
+    }
+    sync.lockCount = Math.abs(ef) < 0.015 ? sync.lockCount + 1 : 0;
 
     // ear check — only while B is still silent (lock phase). Real-music kick envelopes are
     // messy, so a reading must repeat (within 15ms) before it moves the grid, and each move
@@ -1355,6 +1368,8 @@
     ui.drums.checked = S.atDrums;
     ui.smart = el('input', { type: 'checkbox', onchange: (e) => { S.smart = e.target.checked; saveSettings(); if (running && !mixing) makePlan(); } });
     ui.smart.checked = S.smart;
+    ui.keylock = el('input', { type: 'checkbox', onchange: (e) => { S.keylock = e.target.checked; saveSettings(); for (const d of decks) if (d.video) d.video.preservesPitch = S.keylock; } });
+    ui.keylock.checked = S.keylock;
 
     ui.queue = el('div', { class: 'q' });
     ui.addIn = el('input', { type: 'text', placeholder: 'Paste a YouTube link to queue next', style: 'flex:1' });
@@ -1378,7 +1393,8 @@
           el('label', { class: 'ck' }, ui.auto, 'Auto')),
         el('div', { class: 'row' }, el('label', {}, 'Tempo range', ui.selRange),
           el('label', { class: 'ck', title: 'Next track comes in where its drums start' }, ui.drums, 'Start at drums'),
-          el('label', { class: 'ck', title: "Auto mix lands the next track's drop on this track's outro" }, ui.smart, 'Smart mix')),
+          el('label', { class: 'ck', title: "Auto mix lands the next track's drop on this track's outro" }, ui.smart, 'Smart mix'),
+          el('label', { class: 'ck', title: 'Keep the key when the speed changes (off = cleaner beats, like a turntable)' }, ui.keylock, 'Keylock')),
         el('div', { class: 'row' }, el('span', { style: 'font-size:11px;color:#9a9aa5;flex:1', text: 'UP NEXT' }),
           el('a', { style: 'font-size:11px;color:#9a9aa5;cursor:pointer', text: '↻ refresh', onclick: () => refreshQueue() })),
         ui.queue,
@@ -1428,6 +1444,7 @@
       u.title.title = d.title;
       const rate = d.video ? d.video.playbackRate : 1;
       u.bpm.textContent = d.bpm ? (d.engine === 'Essentia' ? '◆ ' : '') + (d.bpm * rate).toFixed(1) + ' BPM' + (Math.abs(rate - 1) > 0.001 ? ' (' + (rate > 1 ? '+' : '') + ((rate - 1) * 100).toFixed(1) + '%)' : '') : (d.state === 'analyzing' ? 'analysing…' : d.state);
+      if (mixing && sync && sync.err != null && d === B()) u.bpm.textContent += '  sync ' + (sync.err >= 0 ? '+' : '') + Math.round(sync.err * 1000) + 'ms';
       if (d.video && isFinite(d.video.duration)) {
         u.time.textContent = fmtT(d.video.currentTime) + ' / ' + fmtT(d.video.duration);
         u.prog.style.width = (100 * d.video.currentTime / d.video.duration).toFixed(1) + '%';
