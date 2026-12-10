@@ -1,0 +1,46 @@
+{
+  "build": "22",
+  "built": "Dec 09, 2026 07:03 PM CT",
+  "apps": [
+    {
+      "id": "earthcamdream",
+      "name": "EarthCam Live",
+      "description": "Live EarthCam screensaver for Android TV / Shield (rotates the 3 Skydeck Chicago cams every 10 min). Open the app for Watch now and cam settings.",
+      "platforms": [
+        "tv"
+      ],
+      "apk": "earthcamdream.apk",
+      "size_kb": 24
+    },
+    {
+      "id": "forcelandscape",
+      "name": "Force Landscape",
+      "description": "Forces landscape rotation system-wide (great for Phone Link mirroring). Quick Settings tile included.",
+      "platforms": [
+        "phone"
+      ],
+      "apk": "forcelandscape.apk",
+      "size_kb": 13
+    },
+    {
+      "id": "retroarcade",
+      "name": "Retro Arcade",
+      "description": "Browse and play thousands of retro arcade, console, and DOS games from the Internet Archive with a controller or remote.",
+      "platforms": [
+        "tv"
+      ],
+      "apk": "retroarcade.apk",
+      "size_kb": 32
+    },
+    {
+      "id": "skydeckwest",
+      "name": "Skydeck West",
+      "description": "Live screensaver of the Skydeck Chicago West View cam for Android TV / Shield. Open the app for Watch now.",
+      "platforms": [
+        "tv"
+      ],
+      "apk": "skydeckwest.apk",
+      "size_kb": 24
+    }
+  ]
+}
