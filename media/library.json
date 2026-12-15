@@ -1259,6 +1259,18 @@
       ]
     },
     {
+      "name": "Movies",
+      "items": [
+        {
+          "title": "Dragon's Heaven (1988)",
+          "type": "video",
+          "url": "https://archive.org/download/youtube-xaIGOqR-txw/xaIGOqR-txw.mp4",
+          "image": "https://cdn.myanimelist.net/images/anime/8/33209.jpg",
+          "description": "Elmedain / Dragon's Heaven, 1988 OVA by Makoto Kobayashi (43 min, Japanese with English subs, fan remaster). In 3195 the combat armor Shaian wakes after nearly 1,000 years to face his old enemy."
+        }
+      ]
+    },
+    {
       "name": "Live Channels",
       "items": [
         {
