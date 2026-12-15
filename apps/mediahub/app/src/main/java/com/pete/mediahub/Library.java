@@ -30,9 +30,25 @@ public class Library {
         public String description = "";
         public String image = "";
         public String pkg = "";
+        public String json = "";
+        public List<Season> seasons = new ArrayList<>();
+
+        public int episodeCount() {
+            int n = 0;
+            for (Season s : seasons) n += s.episodes.size();
+            return n;
+        }
 
         public String thumbnail() {
             if (image != null && !image.isEmpty()) return image;
+            if ("series".equals(type)) {
+                for (Season s : seasons)
+                    for (Item e : s.episodes) {
+                        String t = e.thumbnail();
+                        if (t != null) return t;
+                    }
+                return null;
+            }
             if ("youtube".equals(type)) {
                 String id = youtubeId(url);
                 if (id != null) return "https://img.youtube.com/vi/" + id + "/hqdefault.jpg";
@@ -45,9 +61,15 @@ public class Library {
                 case "youtube": return "YouTube";
                 case "video": return "Video stream";
                 case "app": return "App";
+                case "series": return "Series";
                 default: return "Website";
             }
         }
+    }
+
+    public static class Season {
+        public String name = "";
+        public List<Item> episodes = new ArrayList<>();
     }
 
     public static class Category {
@@ -96,20 +118,52 @@ public class Library {
                 for (int j = 0; j < items.length(); j++) {
                     JSONObject o = items.optJSONObject(j);
                     if (o == null) continue;
-                    Item it = new Item();
-                    it.title = o.optString("title", "");
-                    it.url = o.optString("url", "");
-                    it.description = o.optString("description", "");
-                    it.image = o.optString("image", "");
-                    it.pkg = o.optString("package", "");
-                    String t = o.optString("type", "");
-                    it.type = t.isEmpty() ? inferType(it.url, it.pkg) : t.toLowerCase();
-                    cat.items.add(it);
+                    cat.items.add(parseItem(o));
                 }
             }
             if (!cat.items.isEmpty()) lib.categories.add(cat);
         }
         return lib;
+    }
+
+    public static Item parseItem(JSONObject o) {
+        Item it = new Item();
+        it.json = o.toString();
+        it.title = o.optString("title", "");
+        it.url = o.optString("url", "");
+        it.description = o.optString("description", "");
+        it.image = o.optString("image", "");
+        it.pkg = o.optString("package", "");
+        String t = o.optString("type", "");
+        JSONArray seasons = o.optJSONArray("seasons");
+        if (seasons != null) {
+            for (int i = 0; i < seasons.length(); i++) {
+                JSONObject so = seasons.optJSONObject(i);
+                if (so == null) continue;
+                Season s = new Season();
+                s.name = so.optString("name", "Season " + (i + 1));
+                String playlist = so.optString("playlist", "");
+                if (!playlist.isEmpty()) {
+                    Item p = new Item();
+                    p.title = "Play all of " + s.name + " (YouTube playlist)";
+                    p.url = playlist;
+                    p.type = "youtube";
+                    s.episodes.add(p);
+                }
+                JSONArray eps = so.optJSONArray("episodes");
+                if (eps != null) {
+                    for (int k = 0; k < eps.length(); k++) {
+                        JSONObject eo = eps.optJSONObject(k);
+                        if (eo != null) s.episodes.add(parseItem(eo));
+                    }
+                }
+                if (!s.episodes.isEmpty()) it.seasons.add(s);
+            }
+        }
+        if (!t.isEmpty()) it.type = t.toLowerCase();
+        else if (seasons != null) it.type = "series";
+        else it.type = inferType(it.url, it.pkg);
+        return it;
     }
 
     // ---- storage ----

@@ -24,13 +24,21 @@ public class PlayerActivity extends Activity {
     private TextView osd;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable hideOsd = () -> osd.setVisibility(View.GONE);
+    private String[] urls, titles;
+    private int index = 0;
+    private boolean prepared = false;
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        String url = getIntent().getStringExtra("url");
-        String title = getIntent().getStringExtra("title");
+        urls = getIntent().getStringArrayExtra("urls");
+        titles = getIntent().getStringArrayExtra("titles");
+        if (urls == null || urls.length == 0) {
+            urls = new String[]{getIntent().getStringExtra("url")};
+            titles = new String[]{getIntent().getStringExtra("title")};
+        }
+        if (titles == null || titles.length != urls.length) titles = new String[urls.length];
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
@@ -52,10 +60,15 @@ public class PlayerActivity extends Activity {
         root.addView(osd, lp);
         setContentView(root);
 
-        showOsd(title == null ? "" : title);
-
         video.setOnPreparedListener(mp -> {
+            prepared = true;
             spinner.setVisibility(View.GONE);
+            int resume = Watch.position(this, urls[index]);
+            int dur = video.getDuration();
+            if (resume > 0 && (dur <= 0 || resume < dur - 30000)) {
+                video.seekTo(resume);
+                showOsd("Resuming at " + fmt(resume));
+            }
             mp.setOnInfoListener((m, what, extra) -> {
                 if (what == MediaPlayer.MEDIA_INFO_BUFFERING_START) spinner.setVisibility(View.VISIBLE);
                 if (what == MediaPlayer.MEDIA_INFO_BUFFERING_END) spinner.setVisibility(View.GONE);
@@ -69,8 +82,29 @@ public class PlayerActivity extends Activity {
             main.removeCallbacks(hideOsd);
             return true;
         });
-        video.setOnCompletionListener(mp -> finish());
-        video.setVideoURI(Uri.parse(url));
+        video.setOnCompletionListener(mp -> {
+            Watch.setWatched(this, urls[index], true);
+            if (index + 1 < urls.length) play(index + 1);
+            else finish();
+        });
+        play(0);
+    }
+
+    private void play(int i) {
+        index = i;
+        prepared = false;
+        spinner.setVisibility(View.VISIBLE);
+        String t = titles[i] == null ? "" : titles[i];
+        showOsd(urls.length > 1 ? "Up now: " + t : t);
+        video.setVideoURI(Uri.parse(urls[i]));
+    }
+
+    private void savePosition() {
+        if (!prepared) return;
+        try {
+            Watch.savePosition(this, urls[index], video.getCurrentPosition(), video.getDuration());
+        } catch (Exception ignored) {
+        }
     }
 
     private void showOsd(String text) {
@@ -100,6 +134,15 @@ public class PlayerActivity extends Activity {
             case KeyEvent.KEYCODE_DPAD_LEFT:
             case KeyEvent.KEYCODE_MEDIA_REWIND:
                 seek(-10000); return true;
+            case KeyEvent.KEYCODE_MEDIA_NEXT:
+            case KeyEvent.KEYCODE_DPAD_DOWN:
+                if (index + 1 < urls.length) {
+                    savePosition();
+                    play(index + 1);
+                } else {
+                    showOsd("Last episode");
+                }
+                return true;
         }
         return super.onKeyDown(keyCode, e);
     }
@@ -122,6 +165,7 @@ public class PlayerActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        savePosition();
         video.pause();
     }
 

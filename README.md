@@ -25,4 +25,9 @@ scripts/build_site.py     generates the app list page
 ## Media Hub library
 `media/library.json` is the online library the **Media Hub** TV app reads at launch (and on Refresh).
 Editing it does not rebuild the apps. Item `type`: `youtube`, `video` (direct .m3u8/.mp4 stream),
-`web` (built-in browser with remote pointer), or `app` (needs `package`, optional `url`). Optional `image`, `description`.
+`web` (built-in browser with remote pointer), `app` (needs `package`, optional `url`), or `series`.
+Optional `image`, `description`.
+
+A `series` item has `seasons`: `[{"name": "Season 1", "playlist": "<optional YouTube playlist URL>",
+"episodes": [{"title": "...", "url": "...", "description": "..."}]}]`. Episode type is inferred from its URL.
+Direct-stream episodes get resume + auto-next; YouTube/web/app episodes are marked watched when opened.

@@ -22,6 +22,7 @@ public class Launcher {
                 case "youtube": openYouTube(a, item); break;
                 case "video": openVideo(a, item); break;
                 case "app": openApp(a, item); break;
+                case "series": openSeries(a, item); break;
                 default: openWeb(a, item.url, item.title); break;
             }
         } catch (Exception e) {
@@ -45,6 +46,12 @@ public class Launcher {
         String id = Library.youtubeId(item.url);
         String url = id != null ? "https://www.youtube.com/embed/" + id + "?autoplay=1" : item.url;
         openWeb(a, url, item.title);
+    }
+
+    private static void openSeries(Activity a, Library.Item item) {
+        Intent i = new Intent(a, SeriesActivity.class);
+        i.putExtra("json", item.json);
+        a.startActivity(i);
     }
 
     private static void openVideo(Activity a, Library.Item item) {

@@ -259,7 +259,10 @@ public class MainActivity extends Activity {
             v.setElevation(focused ? dp(8) : 0);
             if (focused) {
                 detailTitle.setText(item.title);
-                detailBody.setText(item.description.isEmpty() ? item.typeLabel() + " • " + item.url : item.description);
+                String fallback = "series".equals(item.type)
+                        ? item.seasons.size() + " season(s) • " + item.episodeCount() + " episode(s)"
+                        : item.typeLabel() + " • " + item.url;
+                detailBody.setText(item.description.isEmpty() ? fallback : item.description);
             }
         });
         card.setOnClickListener(v -> Launcher.open(this, item));
