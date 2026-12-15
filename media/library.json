@@ -1295,6 +1295,12 @@
           "type": "web",
           "url": "https://www.windy.com/",
           "description": "Live wind, rain and radar map. Arrows move the pointer, OK clicks."
+        },
+        {
+          "title": "Listening Observatory",
+          "type": "web",
+          "url": "https://listen.vrontier.org/#reading",
+          "description": "Experimental continuous computational listening: live audio streams turned into evolving visuals and short text observations."
         }
       ]
     }
