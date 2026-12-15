@@ -3,6 +3,8 @@ name: Build all apps
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'media/**'
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,44 @@
+{
+  "title": "Pete's Media Hub",
+  "categories": [
+    {
+      "name": "Live Channels",
+      "items": [
+        {
+          "title": "Lofi Girl Radio",
+          "type": "youtube",
+          "url": "https://www.youtube.com/@LofiGirl/live",
+          "description": "24/7 lofi beats livestream."
+        },
+        {
+          "title": "NASA Live",
+          "type": "youtube",
+          "url": "https://www.youtube.com/@NASA/live",
+          "description": "NASA's live YouTube feed."
+        }
+      ]
+    },
+    {
+      "name": "Web",
+      "items": [
+        {
+          "title": "Windy Weather Radar",
+          "type": "web",
+          "url": "https://www.windy.com/",
+          "description": "Live wind, rain and radar map. Arrows move the pointer, OK clicks."
+        }
+      ]
+    },
+    {
+      "name": "Test Streams",
+      "items": [
+        {
+          "title": "Big Buck Bunny (HLS test)",
+          "type": "video",
+          "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+          "description": "Open-source test movie streamed directly in the app's own player."
+        }
+      ]
+    }
+  ]
+}

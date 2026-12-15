@@ -20,3 +20,9 @@ scripts/build_site.py     generates the app list page
 | earthcamdream | EarthCam Live |
 | retroarcade | Retro Arcade |
 | skydeckwest | Skydeck West |
+| mediahub | Media Hub |
+
+## Media Hub library
+`media/library.json` is the online library the **Media Hub** TV app reads at launch (and on Refresh).
+Editing it does not rebuild the apps. Item `type`: `youtube`, `video` (direct .m3u8/.mp4 stream),
+`web` (built-in browser with remote pointer), or `app` (needs `package`, optional `url`). Optional `image`, `description`.
