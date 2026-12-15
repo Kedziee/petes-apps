@@ -42,6 +42,16 @@ public final class CamStore {
     public boolean shuffle() { return p.getBoolean("shuffle", false); }
     public boolean crop() { return p.getBoolean("crop", true); }
     public boolean clock() { return p.getBoolean("clock", true); }
+    public boolean radar() { return p.getBoolean("radar", true); }
+    /** NWS radar site ID, e.g. KLOT (Chicago), KMKX (Milwaukee), KARX (La Crosse). */
+    public String radarStation() {
+        String s = p.getString("radarStation", "KLOT").trim().toUpperCase();
+        return s.matches("[A-Z]{4}") ? s : "KLOT";
+    }
+
+    public void saveRadar(boolean on, String station) {
+        p.edit().putBoolean("radar", on).putString("radarStation", station.trim().toUpperCase()).apply();
+    }
 
     public void save(String cams, int rotate, boolean shuffle, boolean crop, boolean clock) {
         p.edit()

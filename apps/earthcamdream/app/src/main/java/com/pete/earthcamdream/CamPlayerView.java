@@ -44,6 +44,8 @@ public class CamPlayerView extends FrameLayout {
     private final Random random = new Random();
     private final WebView web;
     private final TextView label;
+    private final WebView radar;
+    private final FrameLayout radarBox;
     private final CamStore store;
 
     private List<CamStore.Cam> cams = new ArrayList<>();
@@ -80,6 +82,26 @@ public class CamPlayerView extends FrameLayout {
         });
         addView(web, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
+        // Small weather radar loop in the lower right corner (NWS animated GIF).
+        radarBox = new FrameLayout(c);
+        GradientDrawable rbg = new GradientDrawable();
+        rbg.setColor(0xFF000000);
+        rbg.setCornerRadius(dp(10));
+        rbg.setStroke(dp(2), 0x66FFFFFF);
+        radarBox.setBackground(rbg);
+        radarBox.setPadding(dp(3), dp(3), dp(3), dp(3));
+        radarBox.setClipToOutline(true);
+        radar = new WebView(c);
+        radar.setBackgroundColor(Color.BLACK);
+        radar.setFocusable(false);
+        radar.setVerticalScrollBarEnabled(false);
+        radar.setHorizontalScrollBarEnabled(false);
+        radar.getSettings().setJavaScriptEnabled(true);
+        radar.setWebViewClient(new WebViewClient());
+        radarBox.addView(radar, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+        radarBox.setVisibility(View.GONE);
+        addView(radarBox, new LayoutParams(1, 1, Gravity.BOTTOM | Gravity.END));
+
         label = new TextView(c);
         label.setTextColor(Color.WHITE);
         label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
@@ -98,6 +120,7 @@ public class CamPlayerView extends FrameLayout {
         if (store.shuffle()) Collections.shuffle(cams);
         index = 0;
         running = true;
+        startRadar();
         load();
         main.postDelayed(tick, TICK_MS);
     }
@@ -107,11 +130,47 @@ public class CamPlayerView extends FrameLayout {
         main.removeCallbacksAndMessages(null);
         web.stopLoading();
         web.loadUrl("about:blank");
+        radar.loadUrl("about:blank");
+        radarBox.setVisibility(View.GONE);
     }
 
     public void destroy() {
         stop();
         web.destroy();
+        radar.destroy();
+    }
+
+    private void startRadar() {
+        if (!store.radar()) {
+            radarBox.setVisibility(View.GONE);
+            return;
+        }
+        // About 28% of the screen width, keeping the NWS image's 600x550 shape.
+        int w = Math.round(getResources().getDisplayMetrics().widthPixels * 0.28f);
+        int h = Math.round(w * 550f / 600f);
+        LayoutParams lp = new LayoutParams(w, h, Gravity.BOTTOM | Gravity.END);
+        int m = dp(24);
+        lp.setMargins(m, m, m, m);
+        radarBox.setLayoutParams(lp);
+        radar.loadDataWithBaseURL("https://radar.weather.gov/", radarHtml(store.radarStation()),
+                "text/html", "utf-8", null);
+        radarBox.setVisibility(View.VISIBLE);
+    }
+
+    /** Shows the station's radar loop, refreshes it every 5 min, falls back to the Great Lakes loop. */
+    static String radarHtml(String station) {
+        return "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'>"
+            + "<style>html,body{margin:0;padding:0;background:#000;width:100%;height:100%;overflow:hidden}"
+            + "img{width:100%;height:100%;object-fit:fill;display:block}</style></head><body>"
+            + "<img id='r' alt=''>"
+            + "<script>"
+            + "var urls=['https://radar.weather.gov/ridge/standard/" + station + "_loop.gif',"
+            + "'https://radar.weather.gov/ridge/standard/CENTGRLAKES_loop.gif'];"
+            + "var i=0,img=document.getElementById('r');"
+            + "function load(){img.src=urls[i]+'?t='+Date.now();}"
+            + "img.onerror=function(){if(i<urls.length-1){i++;load();}else{setTimeout(function(){i=0;load();},60000);}};"
+            + "load();setInterval(function(){i=0;load();},300000);"
+            + "</script></body></html>";
     }
 
     public void next() {
@@ -188,7 +247,8 @@ public class CamPlayerView extends FrameLayout {
                 Gravity.TOP | Gravity.START, Gravity.TOP | Gravity.END,
                 Gravity.BOTTOM | Gravity.START, Gravity.BOTTOM | Gravity.END};
         LayoutParams lp = (LayoutParams) label.getLayoutParams();
-        lp.gravity = corners[random.nextInt(corners.length)];
+        int n = radarBox.getVisibility() == View.VISIBLE ? corners.length - 1 : corners.length;
+        lp.gravity = corners[random.nextInt(n)];
         int m = dp(32);
         lp.setMargins(m, m, m, m);
         label.setLayoutParams(lp);

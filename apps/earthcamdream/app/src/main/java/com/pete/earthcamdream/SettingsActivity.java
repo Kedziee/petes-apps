@@ -26,8 +26,8 @@ public class SettingsActivity extends Activity {
     private static final int ORANGE = 0xFFE8642C;
 
     private CamStore store;
-    private EditText cams, rotate;
-    private CheckBox shuffle, crop, clock;
+    private EditText cams, rotate, station;
+    private CheckBox shuffle, crop, clock, radar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,6 +97,24 @@ public class SettingsActivity extends Activity {
         root.addView(crop);
         root.addView(clock);
 
+        radar = check("Show weather radar in the lower right corner", store.radar());
+        root.addView(radar);
+        LinearLayout srow = new LinearLayout(this);
+        srow.setOrientation(LinearLayout.HORIZONTAL);
+        srow.setGravity(Gravity.CENTER_VERTICAL);
+        srow.addView(text("Radar station (KLOT Chicago, KMKX Milwaukee, KARX La Crosse): ", 18, false));
+        station = new EditText(this);
+        station.setText(store.radarStation());
+        station.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
+        station.setTextColor(Color.WHITE);
+        station.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        station.setMinEms(4);
+        station.setSingleLine(true);
+        station.setBackground(box());
+        station.setPadding(dp(12), dp(8), dp(12), dp(8));
+        srow.addView(station);
+        root.addView(srow);
+
         root.addView(text("In Watch now, D-pad right skips to the next cam. Back exits.", 15, false));
 
         ScrollView sv = new ScrollView(this);
@@ -112,6 +130,7 @@ public class SettingsActivity extends Activity {
         catch (NumberFormatException e) { minutes = 10; }
         store.save(cams.getText().toString(), minutes,
                 shuffle.isChecked(), crop.isChecked(), clock.isChecked());
+        store.saveRadar(radar.isChecked(), station.getText().toString());
         if (toast) Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show();
     }
 
