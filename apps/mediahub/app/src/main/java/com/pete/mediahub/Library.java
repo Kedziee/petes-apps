@@ -201,7 +201,52 @@ public class Library {
         }
     }
 
+    static final String INBOX_API =
+            "https://api.github.com/repos/Kedziee/petes-apps/contents/media/inbox.json?ref=main";
+    static final String INBOX_RAW =
+            "https://raw.githubusercontent.com/Kedziee/petes-apps/main/media/inbox.json";
+
+    /** One-line inbox summary for the home screen, or null if there's nothing to say. */
+    public static String fetchInboxSummary() {
+        String s;
+        try {
+            s = get(INBOX_API, true, false);
+        } catch (Exception e) {
+            try {
+                s = get(INBOX_RAW + "?t=" + System.currentTimeMillis(), false, false);
+            } catch (Exception e2) {
+                return null;
+            }
+        }
+        try {
+            JSONObject o = new JSONObject(s);
+            JSONArray pending = o.optJSONArray("pending");
+            JSONArray log = o.optJSONArray("log");
+            int waiting = pending == null ? 0 : pending.length();
+            StringBuilder b = new StringBuilder("Inbox: ");
+            b.append(waiting == 0 ? "nothing waiting" : waiting + " waiting");
+            if (log != null && log.length() > 0) {
+                JSONObject last = log.optJSONObject(log.length() - 1);
+                if (last != null) {
+                    boolean added = "added".equals(last.optString("result"));
+                    String title = last.optString("title", "");
+                    String note = last.optString("note", "");
+                    b.append("  •  Last: ").append(added ? "Added " : "Skipped ");
+                    b.append(title.isEmpty() ? "an item" : title);
+                    if (!added && !note.isEmpty()) b.append(" (").append(note).append(")");
+                }
+            }
+            return b.toString();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     private static String get(String url, boolean api) throws Exception {
+        return get(url, api, true);
+    }
+
+    private static String get(String url, boolean api, boolean validateLibrary) throws Exception {
         HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
         conn.setConnectTimeout(10000);
         conn.setReadTimeout(15000);
@@ -218,7 +263,7 @@ public class Library {
             while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
             in.close();
             String s = out.toString("UTF-8");
-            parse(s); // validate before accepting
+            if (validateLibrary) parse(s); // validate before accepting
             return s;
         } finally {
             conn.disconnect();

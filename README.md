@@ -21,6 +21,7 @@ scripts/build_site.py     generates the app list page
 | retroarcade | Retro Arcade |
 | skydeckwest | Skydeck West |
 | mediahub | The Green Bin (Media Hub) |
+| greenbinadd | Green Bin: Add (phone share button) |
 
 ## The Green Bin (Media Hub) library
 `media/library.json` is the online library the **The Green Bin** TV app (app id `mediahub`) reads at launch (and on Refresh).
@@ -31,3 +32,10 @@ Optional `image`, `description`.
 A `series` item has `seasons`: `[{"name": "Season 1", "playlist": "<optional YouTube playlist URL>",
 "episodes": [{"title": "...", "url": "...", "description": "..."}]}]`. Episode type is inferred from its URL.
 Direct-stream episodes get resume + auto-next; YouTube/web/app episodes are marked watched when opened.
+
+### Green Bin inbox
+`media/inbox.json` = `{"pending": [{id, url, text, from, added}], "log": [{time, url, result: added|skipped, title, note}]}`.
+The phone app **Green Bin: Add** (`apps/greenbinadd`, share targets "Green Bin: find it" / "Green Bin: add page") and the
+Chrome extension (`extensions/greenbin-chrome`, download `https://kedziee.github.io/petes-apps/greenbin-chrome.zip`) write here
+with Pete's own fine-grained GitHub token (stored only on the device). A scheduled Claude task works through `pending`
+every 3 hours, adds full movies/shows to the library, and appends results to `log`.

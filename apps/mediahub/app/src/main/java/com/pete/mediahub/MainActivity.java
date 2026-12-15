@@ -34,7 +34,7 @@ public class MainActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ImageLoader images = new ImageLoader();
 
-    private TextView title, status, clock, detailTitle, detailBody;
+    private TextView title, status, clock, inbox, detailTitle, detailBody;
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
@@ -92,6 +92,15 @@ public class MainActivity extends Activity {
         clock.setGravity(Gravity.END);
         clock.setShadowLayer(6, 0, 1, 0xAA000000);
         times.addView(clock);
+        inbox = new TextView(this);
+        inbox.setTextColor(0xFFC9D8C4);
+        inbox.setTextSize(13);
+        inbox.setGravity(Gravity.END);
+        inbox.setMaxLines(1);
+        inbox.setEllipsize(TextUtils.TruncateAt.END);
+        inbox.setMaxWidth(dp(560));
+        inbox.setVisibility(View.GONE);
+        times.addView(inbox);
         header.addView(times);
         refresh = new Button(this);
         refresh.setText("Refresh");
@@ -162,10 +171,15 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 error = e.getMessage();
             }
+            final String inboxLine = Library.fetchInboxSummary();
             final String j = json, err = error;
             main.post(() -> {
                 fetching = false;
                 if (isFinishing()) return;
+                if (inboxLine != null) {
+                    inbox.setText(inboxLine);
+                    inbox.setVisibility(View.VISIBLE);
+                }
                 if (j != null) {
                     Library.saveCache(this, j);
                     if (!j.equals(shownJson)) {

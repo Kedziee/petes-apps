@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 340px; margin: 0; font: 14px/1.45 system-ui, sans-serif; background: #14241a; color: #e4ede0; }
+  .wrap { padding: 14px 16px 16px; }
+  h1 { font-size: 17px; margin: 0 0 8px; color: #f2d38a; }
+  .page { background: #1c3325; border-radius: 10px; padding: 10px; margin-bottom: 12px; display: flex; gap: 10px; }
+  .page img { width: 72px; height: 41px; object-fit: cover; border-radius: 6px; background: #2c5139; flex: none; }
+  .page .t { font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .page .u { font-size: 12px; color: #a9bda4; word-break: break-all; max-height: 32px; overflow: hidden; }
+  button { width: 100%; min-height: 40px; border: 0; border-radius: 9px; font: 600 14px system-ui, sans-serif;
+           cursor: pointer; margin-top: 8px; }
+  .find { background: #f2d38a; color: #14241a; }
+  .add { background: #2c5139; color: #fff; }
+  .small { background: transparent; color: #a9bda4; min-height: 28px; font-weight: 500; text-decoration: underline; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { margin-top: 10px; min-height: 18px; }
+  .ok { color: #8fd69a; } .err { color: #ff9a8a; }
+  input { width: 100%; box-sizing: border-box; padding: 9px; border-radius: 8px; border: 1px solid #2c5139;
+          background: #0f1c13; color: #fff; font: 13px monospace; }
+  ol { padding-left: 18px; margin: 6px 0 10px; } a { color: #f2d38a; }
+  .hint { font-size: 12px; color: #a9bda4; }
+  pre { white-space: pre-wrap; font: 12px/1.4 system-ui, sans-serif; color: #c9d8c4; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The Green Bin</h1>
+
+  <div id="setup" hidden>
+    <div>One-time setup – a GitHub token limited to petes-apps:</div>
+    <ol>
+      <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank">Create a fine-grained token</a></li>
+      <li>Repository access → Only select → <b>petes-apps</b></li>
+      <li>Permissions → Contents → <b>Read and write</b></li>
+      <li>Paste it here:</li>
+    </ol>
+    <input id="token" type="password" placeholder="github_pat_…">
+    <button class="find" id="saveToken">Save &amp; test</button>
+    <div class="hint">Stored only in this browser.</div>
+  </div>
+
+  <div id="main" hidden>
+    <div class="page"><img id="img" alt=""><div><div class="t" id="title"></div><div class="u" id="url"></div></div></div>
+    <button class="find" id="findIt">Find the full movie / show (Claude)</button>
+    <button class="add" id="addPage">Add this page to Web</button>
+    <button class="small" id="showInbox">Show inbox</button>
+    <button class="small" id="changeToken">Change token</button>
+    <pre id="inbox"></pre>
+  </div>
+
+  <div id="status"></div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

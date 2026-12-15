@@ -1,0 +1,5 @@
+{
+  "name": "Green Bin: Add",
+  "description": "Phone share button for The Green Bin. Share any link to 'Green Bin: find it' (Claude finds the full movie or show) or 'Green Bin: add page' (adds the web page right away).",
+  "platforms": ["phone"]
+}
