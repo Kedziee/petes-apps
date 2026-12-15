@@ -34,7 +34,15 @@ public class MainActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ImageLoader images = new ImageLoader();
 
-    private TextView title, status, detailTitle, detailBody;
+    private TextView title, status, clock, detailTitle, detailBody;
+    private final Runnable tick = new Runnable() {
+        @Override
+        public void run() {
+            clock.setText("Current time: " + DateFormat.getTimeFormat(MainActivity.this).format(new Date()));
+            long now = System.currentTimeMillis();
+            main.postDelayed(this, 1000 - (now % 1000) + 5);
+        }
+    };
     private LinearLayout rows;
     private Button refresh;
     private ScrollView scroll;
@@ -69,11 +77,22 @@ public class MainActivity extends Activity {
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setText("The Green Bin");
         header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout times = new LinearLayout(this);
+        times.setOrientation(LinearLayout.VERTICAL);
+        times.setGravity(Gravity.END);
+        times.setPadding(0, 0, dp(16), 0);
         status = new TextView(this);
         status.setTextColor(0xFFC9D8C4);
         status.setTextSize(14);
-        status.setPadding(0, 0, dp(16), 0);
-        header.addView(status);
+        status.setGravity(Gravity.END);
+        times.addView(status);
+        clock = new TextView(this);
+        clock.setTextColor(0xFFF2D38A);
+        clock.setTextSize(16);
+        clock.setGravity(Gravity.END);
+        clock.setShadowLayer(6, 0, 1, 0xAA000000);
+        times.addView(clock);
+        header.addView(times);
         refresh = new Button(this);
         refresh.setText("Refresh");
         refresh.setTextSize(16);
@@ -120,7 +139,15 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        main.removeCallbacks(tick);
+        tick.run();
         fetch(false);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        main.removeCallbacks(tick);
     }
 
     private void fetch(boolean manual) {
