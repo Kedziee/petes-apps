@@ -1338,6 +1338,13 @@
           "url": "https://archive.org/download/neo-tokyo-dub/Neo_Tokyo_%28Dub%29.mp4",
           "image": "https://cdn.myanimelist.net/images/anime/6/18685.jpg",
           "description": "Madhouse anthology (about 50 min, English dub): Rintaro's Labyrinth Labyrinthos, Yoshiaki Kawajiri's Running Man, and Katsuhiro Otomo's Construction Cancellation Order."
+        },
+        {
+          "title": "Lensman (1984)",
+          "type": "video",
+          "url": "https://archive.org/download/Lensman/Lensman.mp4",
+          "image": "https://archive.org/download/Lensman/Cover.jpg",
+          "description": "Lensman: Secret of the Lens, the 1984 anime film based on E.E. 'Doc' Smith's space opera. Digitized from the VHS release."
         }
       ]
     },
