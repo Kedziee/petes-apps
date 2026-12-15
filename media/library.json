@@ -1298,6 +1298,39 @@
               ]
             }
           ]
+        },
+        {
+          "title": "Dallos (1983)",
+          "type": "series",
+          "image": "https://myanimelist.net/images/anime/1253/116763.jpg",
+          "description": "The world's first OVA, from Studio Pierrot and directed by Mamoru Oshii. Four 30-minute episodes, Japanese with English subs. Plays in the app's own player with resume and auto-next.",
+          "seasons": [
+            {
+              "name": "OVA",
+              "episodes": [
+                {
+                  "title": "Remember Bartholomew",
+                  "type": "video",
+                  "url": "https://archive.org/download/dallos-01-bdrip-1440x-1080p-x-265-hevc-flac-2.0sxalesv-2.-720/Dallos%20-%2001%20%28BDRip%201440x1080p%20x265%20HEVC%20FLAC%202.0%29%5Bsxales%5D%28v2%29.720.mp4"
+                },
+                {
+                  "title": "The Order to Destroy Dallos!",
+                  "type": "video",
+                  "url": "https://archive.org/download/dallos-01-bdrip-1440x-1080p-x-265-hevc-flac-2.0sxalesv-2.-720/Dallos%20-%2002%20%28BDRip%201440x1080p%20x265%20HEVC%20FLAC%202.0%29%5Bsxales%5D%28v2%29.720.mp4"
+                },
+                {
+                  "title": "The Uprising in the Sea of Nostalgia, Act I",
+                  "type": "video",
+                  "url": "https://archive.org/download/dallos-01-bdrip-1440x-1080p-x-265-hevc-flac-2.0sxalesv-2.-720/Dallos%20-%2003%20%28BDRip%201440x1080p%20x265%20HEVC%20FLAC%202.0%29%5Bsxales%5D%28v2%29.720.mp4"
+                },
+                {
+                  "title": "The Uprising in the Sea of Nostalgia, Act II",
+                  "type": "video",
+                  "url": "https://archive.org/download/dallos-01-bdrip-1440x-1080p-x-265-hevc-flac-2.0sxalesv-2.-720/Dallos%20-%2004%20END%20%28BDRip%201440x1080p%20x265%20HEVC%20FLAC%202.0%29%5Bsxales%5D%28v2%29.720.mp4"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
