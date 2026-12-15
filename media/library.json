@@ -1338,6 +1338,14 @@
       "name": "Live Channels",
       "items": [
         {
+          "title": "Crackling Fireplace",
+          "type": "app",
+          "package": "tv.pluto.android",
+          "url": "https://pluto.tv/us/watch/live-tv/32624/",
+          "image": "https://wwwimage-us.plutostatic.tv/thumbnails/photos/w400-q80/ptv/episodes/68fab511eeff124aec0c75f8/poster16_9_1761264796712.jpg?format=webp",
+          "description": "Pluto TV's free 24/7 crackling fireplace channel (holiday season). Opens in the Pluto TV app, or the built-in player if Pluto isn't installed."
+        },
+        {
           "title": "NASA Live",
           "type": "youtube",
           "url": "https://www.youtube.com/@NASA/live",
