@@ -1338,12 +1338,6 @@
       "name": "Live Channels",
       "items": [
         {
-          "title": "Lofi Girl Radio",
-          "type": "youtube",
-          "url": "https://www.youtube.com/@LofiGirl/live",
-          "description": "24/7 lofi beats livestream."
-        },
-        {
           "title": "NASA Live",
           "type": "youtube",
           "url": "https://www.youtube.com/@NASA/live",
