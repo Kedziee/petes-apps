@@ -25,10 +25,10 @@ import java.util.List;
 /** Show page: poster, description, Continue button, season tabs, episode list. */
 public class SeriesActivity extends Activity {
 
-    private static final int BG = 0xFF14102B;
-    private static final int CARD = 0xFF241D4A;
-    private static final int CARD_FOCUS = 0xFF3A2F75;
-    private static final int ACCENT = 0xFFFFC83D;
+    private static final int BG = 0xFF14241A;
+    private static final int CARD = 0xCC1C3325;
+    private static final int CARD_FOCUS = 0xF02C5139;
+    private static final int ACCENT = 0xFFF2D38A;
 
     private Library.Item series;
     private int season = 0;
@@ -54,9 +54,12 @@ public class SeriesActivity extends Activity {
             return;
         }
 
+        android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
+        frame.setBackgroundColor(BG);
+        frame.addView(new LandscapeView(this), new android.widget.FrameLayout.LayoutParams(-1, -1));
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.HORIZONTAL);
-        root.setBackgroundColor(BG);
+        frame.addView(root, new android.widget.FrameLayout.LayoutParams(-1, -1));
         root.setPadding(dp(48), dp(32), dp(48), dp(24));
 
         // ---- left: poster + info + continue ----
@@ -67,7 +70,7 @@ public class SeriesActivity extends Activity {
         ImageView poster = new ImageView(this);
         poster.setScaleType(ImageView.ScaleType.CENTER_CROP);
         GradientDrawable pbg = new GradientDrawable();
-        pbg.setColor(0xFF5B3FD6);
+        pbg.setColor(0xFF3E6B4A);
         pbg.setCornerRadius(dp(10));
         poster.setBackground(pbg);
         poster.setClipToOutline(true);
@@ -102,7 +105,7 @@ public class SeriesActivity extends Activity {
         descScroll.setFocusable(false);
         TextView desc = new TextView(this);
         desc.setText(series.description);
-        desc.setTextColor(0xFFD8D3F0);
+        desc.setTextColor(0xFFE4EDE0);
         desc.setTextSize(15);
         desc.setPadding(0, dp(14), 0, 0);
         descScroll.addView(desc);
@@ -145,7 +148,7 @@ public class SeriesActivity extends Activity {
         episodeScroll.addView(episodeList);
         right.addView(episodeScroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
-        setContentView(root);
+        setContentView(frame);
 
         int[] next = nextUp();
         showSeason(next[0], false);
@@ -295,7 +298,7 @@ public class SeriesActivity extends Activity {
         if (!ep.description.isEmpty()) {
             TextView d = new TextView(this);
             d.setText(ep.description);
-            d.setTextColor(0xFFB0A8D8);
+            d.setTextColor(0xFFC9D8C4);
             d.setTextSize(14);
             d.setMaxLines(2);
             d.setEllipsize(TextUtils.TruncateAt.END);
@@ -318,7 +321,7 @@ public class SeriesActivity extends Activity {
             state.setTextColor(ACCENT);
         } else {
             state.setText(ep.typeLabel());
-            state.setTextColor(0xFF8E86B8);
+            state.setTextColor(0xFFA9BDA4);
         }
         row.addView(state);
 
@@ -358,7 +361,7 @@ public class SeriesActivity extends Activity {
 
     private void styleTab(Button tab, boolean focused) {
         boolean selected = tabs.indexOf(tab) == season;
-        tab.setBackground(bg(focused ? CARD_FOCUS : selected ? 0xFF4A3C8F : CARD, focused));
+        tab.setBackground(bg(focused ? CARD_FOCUS : selected ? 0xE0345E44 : CARD, focused));
         tab.setTextColor(selected ? ACCENT : Color.WHITE);
     }
 

@@ -25,10 +25,11 @@ import java.util.Date;
 /** Home screen: one row per category, one card per item, all from the online library. */
 public class MainActivity extends Activity {
 
-    private static final int BG = 0xFF14102B;
-    private static final int CARD = 0xFF241D4A;
-    private static final int ACCENT = 0xFFFFC83D;
-    private static final int[] TILE_COLORS = {0xFF5B3FD6, 0xFF2E7D6B, 0xFFB5473A, 0xFF2F5FA8, 0xFF8A3FA0, 0xFF9C6B1E};
+    private static final int BG = 0xFF14241A;
+    private static final int CARD = 0xCC1C3325;
+    private static final int CARD_FOCUS = 0xF02C5139;
+    private static final int ACCENT = 0xFFF2D38A;
+    private static final int[] TILE_COLORS = {0xFF3E6B4A, 0xFF5A7A3A, 0xFF2F6B66, 0xFF7A6A3A, 0xFF4A5E6E, 0xFF6B4A3A};
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ImageLoader images = new ImageLoader();
@@ -44,8 +45,10 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
 
+        FrameLayout frame = new FrameLayout(this);
+        frame.setBackgroundColor(BG);
+        frame.addView(new LandscapeView(this), new FrameLayout.LayoutParams(-1, -1));
         scroll = new ScrollView(this);
-        scroll.setBackgroundColor(BG);
         scroll.setFillViewport(true);
         scroll.setClipChildren(false);
 
@@ -62,11 +65,12 @@ public class MainActivity extends Activity {
         title = new TextView(this);
         title.setTextColor(Color.WHITE);
         title.setTextSize(30);
+        title.setShadowLayer(8, 0, 2, 0xAA000000);
         title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setText("Media Hub");
+        title.setText("The Green Bin");
         header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
         status = new TextView(this);
-        status.setTextColor(0xFFB0A8D8);
+        status.setTextColor(0xFFC9D8C4);
         status.setTextSize(14);
         status.setPadding(0, 0, dp(16), 0);
         header.addView(status);
@@ -77,7 +81,7 @@ public class MainActivity extends Activity {
         refresh.setTextColor(Color.WHITE);
         refresh.setBackground(focusBg(CARD, false));
         refresh.setPadding(dp(20), dp(8), dp(20), dp(8));
-        refresh.setOnFocusChangeListener((v, f) -> v.setBackground(focusBg(f ? 0xFF3A2F75 : CARD, f)));
+        refresh.setOnFocusChangeListener((v, f) -> v.setBackground(focusBg(f ? CARD_FOCUS : CARD, f)));
         refresh.setOnClickListener(v -> fetch(true));
         header.addView(refresh);
         content.addView(header);
@@ -93,7 +97,7 @@ public class MainActivity extends Activity {
         dtl.topMargin = dp(10);
         content.addView(detailTitle, dtl);
         detailBody = new TextView(this);
-        detailBody.setTextColor(0xFFD8D3F0);
+        detailBody.setTextColor(0xFFE4EDE0);
         detailBody.setTextSize(15);
         detailBody.setMaxLines(2);
         detailBody.setMinLines(2);
@@ -105,7 +109,8 @@ public class MainActivity extends Activity {
         rows.setClipChildren(false);
         content.addView(rows, new LinearLayout.LayoutParams(-1, -2));
 
-        setContentView(scroll);
+        frame.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
+        setContentView(frame);
 
         Library cached = Library.loadCached(this);
         if (cached != null) render(cached);
@@ -253,7 +258,7 @@ public class MainActivity extends Activity {
         card.addView(name);
 
         card.setOnFocusChangeListener((v, focused) -> {
-            v.setBackground(focusBg(focused ? 0xFF3A2F75 : CARD, focused));
+            v.setBackground(focusBg(focused ? CARD_FOCUS : CARD, focused));
             float s = focused ? 1.07f : 1f;
             v.animate().scaleX(s).scaleY(s).setDuration(120).start();
             v.setElevation(focused ? dp(8) : 0);

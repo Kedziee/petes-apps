@@ -77,7 +77,7 @@ public class Library {
         public List<Item> items = new ArrayList<>();
     }
 
-    public String title = "Media Hub";
+    public String title = "The Green Bin";
     public List<Category> categories = new ArrayList<>();
     public String raw = "";
 
@@ -105,7 +105,7 @@ public class Library {
         Library lib = new Library();
         lib.raw = json;
         JSONObject root = new JSONObject(json);
-        lib.title = root.optString("title", "Media Hub");
+        lib.title = root.optString("title", "The Green Bin");
         JSONArray cats = root.optJSONArray("categories");
         if (cats == null) return lib;
         for (int i = 0; i < cats.length(); i++) {

@@ -1,5 +1,7 @@
 {
-  "name": "Media Hub",
-  "description": "Your own TV channel guide. Rows of YouTube videos and channels, direct video streams, websites and apps, pulled live from your online library. Tell Claude what to add.",
-  "platforms": ["tv"]
+  "name": "The Green Bin",
+  "description": "Your own TV channel guide: rows of shows, movies, YouTube, streams, websites and apps, pulled live from your online library over a soft landscape. Tell Claude what to add.",
+  "platforms": [
+    "tv"
+  ]
 }

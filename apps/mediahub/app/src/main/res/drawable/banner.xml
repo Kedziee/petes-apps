@@ -2,10 +2,16 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="320dp" android:height="180dp"
     android:viewportWidth="320" android:viewportHeight="180">
-    <path android:fillColor="#2A1C6E" android:pathData="M0,0h320v180h-320z" />
-    <path android:fillColor="#5B3FD6" android:pathData="M20,30h80v45h-80z M110,30h80v45h-80z M200,30h100v45h-100z M20,85h80v45h-80z M200,85h100v45h-100z" />
-    <path android:fillColor="#FFC83D" android:pathData="M110,85h80v45h-80z" />
-    <path android:fillColor="#2A1C6E" android:pathData="M140,94 l22,13.5 l-22,13.5 z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M20,145h180v12h-180z" />
-    <path android:fillColor="#8E7BF0" android:pathData="M210,145h90v12h-90z" />
+    <path android:fillColor="#1C3B3F" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#46706A" android:pathData="M0,40h320v140h-320z" />
+    <path android:fillColor="#9DB39A" android:pathData="M0,80h320v100h-320z" />
+    <path android:fillColor="#E3D3AE" android:pathData="M180,95 m-34,0 a34,34 0 1 1 68,0 a34,34 0 1 1 -68,0" />
+    <path android:fillColor="#8FA98E" android:pathData="M0,100 C60,88 120,96 180,92 C240,88 290,96 320,90 L320,180 L0,180 Z" />
+    <path android:fillColor="#6F8F72" android:pathData="M0,112 C50,100 100,118 160,108 C220,98 270,114 320,104 L320,180 L0,180 Z" />
+    <path android:fillColor="#4F7556" android:pathData="M0,128 C70,112 130,134 200,122 C250,114 290,126 320,120 L320,180 L0,180 Z" />
+    <path android:fillColor="#35573D" android:pathData="M0,146 C60,134 140,150 210,140 C260,133 300,142 320,138 L320,180 L0,180 Z" />
+    <path android:fillColor="#223D29" android:pathData="M0,162 C80,152 160,166 240,156 C280,151 305,158 320,156 L320,180 L0,180 Z" />
+    <path android:fillColor="#8FCF6E" android:pathData="M40,52 h56 v9 h-56 z M58,45 h20 v7 h-20 z" />
+    <path android:fillColor="#6DB34F" android:pathData="M44,63 h48 l-5,58 h-38 z" />
+    <path android:fillColor="#4E8F38" android:pathData="M56,70 h4 l1,44 h-4 z M76,70 h4 l-1,44 h-4 z M66,70 h4 v44 h-4 z" />
 </vector>
