@@ -1267,6 +1267,37 @@
           "url": "https://archive.org/download/youtube-xaIGOqR-txw/xaIGOqR-txw.mp4",
           "image": "https://cdn.myanimelist.net/images/anime/8/33209.jpg",
           "description": "Elmedain / Dragon's Heaven, 1988 OVA by Makoto Kobayashi (43 min, Japanese with English subs, fan remaster). In 3195 the combat armor Shaian wakes after nearly 1,000 years to face his old enemy."
+        },
+        {
+          "title": "Project A-Ko Collection",
+          "type": "series",
+          "image": "https://archive.org/download/project-a-ko-complete-collection-dvd-042025/cover.jpg",
+          "description": "Project A-Ko (1986) plus the Love & Robots and Uncivil Wars discs, from the U.S. Manga Corps DVDs (Japanese audio). Plays in the app's own player with resume and auto-next.",
+          "seasons": [
+            {
+              "name": "Movies",
+              "episodes": [
+                {
+                  "title": "Project A-Ko",
+                  "type": "video",
+                  "url": "https://archive.org/download/project-a-ko-complete-collection-dvd-042025/Project%20AKo.mp4",
+                  "description": "The 1986 original."
+                },
+                {
+                  "title": "Project A-Ko: Love & Robots",
+                  "type": "video",
+                  "url": "https://archive.org/download/project-a-ko-complete-collection-dvd-042025/PROJECT_AKO.mp4",
+                  "description": "The sequel OVAs, Love & Robots DVD."
+                },
+                {
+                  "title": "Project A-Ko: Uncivil Wars",
+                  "type": "video",
+                  "url": "https://archive.org/download/project-a-ko-complete-collection-dvd-042025/PROJECT_AKO_05_06.mp4",
+                  "description": "The A-Ko the VS OVAs, Uncivil Wars DVD."
+                }
+              ]
+            }
+          ]
         }
       ]
     },
