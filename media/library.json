@@ -2,6 +2,1262 @@
   "title": "Pete's Media Hub",
   "categories": [
     {
+      "name": "TV Shows",
+      "items": [
+        {
+          "title": "Three's Company",
+          "type": "series",
+          "description": "Jack, Janet and Chrissy share a Santa Monica apartment, with the Ropers and later Mr. Furley downstairs (ABC, 1977–1984). All 8 seasons stream free with ads on Pluto TV; episodes open in the Pluto TV app.",
+          "seasons": [
+            {
+              "name": "Season 1",
+              "episodes": [
+                {
+                  "title": "A Man About The House",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/1/episode/5ee7c43d6e0047001cb975c5",
+                  "description": "Episode 1 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "And Mother Makes Four",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/1/episode/5ee7c4546e0047001cb975f5",
+                  "description": "Episode 2 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Roper's Niece",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/1/episode/5ee7c43d6e0047001cb97586",
+                  "description": "Episode 3 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "No Children, No Dogs",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/1/episode/5ee7c4386e0047001cb9756c",
+                  "description": "Episode 4 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack the Giant Killer",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/1/episode/5ee7c43d6e0047001cb9759b",
+                  "description": "Episode 5 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "It's Only Money",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/1/episode/5ee7c43d6e0047001cb975b0",
+                  "description": "Episode 6 overall. Free with ads on Pluto TV."
+                }
+              ]
+            },
+            {
+              "name": "Season 2",
+              "episodes": [
+                {
+                  "title": "Ground Rules",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c49f6e0047001cb976d3",
+                  "description": "Episode 7 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack Looks for a Job",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c49f6e0047001cb976be",
+                  "description": "Episode 8 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Janet's Promotion",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c49f6e0047001cb97694",
+                  "description": "Episode 9 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Strange Bedfellows",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c49f6e0047001cb97718",
+                  "description": "Episode 10 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Chrissy's Date",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c49f6e0047001cb976fd",
+                  "description": "Episode 11 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Alone Together",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c49f6e0047001cb976a9",
+                  "description": "Episode 12 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Roper's Car",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c4996e0047001cb9767a",
+                  "description": "Episode 13 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Cyrano de Tripper",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c49f6e0047001cb976e8",
+                  "description": "Episode 14 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Chrissy's Night Out",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c52a6e0047001cb977d2",
+                  "description": "Episode 15 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Stanley Casanova",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5306e0047001cb97816",
+                  "description": "Episode 16 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Janet's High School Sweetheart",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5326e0047001cb97878",
+                  "description": "Episode 17 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack's Uncle",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5306e0047001cb9782b",
+                  "description": "Episode 18 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Helen's Job",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5306e0047001cb97840",
+                  "description": "Episode 19 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Three's Christmas",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5306e0047001cb977ec",
+                  "description": "Episode 20 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Gift",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5306e0047001cb97851",
+                  "description": "Episode 21 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Rivals",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5306e0047001cb97801",
+                  "description": "Episode 22 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Baby Sitters",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5e76e0047001cb9796f",
+                  "description": "Episode 23 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Home Movies",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5e76e0047001cb97999",
+                  "description": "Episode 24 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack in the Flower Shop",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5d96e0047001cb9793c",
+                  "description": "Episode 25 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack's Navy Pal",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5e76e0047001cb9795a",
+                  "description": "Episode 26 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Will the Real Jack Tripper...",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5d96e0047001cb97926",
+                  "description": "Episode 27 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Days of Beer and Weeds",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5e86e0047001cb979c7",
+                  "description": "Episode 28 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Chrissy Come Home",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5e76e0047001cb97984",
+                  "description": "Episode 29 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Bird Song",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/2/episode/5ee7c5e76e0047001cb979ae",
+                  "description": "Episode 30 overall. Free with ads on Pluto TV."
+                }
+              ]
+            },
+            {
+              "name": "Season 3",
+              "episodes": [
+                {
+                  "title": "Double Date",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7b76bb7841f001a8739d0",
+                  "description": "Episode 32 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Good Old Reliable Janet",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7b76bb7841f001a8739a6",
+                  "description": "Episode 33 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Love Diary",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7b76bb7841f001a8739bb",
+                  "description": "Episode 34 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Fast",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7b76bb7841f001a8739fa",
+                  "description": "Episode 35 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Helen's Rendezvous",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7b76bb7841f001a873991",
+                  "description": "Episode 36 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "My Sister's Keeper",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7b76bb7841f001a8739e5",
+                  "description": "Episode 37 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Chrissy and the Guru",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7b76bb7841f001a873a24",
+                  "description": "Episode 38 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Larry's Bride",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7b77cb7841f001a873a8e",
+                  "description": "Episode 39 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Chrissy's New Boss",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c28e6e0047001cb96f3d",
+                  "description": "Episode 40 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Crush",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c28e6e0047001cb96f28",
+                  "description": "Episode 41 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Kleptomaniac",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c28a6e0047001cb96eb9",
+                  "description": "Episode 42 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Party's Over",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c28e6e0047001cb96ed3",
+                  "description": "Episode 43 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Eleanor's Return",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c28e6e0047001cb96efd",
+                  "description": "Episode 44 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Older Woman",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c28e6e0047001cb96ee8",
+                  "description": "Episode 45 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Stanley's Hotline",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c28e6e0047001cb96f12",
+                  "description": "Episode 46 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Catered Affair",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c28e6e0047001cb96f52",
+                  "description": "Episode 47 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Best Laid Plans",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c2c56e0047001cb97025",
+                  "description": "Episode 48 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Harder They Fall",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c2c56e0047001cb9703a",
+                  "description": "Episode 49 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Bake-Off",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c2c36e0047001cb9700b",
+                  "description": "Episode 50 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "An Anniversary Surprise",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c2c56e0047001cb9707b",
+                  "description": "Episode 51 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Moving On",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c2c56e0047001cb97050",
+                  "description": "Episode 52 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack Moves Out",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7c2c56e0047001cb97065",
+                  "description": "Episode 53 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Triangle Troubles",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/3/episode/5ee7b76bb7841f001a873a0f",
+                  "description": "Episode 54 overall. Free with ads on Pluto TV."
+                }
+              ]
+            },
+            {
+              "name": "Season 4",
+              "episodes": [
+                {
+                  "title": "Jack on the Lam",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c2f36e0047001cb9712d",
+                  "description": "Episode 55 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Stanley, the Ladies' Man",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3086e0047001cb971c3",
+                  "description": "Episode 56 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Love Thy Neighbor",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c2f36e0047001cb97118",
+                  "description": "Episode 57 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The New Landlord",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c2fb6e0047001cb97193",
+                  "description": "Episode 58 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Snow Job",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c2f36e0047001cb97142",
+                  "description": "Episode 59 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack the Ripper",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c2f36e0047001cb97159",
+                  "description": "Episode 60 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Lifesaver",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c2fb6e0047001cb9717e",
+                  "description": "Episode 61 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Old Folks at Home",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c2fd6e0047001cb971a8",
+                  "description": "Episode 62 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "A Camping We Will Go",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c34a6e0047001cb972e4",
+                  "description": "Episode 63 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Chrissy's Hospitality",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3466e0047001cb9726f",
+                  "description": "Episode 64 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Loan Shark",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3496e0047001cb9728a",
+                  "description": "Episode 65 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Love Barge",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c34d6e0047001cb972ff",
+                  "description": "Episode 66 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Ralph's Rivals",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3496e0047001cb972b5",
+                  "description": "Episode 67 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "A Black Letter Day",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3496e0047001cb972ca",
+                  "description": "Episode 68 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Reverend Steps Out",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3496e0047001cb972a0",
+                  "description": "Episode 69 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Larry Loves Janet",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c34e6e0047001cb97317",
+                  "description": "Episode 70 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Mighty Mouth",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3a86e0047001cb9744c",
+                  "description": "Episode 71 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Love Lesson",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3a86e0047001cb9740d",
+                  "description": "Episode 72 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Handcuffed",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3a86e0047001cb973e2",
+                  "description": "Episode 73 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "And Baby Makes Two",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3a56e0047001cb973c8",
+                  "description": "Episode 74 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack's Bad Boy",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3a86e0047001cb973f8",
+                  "description": "Episode 75 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Lee Ain't Heavy, He's My Brother",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3a86e0047001cb97437",
+                  "description": "Episode 76 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Root of All Evil",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3a96e0047001cb97465",
+                  "description": "Episode 77 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Secret Admirer",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c3a86e0047001cb97422",
+                  "description": "Episode 78 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Goodbye Guy",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c4196e0047001cb97502",
+                  "description": "Episode 79 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack's Graduation",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/4/episode/5ee7c41e6e0047001cb9751c",
+                  "description": "Episode 80 overall. Free with ads on Pluto TV."
+                }
+              ]
+            },
+            {
+              "name": "Season 5",
+              "episodes": [
+                {
+                  "title": "Upstairs, Downstairs, Downstairs",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7c6a96e0047001cb97ac4",
+                  "description": "Episode 81 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "...And Justice for Jack",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7c6a96e0047001cb97b2d",
+                  "description": "Episode 82 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "A Hundred Dollars a What?",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7c6a96e0047001cb97ad9",
+                  "description": "Episode 83 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Downhill Chaser",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7c6a16e0047001cb97aaa",
+                  "description": "Episode 84 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "A Crowded Romance",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7c6a96e0047001cb97b18",
+                  "description": "Episode 85 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Room at the Bottom",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7c6a96e0047001cb97b03",
+                  "description": "Episode 86 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Chrissy's Cousin",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7c6a96e0047001cb97b42",
+                  "description": "Episode 87 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack to the Rescue",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7c6a96e0047001cb97aee",
+                  "description": "Episode 88 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Not So Great Impostor",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7d8deb44a33001b446554",
+                  "description": "Episode 89 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack's Other Mother",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7d8deb44a33001b44653f",
+                  "description": "Episode 90 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Make Room For Daddy",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7d8d5b44a33001b446527",
+                  "description": "Episode 91 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Janet's Secret",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7d8deb44a33001b446593",
+                  "description": "Episode 92 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Father of the Bride",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7d8d4b44a33001b4464f7",
+                  "description": "Episode 93 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Furley vs. Furley",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7d8d4b44a33001b44650d",
+                  "description": "Episode 94 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "In Like Larry",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7d8deb44a33001b44657e",
+                  "description": "Episode 95 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Teacher's Pet",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7d8deb44a33001b446569",
+                  "description": "Episode 96 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "And Baby Makes Four",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7e3fb973712001a5b3821",
+                  "description": "Episode 97 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Night of the Ropers",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7e40f973712001a5b3858",
+                  "description": "Episode 98 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Double Trouble",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7e3f2973712001a5b37dc",
+                  "description": "Episode 99 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Dying to Meet You",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7e3fb973712001a5b37f7",
+                  "description": "Episode 100 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Case of the Missing Blonde",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/5/episode/5ee7e40e973712001a5b3843",
+                  "description": "Episode 101 overall. Free with ads on Pluto TV."
+                }
+              ]
+            },
+            {
+              "name": "Season 6",
+              "episodes": [
+                {
+                  "title": "Jack Bares All (Part 1)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c72f6e0047001cb97c17",
+                  "description": "Episode 103 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack Bares All (Part 2)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c72f6e0047001cb97c2c",
+                  "description": "Episode 104 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Terri Makes Her Move",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c72f6e0047001cb97c02",
+                  "description": "Episode 105 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Professor Jack",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c7276e0047001cb97bd3",
+                  "description": "Episode 106 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Some of That Jazz",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c72f6e0047001cb97bed",
+                  "description": "Episode 107 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Lies My Roommate Told Me",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c7496e0047001cb97c68",
+                  "description": "Episode 108 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Two Flew Over the Cuckoo's Nest",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c74a6e0047001cb97c7f",
+                  "description": "Episode 109 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Eyewitness Blues",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c7406e0047001cb97c51",
+                  "description": "Episode 110 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Boy Meets Dummy",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c7ff6e0047001cb97d25",
+                  "description": "Episode 111 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Dates of Wrath",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c8086e0047001cb97d54",
+                  "description": "Episode 112 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Macho Man",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c8086e0047001cb97d69",
+                  "description": "Episode 113 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Strangers in the Night",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c8256e0047001cb97da5",
+                  "description": "Episode 114 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Matchbreakers",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c8086e0047001cb97d3f",
+                  "description": "Episode 115 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Oh, Nun",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c8246e0047001cb97d90",
+                  "description": "Episode 116 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Maid to Order",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c8306e0047001cb97dcc",
+                  "description": "Episode 117 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Hearts and Flowers",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c8306e0047001cb97de8",
+                  "description": "Episode 118 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Urban Plowboy",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c8d16e0047001cb97e6d",
+                  "description": "Episode 119 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "A Friend in Need",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c8e46e0047001cb97e93",
+                  "description": "Episode 120 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack's 10",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c8e46e0047001cb97ebd",
+                  "description": "Episode 121 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Doctor in the House",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c8e46e0047001cb97ea8",
+                  "description": "Episode 122 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Critic's Choice",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c90c6e0047001cb97ee7",
+                  "description": "Episode 123 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Paradise Lost",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c90c6e0047001cb97f00",
+                  "description": "Episode 124 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "And Now, Here's Jack",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c92a6e0047001cb97f28",
+                  "description": "Episode 125 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Janet Wigs Out",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7c9496e0047001cb97f4d",
+                  "description": "Episode 126 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Up in the Air",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7f281146bc5001ae8f6a0",
+                  "description": "Episode 127 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Mate for Each Other",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7f277146bc5001ae8f660",
+                  "description": "Episode 128 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Best of Three's Company (Part 1)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7f281146bc5001ae8f68b",
+                  "description": "Episode 129 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Best of Three's Company (Part 2)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/6/episode/5ee7f281146bc5001ae8f676",
+                  "description": "Episode 130 overall. Free with ads on Pluto TV."
+                }
+              ]
+            },
+            {
+              "name": "Season 7",
+              "episodes": [
+                {
+                  "title": "A Night Not to Remember",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee8042cc5fefb001ace1ff9",
+                  "description": "Episode 131 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack Goes to the Dentist",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80422c5fefb001ace1f7e",
+                  "description": "Episode 132 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Diamond Jack",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80422c5fefb001ace1f69",
+                  "description": "Episode 133 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Extra, Extra",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80422c5fefb001ace1f93",
+                  "description": "Episode 134 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack Gets His Own Restaurant",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80422c5fefb001ace1fa8",
+                  "description": "Episode 135 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Opening Night",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80418c5fefb001ace1f4f",
+                  "description": "Episode 136 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Cousin, Cuisine",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80422c5fefb001ace1fd2",
+                  "description": "Episode 137 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "An Affair to Forget",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80422c5fefb001ace1fbd",
+                  "description": "Episode 138 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Brunch",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80501c5fefb001ace209f",
+                  "description": "Episode 139 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Impossible Dream",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80515c5fefb001ace20d4",
+                  "description": "Episode 140 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Breaking Up is Hard to Do",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80501c5fefb001ace20b4",
+                  "description": "Episode 141 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Larry's Sister",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80515c5fefb001ace20ea",
+                  "description": "Episode 142 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Bob and Carol and Larry and Terri",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80515c5fefb001ace2114",
+                  "description": "Episode 143 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Going to Pot",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80515c5fefb001ace20ff",
+                  "description": "Episode 144 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Star Struck",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80552c5fefb001ace2160",
+                  "description": "Episode 145 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack Goes the Distance",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80516c5fefb001ace212e",
+                  "description": "Episode 146 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack's Double Date",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee805ddc5fefb001ace21e2",
+                  "description": "Episode 147 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Janet's Little Helper",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee805d2c5fefb001ace21c8",
+                  "description": "Episode 148 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Apartment",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee805ddc5fefb001ace220d",
+                  "description": "Episode 149 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Hair Today, Gone Tomorrow",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee805ddc5fefb001ace21f8",
+                  "description": "Episode 150 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Navy Blues",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80db7b7841f001a875198",
+                  "description": "Episode 151 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Borrowing Trouble",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/7/episode/5ee80dc2b7841f001a8751b2",
+                  "description": "Episode 152 overall. Free with ads on Pluto TV."
+                }
+              ]
+            },
+            {
+              "name": "Season 8",
+              "episodes": [
+                {
+                  "title": "Jack Be Quick",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee8178875082b001a898321",
+                  "description": "Episode 153 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "She Loves Me, She Loves Me Not",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee8177b75082b001a89829e",
+                  "description": "Episode 154 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Money Machine",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee8178875082b001a8982f7",
+                  "description": "Episode 155 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Out on a Limb",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee8178875082b001a8982b8",
+                  "description": "Episode 156 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Hearing is Believing",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee8178875082b001a89830c",
+                  "description": "Episode 157 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Alias Jack Tripper",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee8178875082b001a898337",
+                  "description": "Episode 158 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Grandma Jack",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee8178875082b001a8982cd",
+                  "description": "Episode 159 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Like Father, Like Son",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee8178875082b001a8982e2",
+                  "description": "Episode 160 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Odd Couples",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee821fe09ecfe001a0f008b",
+                  "description": "Episode 161 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Now You See It, Now You Don't",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee821fe09ecfe001a0f00a0",
+                  "description": "Episode 162 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Charming Stranger",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee821fe09ecfe001a0f0076",
+                  "description": "Episode 163 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Janet Shapes Up",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee8222509ecfe001a0f0106",
+                  "description": "Episode 164 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Itching for Trouble",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee821fe09ecfe001a0f00b5",
+                  "description": "Episode 165 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Baby, It's Cold Inside",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee8221909ecfe001a0f00da",
+                  "description": "Episode 166 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Look What I Found",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee8221909ecfe001a0f00ef",
+                  "description": "Episode 167 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack's Tattoo",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee8223109ecfe001a0f011d",
+                  "description": "Episode 168 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Jack Takes Off",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee82b37e54740001a302c69",
+                  "description": "Episode 169 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Forget Me Not",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee82b42e54740001a302cc2",
+                  "description": "Episode 170 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "The Heiress",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee82b42e54740001a302cad",
+                  "description": "Episode 171 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Cupid Works Overtime",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee82b43e54740001a302ce3",
+                  "description": "Episode 172 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Friends and Lovers (Part 1)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee82b42e54740001a302c98",
+                  "description": "Episode 173 overall. Free with ads on Pluto TV."
+                },
+                {
+                  "title": "Friends and Lovers (Part 2)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5ee7b76bb7841f001a87398f/season/8/episode/5ee82b42e54740001a302c83",
+                  "description": "Episode 174 overall. Free with ads on Pluto TV."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Live Channels",
       "items": [
         {

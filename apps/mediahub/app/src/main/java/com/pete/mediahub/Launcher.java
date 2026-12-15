@@ -63,23 +63,34 @@ public class Launcher {
 
     private static void openApp(Activity a, Library.Item item) {
         PackageManager pm = a.getPackageManager();
-        Intent i;
-        if (item.url != null && !item.url.isEmpty()) {
-            i = new Intent(Intent.ACTION_VIEW, Uri.parse(item.url));
-            i.setPackage(item.pkg);
+        boolean hasUrl = item.url != null && !item.url.isEmpty();
+        // 1) deep link straight into the app
+        if (hasUrl) {
+            try {
+                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(item.url));
+                i.setPackage(item.pkg);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                a.startActivity(i);
+                return;
+            } catch (Exception ignored) {
+            }
+        }
+        // 2) app installed but no deep link: just open the app
+        Intent launch = pm.getLeanbackLaunchIntentForPackage(item.pkg);
+        if (launch == null) launch = pm.getLaunchIntentForPackage(item.pkg);
+        if (launch != null) {
+            try {
+                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                a.startActivity(launch);
+                return;
+            } catch (Exception ignored) {
+            }
+        }
+        // 3) app missing: play the web version in the built-in browser
+        if (hasUrl && (item.url.startsWith("http://") || item.url.startsWith("https://"))) {
+            openWeb(a, item.url, item.title);
         } else {
-            i = pm.getLeanbackLaunchIntentForPackage(item.pkg);
-            if (i == null) i = pm.getLaunchIntentForPackage(item.pkg);
-        }
-        if (i == null) {
-            toast(a, item.title + " isn't installed on this device");
-            return;
-        }
-        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        try {
-            a.startActivity(i);
-        } catch (Exception e) {
-            toast(a, item.title + " isn't installed on this device");
+            toast(a, item.title + ": the app isn't installed on this device");
         }
     }
 
