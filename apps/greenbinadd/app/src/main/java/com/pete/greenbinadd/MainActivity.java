@@ -1,6 +1,7 @@
 package com.pete.greenbinadd;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -65,6 +66,12 @@ public class MainActivity extends Activity {
         });
         tokenStatus = text(GitHub.hasToken(this) ? "Token saved." : "No token yet.", 14);
 
+        heading("Send key to TV", 20);
+        text("Lets The Green Bin on your TV edit its layout without typing the token there. "
+                + "On the TV: Layout → Editing setup → Pair with my phone, then tap below and type the 4-digit code.", 14);
+        Button pair = button("Send key to TV");
+        pair.setOnClickListener(v -> sendKeyToTv());
+
         heading("2. Inbox", 20);
         inboxText = text("…", 14);
         Button refresh = button("Refresh inbox");
@@ -125,6 +132,71 @@ public class MainActivity extends Activity {
         startActivity(i);
         linkField.setText("");
         main.postDelayed(this::loadInbox, 4000);
+    }
+
+    private void sendKeyToTv() {
+        if (!GitHub.hasToken(this)) { ShareActivity.toast(this, "Save your GitHub token here first."); return; }
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(8), dp(20), 0);
+        final EditText code = new EditText(this);
+        code.setHint("4-digit code on the TV");
+        code.setInputType(InputType.TYPE_CLASS_NUMBER);
+        box.addView(code);
+        final EditText addr = new EditText(this);
+        addr.setHint("TV address (only if it isn't found)");
+        addr.setSingleLine(true);
+        box.addView(addr);
+        new AlertDialog.Builder(this)
+                .setTitle("Send key to TV")
+                .setView(box)
+                .setPositiveButton("Send", (d, w) -> {
+                    String c = code.getText().toString().trim();
+                    if (c.length() != 4) { ShareActivity.toast(this, "Type the 4 digits shown on the TV"); return; }
+                    pairWith(c, addr.getText().toString().trim());
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void pairWith(final String code, final String addr) {
+        ShareActivity.toast(this, addr.isEmpty() ? "Looking for your TV…" : "Sending…");
+        final String token = GitHub.token(this);
+        new Thread(() -> {
+            if (!addr.isEmpty()) {
+                String host = addr;
+                int port = 47321;
+                int colon = addr.lastIndexOf(':');
+                if (colon > 0) {
+                    host = addr.substring(0, colon);
+                    try { port = Integer.parseInt(addr.substring(colon + 1)); } catch (Exception ignored) { }
+                }
+                report(PairClient.send(host, port, code, token));
+                return;
+            }
+            final java.util.List<PairClient.Tv> tvs = PairClient.discover(this);
+            if (tvs.isEmpty()) {
+                report("No TV found. Make sure the pairing code is showing on the TV, or type the address it shows.");
+            } else if (tvs.size() == 1) {
+                report(PairClient.send(tvs.get(0).host, tvs.get(0).port, code, token));
+            } else {
+                main.post(() -> new AlertDialog.Builder(this)
+                        .setTitle("Which TV?")
+                        .setItems(names(tvs), (d, which) -> new Thread(() ->
+                                report(PairClient.send(tvs.get(which).host, tvs.get(which).port, code, token))).start())
+                        .show());
+            }
+        }).start();
+    }
+
+    private static String[] names(java.util.List<PairClient.Tv> tvs) {
+        String[] n = new String[tvs.size()];
+        for (int i = 0; i < n.length; i++) n[i] = tvs.get(i).name;
+        return n;
+    }
+
+    private void report(String err) {
+        ShareActivity.toast(this, err == null ? "✓ Key sent. The TV is ready to edit its layout." : err);
     }
 
     // ---- tiny UI helpers ----

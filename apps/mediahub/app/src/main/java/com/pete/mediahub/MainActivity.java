@@ -616,21 +616,87 @@ public class MainActivity extends Activity {
     }
 
     private void tokenSetup(final Runnable then) {
+        final List<String> labels = new ArrayList<>();
+        labels.add("Pair with my phone (Green Bin: Add) – easiest");
+        labels.add("Paste the token myself…");
+        new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
+                .setTitle(editor.hasToken() ? "Editing setup (already set up – this replaces it)" : "Editing setup")
+                .setItems(labels.toArray(new String[0]), (d, which) -> {
+                    if (which == 0) pairWithPhone(then);
+                    else pasteToken(then);
+                })
+                .show();
+    }
+
+    /** Phone app sends its saved token over the home Wi-Fi after both sides prove the 4-digit code. */
+    private void pairWithPhone(final Runnable then) {
+        final AlertDialog[] dlg = new AlertDialog[1];
+        final PairServer server = new PairServer(this, new PairServer.Listener() {
+            public void paired(String token) {
+                if (dlg[0] != null) dlg[0].dismiss();
+                editor.saveToken(token);
+                toast("Got the key from your phone. Testing…");
+                editor.test((x, err) -> {
+                    if (err != null) { toast(err); return; }
+                    toast("✓ Paired. You can edit the layout now.");
+                    if (then != null) then.run();
+                });
+            }
+            public void failed(String why) {
+                if (dlg[0] != null) dlg[0].dismiss();
+                toast(why);
+            }
+        });
+        String addr = server.start();
+        if (addr == null && PairServer.localIp() == null) {
+            toast("Couldn't start pairing – is the TV on Wi-Fi/Ethernet?");
+            server.stop();
+            return;
+        }
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(24), dp(8), dp(24), dp(8));
+        TextView how = new TextView(this);
+        how.setTextColor(0xFFE4EDE0);
+        how.setTextSize(17);
+        how.setText("On your phone, open Green Bin: Add and tap “Send key to TV”, then type this code:");
+        box.addView(how);
+        TextView big = new TextView(this);
+        big.setText(server.code.charAt(0) + " " + server.code.charAt(1) + " " + server.code.charAt(2) + " " + server.code.charAt(3));
+        big.setTextColor(ACCENT);
+        big.setTextSize(56);
+        big.setTypeface(Typeface.DEFAULT_BOLD);
+        big.setGravity(Gravity.CENTER);
+        big.setPadding(0, dp(12), 0, dp(12));
+        box.addView(big);
+        TextView small = new TextView(this);
+        small.setTextColor(0xFFA9BDA4);
+        small.setTextSize(14);
+        small.setText("Phone and TV must be on the same home network.\nIf the phone can't find the TV, type this address there: "
+                + (addr == null ? "(unknown)" : addr));
+        box.addView(small);
+        dlg[0] = new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
+                .setTitle("Pair with your phone")
+                .setView(box)
+                .setNegativeButton("Cancel", null)
+                .setOnDismissListener(d -> server.stop())
+                .show();
+    }
+
+    private void pasteToken(final Runnable then) {
         final EditText field = new EditText(this);
         field.setSingleLine(true);
         field.setHint("github_pat_…");
         field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
-                .setTitle("Editing setup")
-                .setMessage("To save layout changes, The Green Bin needs a GitHub token (the same kind you made for "
-                        + "Green Bin: Add – you can reuse it).\n\nEasiest: open the Fire TV or Google TV remote app on "
-                        + "your phone, select the box below, and paste the token with the phone's keyboard."
-                        + (editor.hasToken() ? "\n\nA token is already saved; leave blank to keep it." : ""))
+                .setTitle("Paste your GitHub token")
+                .setMessage("Tip: open the Fire TV or Google TV remote app on your phone, select the box below, "
+                        + "and paste with the phone's keyboard.")
                 .setView(field)
                 .setPositiveButton("Save & test", (d, w) -> {
                     String t = field.getText().toString().trim();
-                    if (!t.isEmpty()) editor.saveToken(t);
-                    if (!editor.hasToken()) return;
+                    if (t.isEmpty()) return;
+                    editor.saveToken(t);
                     toast("Testing token…");
                     editor.test((x, err) -> {
                         if (err != null) { toast(err); return; }
