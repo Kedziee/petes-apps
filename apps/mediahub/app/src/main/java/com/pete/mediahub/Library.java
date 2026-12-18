@@ -33,6 +33,11 @@ public class Library {
         public String json = "";
         public List<Season> seasons = new ArrayList<>();
 
+        /** Same key LibraryEditor uses to find this item in the JSON. */
+        public String key() {
+            return url + "|" + title;
+        }
+
         public int episodeCount() {
             int n = 0;
             for (Season s : seasons) n += s.episodes.size();
@@ -74,6 +79,8 @@ public class Library {
 
     public static class Category {
         public String name = "";
+        public String style = "wide";   // wide | poster
+        public String size = "medium";  // small | medium | large
         public List<Item> items = new ArrayList<>();
     }
 
@@ -113,6 +120,8 @@ public class Library {
             if (c == null) continue;
             Category cat = new Category();
             cat.name = c.optString("name", "");
+            cat.style = c.optString("style", "wide");
+            cat.size = c.optString("size", "medium");
             JSONArray items = c.optJSONArray("items");
             if (items != null) {
                 for (int j = 0; j < items.length(); j++) {
@@ -121,7 +130,7 @@ public class Library {
                     cat.items.add(parseItem(o));
                 }
             }
-            if (!cat.items.isEmpty()) lib.categories.add(cat);
+            lib.categories.add(cat); // empty rows are kept so tiles can be moved into them
         }
         return lib;
     }

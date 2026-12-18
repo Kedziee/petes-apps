@@ -28,6 +28,7 @@ scripts/build_site.py     generates the app list page
 Editing it does not rebuild the apps. Item `type`: `youtube`, `video` (direct .m3u8/.mp4 stream),
 `web` (built-in browser with remote pointer), `app` (needs `package`, optional `url`), or `series`.
 Optional `image`, `description`.
+A category may also have `"style": "wide"|"poster"` and `"size": "small"|"medium"|"large"` (set from the TV's Layout editor).
 
 A `series` item has `seasons`: `[{"name": "Season 1", "playlist": "<optional YouTube playlist URL>",
 "episodes": [{"title": "...", "url": "...", "description": "..."}]}]`. Episode type is inferred from its URL.
