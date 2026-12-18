@@ -1643,7 +1643,7 @@
           "title": "ALF",
           "type": "series",
           "image": "https://wwwimage-us.plutostatic.tv/thumbnails/photos/w1200-q80/pplcrn/ptvm/series/6809331003a2ab14da66c5f7/poster16_9_1795126322770.jpg?format=webp",
-          "description": "A wisecracking alien from Melmac crash-lands in the Tanners' garage (NBC, 1986–1990). Seasons 1–3 stream free with ads on Pluto TV; episodes open in the Pluto TV app.",
+          "description": "A wisecracking alien from Melmac crash-lands in the Tanners' garage (NBC, 1986–1990). All 4 seasons free with ads: seasons 1–3 on Pluto TV, season 4 on Tubi.",
           "seasons": [
             {
               "name": "Season 1",
@@ -2107,6 +2107,155 @@
                   "type": "app",
                   "package": "tv.pluto.android",
                   "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/68096180afe56ba72e663873"
+                }
+              ]
+            },
+            {
+              "name": "Season 4",
+              "episodes": [
+                {
+                  "title": "Baby, Come Back",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645600"
+                },
+                {
+                  "title": "Lies",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645601"
+                },
+                {
+                  "title": "Wanted: Dead or Alive",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645599"
+                },
+                {
+                  "title": "We're in the Money",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645598"
+                },
+                {
+                  "title": "Mind Games",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645597"
+                },
+                {
+                  "title": "Hooked on a Feeling",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645596"
+                },
+                {
+                  "title": "He Ain't Heavy, He's Willie's Brother",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645595"
+                },
+                {
+                  "title": "The First Time Ever I Saw Your Face",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645594"
+                },
+                {
+                  "title": "Live and Let Die",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645593"
+                },
+                {
+                  "title": "Break Up to Make Up",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645592"
+                },
+                {
+                  "title": "Happy Together",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645591"
+                },
+                {
+                  "title": "Fever",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645590"
+                },
+                {
+                  "title": "It's My Party",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645589"
+                },
+                {
+                  "title": "Make 'Em Laugh",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645588"
+                },
+                {
+                  "title": "Love on the Rocks",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645587"
+                },
+                {
+                  "title": "True Colors",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645586"
+                },
+                {
+                  "title": "Gimme That Old Time Religion",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645585"
+                },
+                {
+                  "title": "Future's So Bright, I Gotta Wear Shades",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645584"
+                },
+                {
+                  "title": "When I'm 64",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645583"
+                },
+                {
+                  "title": "Mr. Sandman",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645582"
+                },
+                {
+                  "title": "Stayin' Alive",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645581"
+                },
+                {
+                  "title": "Hungry Like the Wolf",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645580"
+                },
+                {
+                  "title": "I Gotta Be Me",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645579"
+                },
+                {
+                  "title": "Consider Me Gone",
+                  "type": "app",
+                  "package": "com.tubitv",
+                  "url": "https://tubitv.com/tv-shows/645578"
                 }
               ]
             }
@@ -4249,6 +4398,107 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "Nick at Nite",
+      "items": [
+        {
+          "title": "TV Land Sitcoms",
+          "type": "app",
+          "package": "tv.pluto.android",
+          "url": "https://pluto.tv/us/live-tv/5c2d64ffbdf11b71587184b8",
+          "image": "https://images.pluto.tv/channels/5c2d64ffbdf11b71587184b8/featuredImage.jpg?fill=blur&fit=fill&fm=jpg&h=900&q=75&w=1600",
+          "description": "Handpicked playlist of TV's best classic sitcoms, 24/7. Free live channel on Pluto TV."
+        },
+        {
+          "title": "Classic TV Comedy",
+          "type": "app",
+          "package": "tv.pluto.android",
+          "url": "https://pluto.tv/us/live-tv/5f15e32b297f96000768f928",
+          "image": "https://images.pluto.tv/channels/5f15e32b297f96000768f928/featuredImage.jpg?fill=blur&fit=fill&fm=jpg&h=900&q=75&w=1600",
+          "description": "Beloved sitcoms and variety shows, 24/7. Free live channel on Pluto TV."
+        },
+        {
+          "title": "Classic TV: Families",
+          "type": "app",
+          "package": "tv.pluto.android",
+          "url": "https://pluto.tv/us/live-tv/61325d18f5166c00081b84e0",
+          "image": "https://images.pluto.tv/channels/61325d18f5166c00081b84e0/featuredImage.jpg?fill=blur&fit=fill&fm=jpg&h=900&q=75&w=1600",
+          "description": "The funniest families in sitcom history, 24/7. Free live channel on Pluto TV."
+        },
+        {
+          "title": "Sitcom Legends",
+          "type": "app",
+          "package": "tv.pluto.android",
+          "url": "https://pluto.tv/us/live-tv/633354b63df9700007f6a1b7",
+          "image": "https://images.pluto.tv/channels/633354b63df9700007f6a1b7/featuredImage.jpg?fill=blur&fit=fill&fm=jpg&h=900&q=75&w=1600",
+          "description": "Big names and big laughs from sitcom legends, 24/7. Free live channel on Pluto TV."
+        },
+        {
+          "title": "I Love Lucy",
+          "type": "app",
+          "package": "tv.pluto.android",
+          "url": "https://pluto.tv/us/live-tv/634f3011f4fff20007431641",
+          "image": "https://images.pluto.tv/channels/634f3011f4fff20007431641/featuredImage_1731836662685.jpg?fill=blur&fit=fill&fm=jpg&h=900&q=75&w=1600",
+          "description": "Lucy and Ricky, 24/7. Free live channel on Pluto TV."
+        },
+        {
+          "title": "The Andy Griffith Show",
+          "type": "app",
+          "package": "tv.pluto.android",
+          "url": "https://pluto.tv/us/live-tv/60f75178e7f8aa0007e9c259",
+          "image": "https://images.pluto.tv/channels/60f75178e7f8aa0007e9c259/featuredImage_1758310644293.jpg?fill=blur&fit=fill&fm=jpg&h=900&q=75&w=1600",
+          "description": "Andy, Opie, Barney and Mayberry, 24/7. Free live channel on Pluto TV."
+        },
+        {
+          "title": "The Addams Family",
+          "type": "app",
+          "package": "tv.pluto.android",
+          "url": "https://pluto.tv/us/live-tv/5d81607ab737153ea3c1c80e",
+          "image": "https://images.pluto.tv/channels/5d81607ab737153ea3c1c80e/featuredImage.jpg?fill=blur&fit=fill&fm=jpg&h=900&q=75&w=1600",
+          "description": "Creepy and kooky, 24/7. Free live channel on Pluto TV."
+        },
+        {
+          "title": "Happy Days",
+          "type": "app",
+          "package": "tv.pluto.android",
+          "url": "https://pluto.tv/us/live-tv/5f7794162a4559000781fc12",
+          "image": "https://images.pluto.tv/channels/5f7794162a4559000781fc12/featuredImage_1731835220065.jpg?fill=blur&fit=fill&fm=jpg&h=900&q=75&w=1600",
+          "description": "Garry Marshall sitcoms, 24/7. Free live channel on Pluto TV."
+        },
+        {
+          "title": "Three's Company (live)",
+          "type": "app",
+          "package": "tv.pluto.android",
+          "url": "https://pluto.tv/us/live-tv/5ef3977e5d773400077de284",
+          "image": "https://images.pluto.tv/channels/5ef3977e5d773400077de284/featuredImage_1731835921605.jpg?fill=blur&fit=fill&fm=jpg&h=900&q=75&w=1600",
+          "description": "Jack, Janet and Chrissy, 24/7. Free live channel on Pluto TV."
+        },
+        {
+          "title": "Beverly Hillbillies",
+          "type": "app",
+          "package": "tv.pluto.android",
+          "url": "https://pluto.tv/us/live-tv/5f7796e470510900070d4e3d",
+          "image": "https://images.pluto.tv/channels/5f7796e470510900070d4e3d/featuredImage_1731835880348.jpg?fill=blur&fit=fill&fm=jpg&h=900&q=75&w=1600",
+          "description": "Jed, Granny, Jethro and Elly May, 24/7. Free live channel on Pluto TV."
+        },
+        {
+          "title": "Hogan's Heroes",
+          "type": "app",
+          "package": "tv.pluto.android",
+          "url": "https://pluto.tv/us/live-tv/68939e206727ec919bb39061",
+          "image": "https://images.pluto.tv/channels/68939e206727ec919bb39061/featuredImage_1757523506654.jpg?fill=blur&fit=fill&fm=jpg&h=900&q=75&w=1600",
+          "description": "Stalag 13, 24/7. Free live channel on Pluto TV."
+        },
+        {
+          "title": "The Brady Bunch",
+          "type": "app",
+          "package": "tv.pluto.android",
+          "url": "https://pluto.tv/us/live-tv/68e40b54cba140ddfe5fb3b5",
+          "image": "https://images.pluto.tv/channels/68e40b54cba140ddfe5fb3b5/featuredImage_1764176830263.jpg?fill=blur&fit=fill&fm=jpg&h=900&q=75&w=1600",
+          "description": "The Bradys, 24/7. Free live channel on Pluto TV."
         }
       ]
     },
