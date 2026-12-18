@@ -1638,6 +1638,2617 @@
               ]
             }
           ]
+        },
+        {
+          "title": "ALF",
+          "type": "series",
+          "image": "https://wwwimage-us.plutostatic.tv/thumbnails/photos/w1200-q80/pplcrn/ptvm/series/6809331003a2ab14da66c5f7/poster16_9_1795126322770.jpg?format=webp",
+          "description": "A wisecracking alien from Melmac crash-lands in the Tanners' garage (NBC, 1986–1990). Seasons 1–3 stream free with ads on Pluto TV; episodes open in the Pluto TV app.",
+          "seasons": [
+            {
+              "name": "Season 1",
+              "episodes": [
+                {
+                  "title": "A.L.F.",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/682285e50f8298da56d9dce3"
+                },
+                {
+                  "title": "Strangers in the Night",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/68228750a21058b98fee6e80"
+                },
+                {
+                  "title": "Looking for Lucky",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/6824d57230b839eca5952442"
+                },
+                {
+                  "title": "Pennsylvania 6-5000",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/6824d58a30b839eca59846d7"
+                },
+                {
+                  "title": "Keepin' the Faith",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/6824fa8d03a2ab14dab8902a"
+                },
+                {
+                  "title": "For Your Eyes Only",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/6824fbe1a8cdcdbb7d19fa6a"
+                },
+                {
+                  "title": "Help Me, Rhonda",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/6824fbe9a8cdcdbb7d1addf0"
+                },
+                {
+                  "title": "Don't It Make My Brown Eyes Blue?",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/6824fd5012cab50db668e703"
+                },
+                {
+                  "title": "Jump",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/6824fd6012cab50db66b280b"
+                },
+                {
+                  "title": "Baby, You Can Drive My Car",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/6824feb212cab50db66bcfcd"
+                },
+                {
+                  "title": "On the Road Again",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/68250f911426f2773ea4f8fb"
+                },
+                {
+                  "title": "Oh, Tannerbaum",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/682511070f8298da565ae8cd"
+                },
+                {
+                  "title": "Mother and Child Reunion",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/68251ad102c81f7418ae1d22"
+                },
+                {
+                  "title": "A Little Bit of Soap",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/68252075a8cdcdbb7d461682"
+                },
+                {
+                  "title": "I've Got a New Attitude",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/682521d912cab50db6990a54"
+                },
+                {
+                  "title": "Try to Remember",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/6825234f30b839eca5b5fb3e"
+                },
+                {
+                  "title": "Border Song",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/68252bb102c81f7418b1cba1"
+                },
+                {
+                  "title": "Wild Thing",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/68252d2100cabfe6fe1c95a9"
+                },
+                {
+                  "title": "Going Out of My Head Over You",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/68252e8203a2ab14daf0351d"
+                },
+                {
+                  "title": "Lookin' Through the Windows",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/68252fea09261e27060a1072"
+                },
+                {
+                  "title": "It Isn't Easy Bein' Green",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/68253151a21058b98fa89d52"
+                },
+                {
+                  "title": "The Gambler",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/6825333212cab50db69d2907"
+                },
+                {
+                  "title": "Weird Science",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/6825333712cab50db69dfcb6"
+                },
+                {
+                  "title": "La Cucaracha",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/6825342530b839eca5b8cd4c"
+                },
+                {
+                  "title": "Come Fly with Me",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/1/episode/68253dfdafe56ba72e63d5c1"
+                }
+              ]
+            },
+            {
+              "name": "Season 2",
+              "episodes": [
+                {
+                  "title": "Working My Way Back to You",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fb64b30b839eca512b1a2"
+                },
+                {
+                  "title": "Somewhere Over the Rerun",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fb65630b839eca514082d"
+                },
+                {
+                  "title": "Take a Look at Me Now",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fb7b100cabfe6fe33c92d"
+                },
+                {
+                  "title": "Wedding Bell Blues",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fb91b03a2ab14dadaf453"
+                },
+                {
+                  "title": "Prime Time",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fba8103a2ab14dadd3265"
+                },
+                {
+                  "title": "Some Enchanted Evening",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fba9303a2ab14dadf6cad"
+                },
+                {
+                  "title": "Oh, Pretty Woman",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fba9803a2ab14dadfdeef"
+                },
+                {
+                  "title": "Something's Wrong with Me",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fbbe9a8cdcdbb7d33f1a4"
+                },
+                {
+                  "title": "Night Train",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fbbf4a8cdcdbb7d3549fc"
+                },
+                {
+                  "title": "Isn't It Romantic?",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fbd5512cab50db6c2da5b"
+                },
+                {
+                  "title": "Hail to the Chief",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fbd5812cab50db6c34c73"
+                },
+                {
+                  "title": "ALF's Special Christmas",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fbeb9afe56ba72e7755d6"
+                },
+                {
+                  "title": "The Boy Next Door",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fbec8afe56ba72e791c8c"
+                },
+                {
+                  "title": "Can I Get a Witness?",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fc0220f8298da568fa86a"
+                },
+                {
+                  "title": "We're So Sorry, Uncle Albert",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fc0290f8298da56908cc7"
+                },
+                {
+                  "title": "Someone to Watch Over Me: Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fc02c0f8298da5690fef9"
+                },
+                {
+                  "title": "Someone to Watch Over Me: Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fc1890f8298da5691e503"
+                },
+                {
+                  "title": "We Gotta Get Out of This Place",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fc1940f8298da56933d4f"
+                },
+                {
+                  "title": "You Ain't Nothin' But a Hound Dog",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fc19e0f8298da56949584"
+                },
+                {
+                  "title": "Hit Me with Your Best Shot",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fc2f59f0436e1ab3cb453"
+                },
+                {
+                  "title": "Movin' Out",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fc459a8cdcdbb7d37396b"
+                },
+                {
+                  "title": "I'm Your Puppet",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fc464a8cdcdbb7d38932b"
+                },
+                {
+                  "title": "Tequila",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fc5c17de8748e635b561e"
+                },
+                {
+                  "title": "We Are Family",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fc5c87de8748e635c3a2c"
+                },
+                {
+                  "title": "Varsity Drag",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/2/episode/682fc2f89f0436e1ab3d2685"
+                }
+              ]
+            },
+            {
+              "name": "Season 3",
+              "episodes": [
+                {
+                  "title": "Stop in the Name of Love",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809331f03a2ab14da688ec9"
+                },
+                {
+                  "title": "Stairway to Heaven",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809331903a2ab14da67aa78"
+                },
+                {
+                  "title": "Breaking Up Is Hard to Do",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809331c03a2ab14da681ca7"
+                },
+                {
+                  "title": "Tonight, Tonight",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809331503a2ab14da67384c"
+                },
+                {
+                  "title": "Promises, Promises",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809331203a2ab14da66c61d"
+                },
+                {
+                  "title": "Turkey in the Straw: Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809347df5ddf73deba2f8ce"
+                },
+                {
+                  "title": "Turkey in the Straw: Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809374aa9356a3062e5eaf0"
+                },
+                {
+                  "title": "Changes",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809374da9356a3062e65d23"
+                },
+                {
+                  "title": "My Back Pages",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/68093750a9356a3062e6bf24"
+                },
+                {
+                  "title": "Alone Again, Naturally",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/680938b51426f2773edff2f4"
+                },
+                {
+                  "title": "Do You Believe in Magic?",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/680938b81426f2773ee0653b"
+                },
+                {
+                  "title": "Hide Away",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/68093a19afe56ba72e5b3fe8"
+                },
+                {
+                  "title": "Fight Back",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/68093a1cafe56ba72e5bb217"
+                },
+                {
+                  "title": "Suspicious Minds",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809536900cabfe6fe8d3b14"
+                },
+                {
+                  "title": "Baby Love",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809536d00cabfe6fe8dad43"
+                },
+                {
+                  "title": "Running Scared",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809537000cabfe6fe8e1f70"
+                },
+                {
+                  "title": "Standing in the Shadows of Love",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809537300cabfe6fe8e919f"
+                },
+                {
+                  "title": "Superstition",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/680954d2f5ddf73deba97ddb"
+                },
+                {
+                  "title": "Torn Between Two Lovers",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/680954d5f5ddf73deba9efff"
+                },
+                {
+                  "title": "Funeral for a Friend",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/680954d8f5ddf73debaa622e"
+                },
+                {
+                  "title": "Don't Be Afraid of the Dark",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/680954eaf5ddf73debaad5fb"
+                },
+                {
+                  "title": "Have You Seen Your Mother, Baby, Standing in the Shadow?",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809563909261e270669e623"
+                },
+                {
+                  "title": "Like an Old Time Movie",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/6809564309261e27066b2a3f"
+                },
+                {
+                  "title": "Shake, Rattle and Roll",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/680957a1a8cdcdbb7d41e3d6"
+                },
+                {
+                  "title": "Having My Baby",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6809331003a2ab14da66c5f7/season/3/episode/68096180afe56ba72e663873"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Family Ties",
+          "type": "series",
+          "image": "https://wwwimage-us.plutostatic.tv/thumbnails/photos/w1200-q80/pplcrn/ptvm/series/5fac237a9d991c001a9d52d6/poster16_9_1785866061732.jpg?format=webp",
+          "description": "Ex-hippie parents raise conservative son Alex P. Keaton (Michael J. Fox) and his sisters (NBC, 1982–1989). All 7 seasons stream free with ads on Pluto TV.",
+          "seasons": [
+            {
+              "name": "Season 1",
+              "episodes": [
+                {
+                  "title": "Pilot",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d59a0"
+                },
+                {
+                  "title": "Not With My Sister You Don't",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d597e"
+                },
+                {
+                  "title": "I Know Jennifer's Boyfriend",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d5a4a"
+                },
+                {
+                  "title": "Summer Of '82",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d596d"
+                },
+                {
+                  "title": "I Never Killed for My Father",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d5a5c"
+                },
+                {
+                  "title": "Give Your Uncle A Kiss",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d595c"
+                },
+                {
+                  "title": "Big Brother Is Watching",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d59b1"
+                },
+                {
+                  "title": "No Nukes Is Good Nukes",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d59d3"
+                },
+                {
+                  "title": "Death Of A Grocer",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d59f5"
+                },
+                {
+                  "title": "Have Gun, Will Unravel",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a29d991c001a9d5912"
+                },
+                {
+                  "title": "A Christmas Story",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d594b"
+                },
+                {
+                  "title": "Oops",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d59e4"
+                },
+                {
+                  "title": "Sherry Baby",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a29d991c001a9d58ed"
+                },
+                {
+                  "title": "The Fugitive, Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d593a"
+                },
+                {
+                  "title": "The Fugitive, Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d59c2"
+                },
+                {
+                  "title": "Margin Of Error",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d5a06"
+                },
+                {
+                  "title": "French Lessons",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d598f"
+                },
+                {
+                  "title": "I Gotta Be Ming",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d5a39"
+                },
+                {
+                  "title": "Suzanne Takes You Down",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d5a17"
+                },
+                {
+                  "title": "The Fifth Wheel",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d5929"
+                },
+                {
+                  "title": "Stage Fright",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a49d991c001a9d5a28"
+                },
+                {
+                  "title": "Elyse D'Arc",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/1/episode/5fac23a29d991c001a9d5901"
+                }
+              ]
+            },
+            {
+              "name": "Season 2",
+              "episodes": [
+                {
+                  "title": "Tender is the Knight",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23949d991c001a9d575a"
+                },
+                {
+                  "title": "The Homecoming",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23949d991c001a9d576b"
+                },
+                {
+                  "title": "The Harder They Fall",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23949d991c001a9d5747"
+                },
+                {
+                  "title": "This Year's Model",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23949d991c001a9d5725"
+                },
+                {
+                  "title": "Not An Affair to Remember",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23919d991c001a9d5632"
+                },
+                {
+                  "title": "Speed Trap",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23949d991c001a9d5714"
+                },
+                {
+                  "title": "Sweet Lorraine",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23949d991c001a9d5736"
+                },
+                {
+                  "title": "Batter Up",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23939d991c001a9d56c4"
+                },
+                {
+                  "title": "A Keaton Christmas Carol",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23959d991c001a9d578d"
+                },
+                {
+                  "title": "To Snatch a Keith",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23939d991c001a9d5690"
+                },
+                {
+                  "title": "Birthday Boy",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23949d991c001a9d5703"
+                },
+                {
+                  "title": "Go Tigers",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23919d991c001a9d5643"
+                },
+                {
+                  "title": "'M' Is For the Many Things",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23959d991c001a9d57b1"
+                },
+                {
+                  "title": "Say Uncle",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23929d991c001a9d567f"
+                },
+                {
+                  "title": "Ladies Man",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23959d991c001a9d577c"
+                },
+                {
+                  "title": "Ready Or Not",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23939d991c001a9d56b3"
+                },
+                {
+                  "title": "Double Date",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23919d991c001a9d565a"
+                },
+                {
+                  "title": "Lady Sings the Blues",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23939d991c001a9d56d5"
+                },
+                {
+                  "title": "Baby Boy Doe",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23809d991c001a9d53c5"
+                },
+                {
+                  "title": "The Graduate",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23959d991c001a9d579e"
+                },
+                {
+                  "title": "Diary of a Young Girl",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23929d991c001a9d566c"
+                },
+                {
+                  "title": "Working At It",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/2/episode/5fac23939d991c001a9d56a1"
+                }
+              ]
+            },
+            {
+              "name": "Season 3",
+              "episodes": [
+                {
+                  "title": "The Gambler",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23809d991c001a9d5450"
+                },
+                {
+                  "title": "Here We Go Again",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23809d991c001a9d53e7"
+                },
+                {
+                  "title": "Little Man on Campus",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23809d991c001a9d541c"
+                },
+                {
+                  "title": "Love Thy Neighbor",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23809d991c001a9d53b4"
+                },
+                {
+                  "title": "Keaton and Son",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23809d991c001a9d540a"
+                },
+                {
+                  "title": "Fabric Smarts",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23819d991c001a9d54d5"
+                },
+                {
+                  "title": "Hotline Fever",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac237e9d991c001a9d536e"
+                },
+                {
+                  "title": "4 RMS OCN VU",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23809d991c001a9d5472"
+                },
+                {
+                  "title": "Best Man",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23809d991c001a9d5461"
+                },
+                {
+                  "title": "Lost Weekend",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23809d991c001a9d53f8"
+                },
+                {
+                  "title": "Don't Kiss Me, I'm Only The Messenger",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23819d991c001a9d54aa"
+                },
+                {
+                  "title": "Help Wanted",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23809d991c001a9d542d"
+                },
+                {
+                  "title": "Karen 11, Alex 0",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23819d991c001a9d5487"
+                },
+                {
+                  "title": "Oh Donna",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23809d991c001a9d543e"
+                },
+                {
+                  "title": "Auntie Up",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac237e9d991c001a9d534b"
+                },
+                {
+                  "title": "Philadelphia Story",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23819d991c001a9d54e6"
+                },
+                {
+                  "title": "Birth Of A Keaton, Part One",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23809d991c001a9d53d6"
+                },
+                {
+                  "title": "Birth of a Keaton, Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23819d991c001a9d5498"
+                },
+                {
+                  "title": "Cry Baby",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac237e9d991c001a9d535c"
+                },
+                {
+                  "title": "Don't Know Much About History...",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac237e9d991c001a9d537f"
+                },
+                {
+                  "title": "Bringing Up Baby",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23819d991c001a9d54bb"
+                },
+                {
+                  "title": "Cold Storage",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fac23809d991c001a9d53a3"
+                },
+                {
+                  "title": "Remembrance of Things Past: Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fb2b82b06d1ad001a909cb8"
+                },
+                {
+                  "title": "Remembrance of Things Past: Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/3/episode/5fb2b82a06d1ad001a909c74"
+                }
+              ]
+            },
+            {
+              "name": "Season 4",
+              "episodes": [
+                {
+                  "title": "The Real Thing: Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e53b2008a001380d26c"
+                },
+                {
+                  "title": "The Real Thing: Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e50b2008a001380d1b2"
+                },
+                {
+                  "title": "Mr. Wrong",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e53b2008a001380d2d2"
+                },
+                {
+                  "title": "Designated Hitter",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/5fb2b82b06d1ad001a909cca"
+                },
+                {
+                  "title": "Don't Go Changing",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e51b2008a001380d204"
+                },
+                {
+                  "title": "The Old College Try",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e51b2008a001380d215"
+                },
+                {
+                  "title": "My Tutor",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e51b2008a001380d1f3"
+                },
+                {
+                  "title": "Mr. Right",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e53b2008a001380d24a"
+                },
+                {
+                  "title": "Just One Look",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e53b2008a001380d25b"
+                },
+                {
+                  "title": "How Do You Sleep",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e53b2008a001380d27d"
+                },
+                {
+                  "title": "You've Got a Friend",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e51b2008a001380d1d0"
+                },
+                {
+                  "title": "Nothing But a Man",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e53b2008a001380d2b0"
+                },
+                {
+                  "title": "The Disciple",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e53b2008a001380d307"
+                },
+                {
+                  "title": "Where's Papa?",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e50b2008a001380d1a1"
+                },
+                {
+                  "title": "Fool for Love",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e53b2008a001380d31a"
+                },
+                {
+                  "title": "Checkmate",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e50b2008a001380d190"
+                },
+                {
+                  "title": "Engine Trouble",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e51b2008a001380d1e2"
+                },
+                {
+                  "title": "A Word To The Wise (Part 1)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e50b2008a001380d17e"
+                },
+                {
+                  "title": "A Word To The Wise (Part 2)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e53b2008a001380d28e"
+                },
+                {
+                  "title": "Art Lover",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e53b2008a001380d2f4"
+                },
+                {
+                  "title": "Teacher's Pet",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61291e53b2008a001380d2e3"
+                },
+                {
+                  "title": "My Buddy",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/61782559b8333a001ada154f"
+                },
+                {
+                  "title": "Once in Love With Elyse",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/613baeca72d3a2001328c87f"
+                },
+                {
+                  "title": "Paper Chase",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/4/episode/613baec972d3a2001328c86b"
+                }
+              ]
+            },
+            {
+              "name": "Season 5",
+              "episodes": [
+                {
+                  "title": "Be True to Your Preschool",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61782555b8333a001ada13e0"
+                },
+                {
+                  "title": "Starting Over",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/613a8461d393900013024114"
+                },
+                {
+                  "title": "The Freshman and the Senior",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a75c809bb00136400ea"
+                },
+                {
+                  "title": "My Back Pages",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61782555b8333a001ada13f1"
+                },
+                {
+                  "title": "Beauty and the Bank",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a71c809bb001363ff8f"
+                },
+                {
+                  "title": "Mrs. Wrong: Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/613a8462d393900013024125"
+                },
+                {
+                  "title": "Mrs. Wrong: Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/613a8460d3939000130240e8"
+                },
+                {
+                  "title": "The Big Fix",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61291e51b2008a001380d226"
+                },
+                {
+                  "title": "My Brother's Keeper",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/613a8460d3939000130240b0"
+                },
+                {
+                  "title": "High School Confidential",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a71c809bb001363ffb2"
+                },
+                {
+                  "title": "Paper Lion",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a73c809bb0013640003"
+                },
+                {
+                  "title": "My Mother, My Friend",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a72c809bb001363ffcb"
+                },
+                {
+                  "title": "O'Brother: Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a75c809bb00136400c4"
+                },
+                {
+                  "title": "O'Brother: Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a73c809bb0013640014"
+                },
+                {
+                  "title": "Higher Love",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a73c809bb0013640025"
+                },
+                {
+                  "title": "Architect's Apprentice",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a73c809bb0013640036"
+                },
+                {
+                  "title": "A Tale of Two Cities: Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/613a8460d3939000130240f9"
+                },
+                {
+                  "title": "A Tale of Two Cities: Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/613a8460d3939000130240d5"
+                },
+                {
+                  "title": "Battle of the Sexes: Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a75c809bb00136400fd"
+                },
+                {
+                  "title": "Battle of the Sexes: Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a73c809bb001363fff0"
+                },
+                {
+                  "title": "Band on the Run",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/613a8462d393900013024136"
+                },
+                {
+                  "title": "Keaton Vs. Keaton",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a73c809bb0013640047"
+                },
+                {
+                  "title": "A, My Name Is Alex: Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a75c809bb00136400d5"
+                },
+                {
+                  "title": "A, My Name Is Alex: Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a71c809bb001363ffa0"
+                },
+                {
+                  "title": "\"D\" Is For Date",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a75c809bb001364010e"
+                },
+                {
+                  "title": "Love Me Do",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/613a8460d3939000130240c4"
+                },
+                {
+                  "title": "The Visit",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61295a73c809bb001363ffdf"
+                },
+                {
+                  "title": "Matchmaker",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/5fb2b82a06d1ad001a909c9a"
+                },
+                {
+                  "title": "It's My Party: Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61291e53b2008a001380d2c1"
+                },
+                {
+                  "title": "It's My Party: Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/5/episode/61291e53b2008a001380d29f"
+                }
+              ]
+            },
+            {
+              "name": "Season 6",
+              "episodes": [
+                {
+                  "title": "Last Of The Red Hot Psychologists (Part 1)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa5dd"
+                },
+                {
+                  "title": "Last Of The Red Hot Psychologists (Part 2)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa5ee"
+                },
+                {
+                  "title": "Dear Mallory",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7a88b83100139aa71b"
+                },
+                {
+                  "title": "The Other Woman",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa5cb"
+                },
+                {
+                  "title": "Dream Date",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa649"
+                },
+                {
+                  "title": "Super Mom",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa6ec"
+                },
+                {
+                  "title": "Walking On Air",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa6ca"
+                },
+                {
+                  "title": "Invasion Of The Psychologist Snatcher",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa610"
+                },
+                {
+                  "title": "The Way We Were",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa636"
+                },
+                {
+                  "title": "Mister Sister",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7a88b83100139aa786"
+                },
+                {
+                  "title": "Citizen Keaton",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7a88b83100139aa772"
+                },
+                {
+                  "title": "Father Time (Part 1)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa65a"
+                },
+                {
+                  "title": "Father Time (Part 2)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7a88b83100139aa74e"
+                },
+                {
+                  "title": "The American Family: Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa6db"
+                },
+                {
+                  "title": "The American Family: Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7a88b83100139aa761"
+                },
+                {
+                  "title": "Anniversary Waltz",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/5fcea63d2fd74a0014ce68eb"
+                },
+                {
+                  "title": "Miracle In Columbus",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/613a845cd39390001302400d"
+                },
+                {
+                  "title": "The Play's The Thing",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa6fd"
+                },
+                {
+                  "title": "The Spirit Of Columbus",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa66b"
+                },
+                {
+                  "title": "The Blues, Brother",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa6b9"
+                },
+                {
+                  "title": "Read It And Weep (Part 1)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa5ff"
+                },
+                {
+                  "title": "Read It And Weep (Part 2)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa625"
+                },
+                {
+                  "title": "Quittin' Time (Aka Cinderella)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa67c"
+                },
+                {
+                  "title": "Spring Reminds Me",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7888b83100139aa69b"
+                },
+                {
+                  "title": "The Boys Next Door",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7a88b83100139aa73d"
+                },
+                {
+                  "title": "A Sign Of The Times",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7a88b83100139aa797"
+                },
+                {
+                  "title": "Return Of The Native",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/5fb2b82a06d1ad001a909c89"
+                },
+                {
+                  "title": "Father, Can You Spare A Dime?",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/6/episode/61295b7a88b83100139aa72c"
+                }
+              ]
+            },
+            {
+              "name": "Season 7",
+              "episodes": [
+                {
+                  "title": "It Happened One Night",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/63914959d9c17f00145a385b"
+                },
+                {
+                  "title": "Designing Woman",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/63922087753d210014217daa"
+                },
+                {
+                  "title": "Truckers",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/639221ea2da7ac00139b7723"
+                },
+                {
+                  "title": "Beyond Therapy",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/63922081753d210014217d0c"
+                },
+                {
+                  "title": "Heartstrings - Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/6392262165666e001482006e"
+                },
+                {
+                  "title": "Heartstrings - Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/63922bc1c619780013896993"
+                },
+                {
+                  "title": "Heartstrings - Part 3",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/63922d2bc619780013896a7a"
+                },
+                {
+                  "title": "Basic Training",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/639231624f35ef001369d934"
+                },
+                {
+                  "title": "Deja Vu",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/639231654f35ef001369d9c9"
+                },
+                {
+                  "title": "Nick's Best Friend",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/639232ca2515090013eb0193"
+                },
+                {
+                  "title": "Get Me to the Living Room on Time",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/638fc12668b55f001373169d"
+                },
+                {
+                  "title": "The Job Not Taken",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/638fc29368b55f00137320c9"
+                },
+                {
+                  "title": "The Wrecker's Ball",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/638fc3d34f35ef0013684187"
+                },
+                {
+                  "title": "My Best Friend's Girl",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/6392343565666e00148201ea"
+                },
+                {
+                  "title": "'Til Her Daddy Takes the T-Bird Away",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/63923b3d68b55f0013743ec3"
+                },
+                {
+                  "title": "Simon Says",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/63923b3968b55f0013743e5f"
+                },
+                {
+                  "title": "All in the Neighborhood - Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/638fc539f429ea001424449d"
+                },
+                {
+                  "title": "All in the Neighborhood - Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/639a275e501aab0013afa778"
+                },
+                {
+                  "title": "They Can't Take That Away From Me - Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/63923ca668b55f0013743fbf"
+                },
+                {
+                  "title": "They Can't Take That Away From Me - Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/639a275d501aab0013afa762"
+                },
+                {
+                  "title": "Rain Forests Keep Falling on My Head",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/63923ca968b55f0013744023"
+                },
+                {
+                  "title": "Wrap Around the Clock - Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/639916398ba71d0013e3f2ff"
+                },
+                {
+                  "title": "Wrap Around the Clock - Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/63923e09753d210014218108"
+                },
+                {
+                  "title": "Mr. Keaton Takes a Vacation",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/638fc6a7a8f5a40013c720c3"
+                },
+                {
+                  "title": "Alex Doesn't Live Here Anymore - Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/638fc972f1ac720013ba7839"
+                },
+                {
+                  "title": "Alex Doesn't Live Here Anymore - Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/5fac237a9d991c001a9d52d6/season/7/episode/638fcada65666e001480d7b0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Growing Pains",
+          "type": "series",
+          "image": "https://wwwimage-us.plutostatic.tv/thumbnails/photos/w1200-q80/pplcrn/ptvm/series/6744ad1071cc440013b9274e/poster16_9_1790637123300.jpg?format=webp",
+          "description": "The Seaver family of Long Island, with Alan Thicke, Joanna Kerns and Kirk Cameron (ABC, 1985–1992). All 7 seasons stream free with ads on Pluto TV.",
+          "seasons": [
+            {
+              "name": "Season 1",
+              "episodes": [
+                {
+                  "title": "Pilot Episode",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/6746275e3b8ac600134aa91a"
+                },
+                {
+                  "title": "Springsteen",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674627623b8ac600134aaa30"
+                },
+                {
+                  "title": "Jealousy",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674627673b8ac600134aac52"
+                },
+                {
+                  "title": "Carol's Article",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/6746276d3b8ac600134aae79"
+                },
+                {
+                  "title": "Superdad",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674627733b8ac600134ab12d"
+                },
+                {
+                  "title": "Mike's Madonna Story",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/6746277c3b8ac600134ab4f5"
+                },
+                {
+                  "title": "The Weekend Fantasy",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/6746277f3b8ac600134ab5e5"
+                },
+                {
+                  "title": "Slice Of Life",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674627853b8ac600134ab6fa"
+                },
+                {
+                  "title": "Carol's Crush",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674628c2321c190013a566a5"
+                },
+                {
+                  "title": "Dirt Bike",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674628c6321c190013a56847"
+                },
+                {
+                  "title": "Standardized Test",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674628c9321c190013a5695c"
+                },
+                {
+                  "title": "A Christmas Story",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674628cf321c190013a56c11"
+                },
+                {
+                  "title": "The Love Song Of M. Aaron Seaver",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674628d8321c190013a56fb6"
+                },
+                {
+                  "title": "First Blood",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674628db321c190013a570ca"
+                },
+                {
+                  "title": "Slice Of Life II",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674628e2321c190013a572fc"
+                },
+                {
+                  "title": "The Seavers Vs. The Cleavers",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674628e5321c190013a5749f"
+                },
+                {
+                  "title": "Charity Begins In The Home",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674628e8321c190013a575b2"
+                },
+                {
+                  "title": "Reputation",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674628eb321c190013a576c6"
+                },
+                {
+                  "title": "The Anniversary That Never Was",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674628f3321c190013a57999"
+                },
+                {
+                  "title": "Be A Man",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/674628f8321c190013a57ac3"
+                },
+                {
+                  "title": "Career Decision",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/67462a2a3b8ac600134ab918"
+                },
+                {
+                  "title": "Extra Lap",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/1/episode/67462a2d3b8ac600134aba27"
+                }
+              ]
+            },
+            {
+              "name": "Season 2",
+              "episodes": [
+                {
+                  "title": "Jason And The Cruisers",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462b91e835570013cb322a"
+                },
+                {
+                  "title": "Fast Times At Dewey High",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462b96e835570013cb3358"
+                },
+                {
+                  "title": "Long Day's Journey Into Night",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462b98e835570013cb33bc"
+                },
+                {
+                  "title": "Call Me",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462b9be835570013cb3421"
+                },
+                {
+                  "title": "Employee Of The Month",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462b9ee835570013cb3535"
+                },
+                {
+                  "title": "Dream Lover",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462ba3e835570013cb363e"
+                },
+                {
+                  "title": "Do You Believe In Magic?",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462babe835570013cb38a2"
+                },
+                {
+                  "title": "Jason's Rib",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462bafe835570013cb39b0"
+                },
+                {
+                  "title": "The Kid",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462bb2e835570013cb3ac5"
+                },
+                {
+                  "title": "Breakfast Club",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462bbbe835570013cb3bd9"
+                },
+                {
+                  "title": "Choices",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462cfa3b8ac600134adb81"
+                },
+                {
+                  "title": "Higher Education",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462cfd3b8ac600134add27"
+                },
+                {
+                  "title": "Some Enchanted Evening",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462d003b8ac600134ade3b"
+                },
+                {
+                  "title": "Thank You, Willie Nelson",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462d033b8ac600134adea0"
+                },
+                {
+                  "title": "Thank God It's Friday",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462d063b8ac600134adfae"
+                },
+                {
+                  "title": "My Brother, Myself",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462d0a3b8ac600134ae09e"
+                },
+                {
+                  "title": "Jimmy Durante Died For Your Sins",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462d103b8ac600134ae34e"
+                },
+                {
+                  "title": "Carnival",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462d133b8ac600134ae463"
+                },
+                {
+                  "title": "The Awful Truth",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462d163b8ac600134ae571"
+                },
+                {
+                  "title": "Born Free",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462d193b8ac600134ae685"
+                },
+                {
+                  "title": "The Long Goodbye",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462d223b8ac600134aea37"
+                },
+                {
+                  "title": "Confidentially Yours",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/2/episode/67462d253b8ac600134aebd8"
+                }
+              ]
+            },
+            {
+              "name": "Season 3",
+              "episodes": [
+                {
+                  "title": "Aloha (Part 1)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6744ad1571cc440013b928d2"
+                },
+                {
+                  "title": "Aloha (Part 2)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6744ad1271cc440013b9278f"
+                },
+                {
+                  "title": "Taking Care Of Business",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6744b583321c1900138c7b35"
+                },
+                {
+                  "title": "Not Necessarily The News",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6744b9ba882f6d0013048624"
+                },
+                {
+                  "title": "Michaelgate",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6744caa22678a5001472cb39"
+                },
+                {
+                  "title": "Big Brother Is Not Watching",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6744d042882f6d0013086b1f"
+                },
+                {
+                  "title": "A Star Is Born",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6747a8acb7ea5e0013a61cf0"
+                },
+                {
+                  "title": "Gone But Not Forgotten",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6744e3eac394bf0013fe3253"
+                },
+                {
+                  "title": "Who's Zoomin' Who?",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6744e825b7ea5e0013642f26"
+                },
+                {
+                  "title": "This Is Your Life",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6744eaf2c814a90013d0add4"
+                },
+                {
+                  "title": "Broadway Bound",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6744f631e10389001351885e"
+                },
+                {
+                  "title": "The Scarlet Letter",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6744fd3be835570013bff786"
+                },
+                {
+                  "title": "Reason To Live",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/674502da882f6d00130b1192"
+                },
+                {
+                  "title": "Nasty Habits",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/67450712a7fde50013b74f39"
+                },
+                {
+                  "title": "The Marrying Kind",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/67450cb2e103890013521629"
+                },
+                {
+                  "title": "State Of The Union",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/67450f84b7ea5e001365a85e"
+                },
+                {
+                  "title": "The Mom Who Knew Too Much",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/674513c4a7fde50013b797a9"
+                },
+                {
+                  "title": "Great Expectations",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/674517f28d00c6001409fe02"
+                },
+                {
+                  "title": "Dance Fever, Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/67451c2a2678a50014748163"
+                },
+                {
+                  "title": "Dance Fever, Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6745276a091e2400134bde1b"
+                },
+                {
+                  "title": "Bringing Up Baby",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/674539bb3b8ac6001340184e"
+                },
+                {
+                  "title": "Obscure Objects of Our Desire, Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6747a8beb7ea5e0013a61e19"
+                },
+                {
+                  "title": "Obscure Objects of Our Desire, Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6745f086321c1900139cdf4e"
+                },
+                {
+                  "title": "How The West Was Won, Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6745f3638d00c600141717a6"
+                },
+                {
+                  "title": "How The West Was Won, Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6745f78a091e240013783dae"
+                },
+                {
+                  "title": "Graduation Day",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/3/episode/6745fa5de835570013c9dd48"
+                }
+              ]
+            },
+            {
+              "name": "Season 4",
+              "episodes": [
+                {
+                  "title": "Fool For Love",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/67462fcdc394bf001314554b"
+                },
+                {
+                  "title": "Birth Of A Seaver",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/67463574321c190013a5b974"
+                },
+                {
+                  "title": "Family Ties, Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/674639a7e835570013cb5e75"
+                },
+                {
+                  "title": "Family Ties, Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/6746491db7ea5e00137b93a4"
+                },
+                {
+                  "title": "Guess Who's Coming To Dinner",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/67464c08b7ea5e00137ba59e"
+                },
+                {
+                  "title": "Homecoming Queen",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/6746545b8d00c600141c9f75"
+                },
+                {
+                  "title": "Nude Photos",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/674659ff3b8ac600134b8e34"
+                },
+                {
+                  "title": "Ben's First Kiss",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/67465e32c394bf001319ea1e"
+                },
+                {
+                  "title": "The Nanny",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/674661012678a500147dec3f"
+                },
+                {
+                  "title": "Mandingo",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/674666a8e1038900135a3e63"
+                },
+                {
+                  "title": "In Carol We Trust",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/674759eae835570013eca41c"
+                },
+                {
+                  "title": "Mom Of The Year",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/67475cb9e103890013600774"
+                },
+                {
+                  "title": "Semper Fidelis",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/674760f3321c190013afb202"
+                },
+                {
+                  "title": "Feet Of Clay",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/67476807e103890013672314"
+                },
+                {
+                  "title": "Anniversary From Hell",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/67476dc4e07f28001378f0e6"
+                },
+                {
+                  "title": "Fortunate Son",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/67478b22e07f280013792ecf"
+                },
+                {
+                  "title": "Double Standard",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/67478f5ae07f280013794bc5"
+                },
+                {
+                  "title": "The Recruiter",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/674794ff3b8ac600135972ad"
+                },
+                {
+                  "title": "Show Ninety (Who Knew?)",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/6747993871cc440013db03b4"
+                },
+                {
+                  "title": "Second Chance",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/67479d69c394bf001347f534"
+                },
+                {
+                  "title": "The Loooove Boat, Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/6747a30d091e24001391796d"
+                },
+                {
+                  "title": "The Loooove Boat, Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/4/episode/6747a741a7fde50013eb6a01"
+                }
+              ]
+            },
+            {
+              "name": "Season 5",
+              "episodes": [
+                {
+                  "title": "Anger With Love",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/67490b0c091e240013a9915b"
+                },
+                {
+                  "title": "Mike And Julie's Wedding",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674e3922321c190013f6f65e"
+                },
+                {
+                  "title": "Carol Meets The Real World",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674e3d5ae07f280013fc5f27"
+                },
+                {
+                  "title": "Fish Bait",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674e4192e103890013d950c7"
+                },
+                {
+                  "title": "Teach Me",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674e446aa7fde500133e7664"
+                },
+                {
+                  "title": "Carol's Papers",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/6761d575e0aa650013e9af67"
+                },
+                {
+                  "title": "Coughing Boy",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674e64bdc683af001394cd7c"
+                },
+                {
+                  "title": "The New Deal - Part I",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674e6bc28d00c6001483bcf4"
+                },
+                {
+                  "title": "The New Deal - Part II",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674e6ffae07f280013015462"
+                },
+                {
+                  "title": "Paper Route",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674e7b3a71cc4400134327ba"
+                },
+                {
+                  "title": "Five Grand",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f34dac814a900138462f6"
+                },
+                {
+                  "title": "Carol's Promotion",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f3911e07f28001319be0c"
+                },
+                {
+                  "title": "Ben and Mike's Excellent Adventure",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f3ebac814a9001384704a"
+                },
+                {
+                  "title": "The Triangle",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f42eae835570013341a28"
+                },
+                {
+                  "title": "The Return of the Triangle",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f488ae103890013e1e3bb"
+                },
+                {
+                  "title": "The Home Show",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f4b62c814a9001384ae36"
+                },
+                {
+                  "title": "Jason vs. Maggie",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f4e38321c19001304a166"
+                },
+                {
+                  "title": "Mike, Kate And Julie",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f53d2321c19001304a67a"
+                },
+                {
+                  "title": "Mike the Teacher",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f6349091e240013e5456e"
+                },
+                {
+                  "title": "Carol In Jail",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f72bea7fde5001353ceb9"
+                },
+                {
+                  "title": "Maggie's Dream",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f75922678a50014f1769a"
+                },
+                {
+                  "title": "Ben Cheats",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f79c23b8ac60013ad67f3"
+                },
+                {
+                  "title": "Mike the Director",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f7dfbe07f2800131c1076"
+                },
+                {
+                  "title": "Weekend at Mike's",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f80ca8d00c60014a2786d"
+                },
+                {
+                  "title": "Ben's Movie",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f89403b8ac60013ad8a23"
+                },
+                {
+                  "title": "Where There's a Will",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/5/episode/674f8d75c814a9001389ee0e"
+                }
+              ]
+            },
+            {
+              "name": "Season 6",
+              "episodes": [
+                {
+                  "title": "Mike's Choice",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/6744d47ab7ea5e001363cbba"
+                },
+                {
+                  "title": "Midnight Cowboy",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/6744d7423b8ac600133c5946"
+                },
+                {
+                  "title": "Roommates",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/6745c65b3b8ac6001342049e"
+                },
+                {
+                  "title": "Daddy Mike",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/6745c9263b8ac600134215a2"
+                },
+                {
+                  "title": "Ben's Sure Thing",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/6746124871cc440013c5e90b"
+                },
+                {
+                  "title": "Jason Flirts, Maggie Hurts",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/674617e2321c190013a54516"
+                },
+                {
+                  "title": "Happy Halloween, Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/67464eba091e2400137fbba6"
+                },
+                {
+                  "title": "Happy Halloween, Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/674652f1b7ea5e00137bbee8"
+                },
+                {
+                  "title": "Let's Go Europe, Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/674744d63b8ac60013580cbc"
+                },
+                {
+                  "title": "Let's Go Europe, Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/674760fa321c190013afb4a5"
+                },
+                {
+                  "title": "Let's Go Europe, Part 3",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/67476692882f6d0013482a48"
+                },
+                {
+                  "title": "Divorce Story",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/67476801e1038900136720ff"
+                },
+                {
+                  "title": "The World According To Chrissy",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/67477a43091e240013912fca"
+                },
+                {
+                  "title": "How Could I Leave Her Behind?",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/67477e7ae835570013ed03b1"
+                },
+                {
+                  "title": "Like Father, Like Son",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/6747814a71cc440013dacc75"
+                },
+                {
+                  "title": "Ben's Rap Group",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/67478c89e1038900136799e9"
+                },
+                {
+                  "title": "Eddie, We Hardly Knew Ye",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/67478df2a7fde50013e50ca1"
+                },
+                {
+                  "title": "Maggie Seaver's 'The Meaning Of Life'",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/67478f5de07f280013794d67"
+                },
+                {
+                  "title": "All The World Is A Stage",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/6747aa1171cc440013db2367"
+                },
+                {
+                  "title": "Not With My Carol You Don't",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/6747b55bb7ea5e0013a63115"
+                },
+                {
+                  "title": "Meet The Seavers",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/6747b98a882f6d00134e6ebf"
+                },
+                {
+                  "title": "Carol's Carnival",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/6747bc5aa7fde50013eb8e45"
+                },
+                {
+                  "title": "Home Schooling",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/6748ae40c394bf00136782d8"
+                },
+                {
+                  "title": "Viva Las Vegas",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/6/episode/6748b272c814a90013157694"
+                }
+              ]
+            },
+            {
+              "name": "Season 7",
+              "episodes": [
+                {
+                  "title": "Back To School",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/674897bae835570013f39c3a"
+                },
+                {
+                  "title": "Stop, Luke, And Listen",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/6748b544c394bf001367ab57"
+                },
+                {
+                  "title": "In Vino Veritas",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/6748bdb5c814a9001315859f"
+                },
+                {
+                  "title": "Paper Tigers",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/6748bf1cc814a90013158b67"
+                },
+                {
+                  "title": "The Young And The Homeless",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/6748c1edb7ea5e0013c593db"
+                },
+                {
+                  "title": "Jason Sings The Blues",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/6748d1642678a50014a43b5c"
+                },
+                {
+                  "title": "The Kid's Still Got It",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/6748c4c5c814a9001315aa7d"
+                },
+                {
+                  "title": "There Must Be A Pony",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/6748c8f98d00c60014374b4d"
+                },
+                {
+                  "title": "The Big Fix",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/6748cd32a7fde50013f84b0c"
+                },
+                {
+                  "title": "Home Malone",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/6748cffac814a9001315d2ce"
+                },
+                {
+                  "title": "Bad Dad Cafe",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/6749f749882f6d00137aa98f"
+                },
+                {
+                  "title": "B=Mc2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/6749f8b8a7fde500131a8a63"
+                },
+                {
+                  "title": "It's Not Easy Being Green",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/6749fa24c814a9001330d1eb"
+                },
+                {
+                  "title": "The Call Of The Wild",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/6749fce92678a50014acdbd1"
+                },
+                {
+                  "title": "Honest Abe",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/674a082ae835570013fb6cd8"
+                },
+                {
+                  "title": "Vicious Cycle",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/674a099171cc440013fef150"
+                },
+                {
+                  "title": "Ménage À Luke",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/674a0c62a7fde500131aadab"
+                },
+                {
+                  "title": "Five Fingers Of Ben",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/674a0dcce835570013fb8369"
+                },
+                {
+                  "title": "Don't Go Changin'",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/674a288571cc440013000790"
+                },
+                {
+                  "title": "The Truck Stops Here",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/674a29e9e10389001397c978"
+                },
+                {
+                  "title": "Maggie's Brilliant Career",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/674a29ede10389001397cb19"
+                },
+                {
+                  "title": "The Wrath Of Con Ed",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/674a2e22c814a90013313cc7"
+                },
+                {
+                  "title": "The Last Picture Show, Part 1",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/674a2f8a71cc440013001b17"
+                },
+                {
+                  "title": "The Last Picture Show, Part 2",
+                  "type": "app",
+                  "package": "tv.pluto.android",
+                  "url": "https://pluto.tv/us/on-demand/series/6744ad1071cc440013b9274e/season/7/episode/674a3259e07f280013ad0e14"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
