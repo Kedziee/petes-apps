@@ -1262,6 +1262,13 @@
       "name": "Movies",
       "items": [
         {
+          "title": "Neo Tokyo (1987)",
+          "type": "video",
+          "url": "https:\/\/archive.org\/download\/neo-tokyo-dub\/Neo_Tokyo_%28Dub%29.mp4",
+          "image": "https:\/\/cdn.myanimelist.net\/images\/anime\/6\/18685.jpg",
+          "description": "Madhouse anthology (about 50 min, English dub): Rintaro's Labyrinth Labyrinthos, Yoshiaki Kawajiri's Running Man, and Katsuhiro Otomo's Construction Cancellation Order."
+        },
+        {
           "title": "Lensman (1984)",
           "type": "video",
           "url": "https:\/\/archive.org\/download\/lensman-eng\/Lensman%20-%20Eng.mp4",
@@ -1331,13 +1338,6 @@
               ]
             }
           ]
-        },
-        {
-          "title": "Neo Tokyo (1987)",
-          "type": "video",
-          "url": "https:\/\/archive.org\/download\/neo-tokyo-dub\/Neo_Tokyo_%28Dub%29.mp4",
-          "image": "https:\/\/cdn.myanimelist.net\/images\/anime\/6\/18685.jpg",
-          "description": "Madhouse anthology (about 50 min, English dub): Rintaro's Labyrinth Labyrinthos, Yoshiaki Kawajiri's Running Man, and Katsuhiro Otomo's Construction Cancellation Order."
         },
         {
           "title": "Dragon's Heaven (1988)",
