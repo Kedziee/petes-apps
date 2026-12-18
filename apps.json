@@ -1,0 +1,66 @@
+{
+  "build": "32",
+  "built": "Dec 18, 2026 03:58 PM CT",
+  "apps": [
+    {
+      "id": "earthcamdream",
+      "name": "EarthCam Live",
+      "description": "Live EarthCam screensaver for Android TV / Shield (rotates the 3 Skydeck Chicago cams every 10 min) with a small NWS weather radar loop in the corner. Open the app for Watch now and settings.",
+      "platforms": [
+        "tv"
+      ],
+      "apk": "earthcamdream.apk",
+      "size_kb": 25
+    },
+    {
+      "id": "forcelandscape",
+      "name": "Force Landscape",
+      "description": "Forces landscape rotation system-wide (great for Phone Link mirroring). Quick Settings tile included.",
+      "platforms": [
+        "phone"
+      ],
+      "apk": "forcelandscape.apk",
+      "size_kb": 13
+    },
+    {
+      "id": "greenbinadd",
+      "name": "Green Bin: Add",
+      "description": "Phone share button for The Green Bin. Share any link to 'Green Bin: find it' (Claude finds the full movie or show) or 'Green Bin: add page' (adds the web page right away).",
+      "platforms": [
+        "phone"
+      ],
+      "apk": "greenbinadd.apk",
+      "size_kb": 27
+    },
+    {
+      "id": "mediahub",
+      "name": "The Green Bin",
+      "description": "Your own TV channel guide: rows of shows, movies, YouTube, streams, websites and apps, pulled live from your online library over a soft landscape. Tell Claude what to add.",
+      "platforms": [
+        "tv"
+      ],
+      "apk": "mediahub.apk",
+      "size_kb": 68
+    },
+    {
+      "id": "retroarcade",
+      "name": "Retro Arcade",
+      "description": "Browse and play thousands of retro arcade, console, and DOS games from the Internet Archive with a controller or remote.",
+      "platforms": [
+        "tv"
+      ],
+      "apk": "retroarcade.apk",
+      "size_kb": 32
+    },
+    {
+      "id": "skydeckwest",
+      "name": "Skydeck West",
+      "description": "Live screensaver of the Skydeck Chicago West View cam for Android TV / Shield. Open the app for Watch now.",
+      "platforms": [
+        "tv"
+      ],
+      "apk": "skydeckwest.apk",
+      "size_kb": 24
+    }
+  ]
+}
