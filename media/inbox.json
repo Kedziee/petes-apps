@@ -1,20 +1,5 @@
 {
-  "pending": [
-    {
-      "id": "1797824645724",
-      "url": "https://archive.org/details/the-return-of-the-king-1980-rankinbass_202209",
-      "text": "https://archive.org/details/the-return-of-the-king-1980-rankinbass_202209",
-      "from": "phone",
-      "added": "2026-12-21T03:44:05Z"
-    },
-    {
-      "id": "1797824663641",
-      "url": "https://archive.org/details/TheHiFiHobbitV2",
-      "text": "https://archive.org/details/TheHiFiHobbitV2",
-      "from": "phone",
-      "added": "2026-12-21T03:44:23Z"
-    }
-  ],
+  "pending": [],
   "log": [
     {
       "time": "2026-12-20T09:08:53Z",
@@ -64,6 +49,20 @@
       "result": "skipped",
       "title": "The Return of the King (1980)",
       "note": "same X post shared again; no free legal source"
+    },
+    {
+      "time": "2026-12-21T06:10:20Z",
+      "url": "https://archive.org/details/the-return-of-the-king-1980-rankinbass_202209",
+      "result": "skipped",
+      "title": "The Return of the King (1980)",
+      "note": "no free legal source: Warner Bros. sells it on disc, not streaming in the US as of Dec 20, 2026, and nothing found says it's public domain. archive.org: this link looks like a fan upload going by its name (page couldn't be opened this run)"
+    },
+    {
+      "time": "2026-12-21T06:10:20Z",
+      "url": "https://archive.org/details/TheHiFiHobbitV2",
+      "result": "skipped",
+      "title": "The Hobbit (1977)",
+      "note": "went by the link name only (archive.org page couldn't be opened this run); looks like a fan version of the 1977 cartoon, which Warner Bros. sells and nothing found says is public domain. No free stream; on HBO Max, or rent about $4 (as of Nov 2026)"
     }
   ]
 }
