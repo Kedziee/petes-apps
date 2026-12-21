@@ -2,15 +2,15 @@
   "pending": [
     {
       "id": "1797824645724",
-      "url": "https:\/\/archive.org\/details\/the-return-of-the-king-1980-rankinbass_202209",
-      "text": "https:\/\/archive.org\/details\/the-return-of-the-king-1980-rankinbass_202209",
+      "url": "https://archive.org/details/the-return-of-the-king-1980-rankinbass_202209",
+      "text": "https://archive.org/details/the-return-of-the-king-1980-rankinbass_202209",
       "from": "phone",
       "added": "2026-12-21T03:44:05Z"
     },
     {
       "id": "1797824663641",
-      "url": "https:\/\/archive.org\/details\/TheHiFiHobbitV2",
-      "text": "https:\/\/archive.org\/details\/TheHiFiHobbitV2",
+      "url": "https://archive.org/details/TheHiFiHobbitV2",
+      "text": "https://archive.org/details/TheHiFiHobbitV2",
       "from": "phone",
       "added": "2026-12-21T03:44:23Z"
     }
@@ -18,49 +18,49 @@
   "log": [
     {
       "time": "2026-12-20T09:08:53Z",
-      "url": "https:\/\/www.tiktok.com\/t\/ZPFy1Lg9E\/",
+      "url": "https://www.tiktok.com/t/ZPFy1Lg9E/",
       "result": "skipped",
-      "title": "tiktok.com\/t\/ZPFy1Lg9E\/",
-      "note": "couldn't tell what movie\/show this is (TikTok link couldn't be opened and no caption was shared; reshare with the title in the text)"
+      "title": "tiktok.com/t/ZPFy1Lg9E/",
+      "note": "couldn't tell what movie/show this is (TikTok link couldn't be opened and no caption was shared; reshare with the title in the text)"
     },
     {
       "time": "2026-12-20T09:08:53Z",
-      "url": "https:\/\/www.tiktok.com\/t\/ZPFy1MREW\/",
+      "url": "https://www.tiktok.com/t/ZPFy1MREW/",
       "result": "skipped",
-      "title": "tiktok.com\/t\/ZPFy1MREW\/",
-      "note": "couldn't tell what movie\/show this is (TikTok link couldn't be opened and no caption was shared; reshare with the title in the text)"
+      "title": "tiktok.com/t/ZPFy1MREW/",
+      "note": "couldn't tell what movie/show this is (TikTok link couldn't be opened and no caption was shared; reshare with the title in the text)"
     },
     {
       "time": "2026-12-21T03:34:06Z",
-      "url": "https:\/\/x.com\/nevolemcveklu\/status\/2134694028872736957\/video\/1?a=4KaB0YXsCfavRfHLlKo&s=09",
-      "result": "skipped",
-      "title": "The Return of the King (1980)",
-      "note": "no free legal source (not streaming anywhere in the US as of Dec 20, 2026; DVD\/Blu-ray only)"
-    },
-    {
-      "time": "2026-12-21T03:34:06Z",
-      "url": "https:\/\/x.com\/nevolemcveklu\/status\/2134694028872736957\/video\/1?a=5YsvzZt86ghJ_g-TtjA&s=09",
+      "url": "https://x.com/nevolemcveklu/status/2134694028872736957/video/1?a=4KaB0YXsCfavRfHLlKo&s=09",
       "result": "skipped",
       "title": "The Return of the King (1980)",
-      "note": "same X post shared again; no free legal source"
+      "note": "no free legal source (not streaming in the US as of Dec 20, 2026; archive.org: only fan uploads of a copyrighted film; on DVD/Blu-ray)"
     },
     {
       "time": "2026-12-21T03:34:06Z",
-      "url": "https:\/\/x.com\/nevolemcveklu\/status\/2134694028872736957?a=8Tg4khmmO4JEwjksBSY&s=09",
+      "url": "https://x.com/nevolemcveklu/status/2134694028872736957/video/1?a=5YsvzZt86ghJ_g-TtjA&s=09",
       "result": "skipped",
       "title": "The Return of the King (1980)",
       "note": "same X post shared again; no free legal source"
     },
     {
       "time": "2026-12-21T03:34:06Z",
-      "url": "https:\/\/x.com\/nevolemcveklu\/status\/2134694028872736957?a=bviCy_pP1-dZG6xScxw&s=09",
+      "url": "https://x.com/nevolemcveklu/status/2134694028872736957?a=8Tg4khmmO4JEwjksBSY&s=09",
       "result": "skipped",
       "title": "The Return of the King (1980)",
       "note": "same X post shared again; no free legal source"
     },
     {
       "time": "2026-12-21T03:34:06Z",
-      "url": "https:\/\/x.com\/nevolemcveklu\/status\/2134694028872736957?a=VSiSyjcVTz3zhxmx29w&s=19",
+      "url": "https://x.com/nevolemcveklu/status/2134694028872736957?a=bviCy_pP1-dZG6xScxw&s=09",
+      "result": "skipped",
+      "title": "The Return of the King (1980)",
+      "note": "same X post shared again; no free legal source"
+    },
+    {
+      "time": "2026-12-21T03:34:06Z",
+      "url": "https://x.com/nevolemcveklu/status/2134694028872736957?a=VSiSyjcVTz3zhxmx29w&s=19",
       "result": "skipped",
       "title": "The Return of the King (1980)",
       "note": "same X post shared again; no free legal source"
