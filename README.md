@@ -23,6 +23,10 @@ scripts/build_site.py     generates the app list page
 | mediahub | The Green Bin (Media Hub) |
 | greenbinadd | Green Bin: Add (phone share button) |
 
+## Web pages
+Everything in `web/` is copied as is to the site.
+- `web/swg/`: Imperial quest line for SWG Legends, https://kedziee.github.io/petes-apps/swg/
+
 ## The Green Bin (Media Hub) library
 `media/library.json` is the online library the **The Green Bin** TV app (app id `mediahub`) reads at launch (and on Refresh).
 Editing it does not rebuild the apps. Item `type`: `youtube`, `video` (direct .m3u8/.mp4 stream),

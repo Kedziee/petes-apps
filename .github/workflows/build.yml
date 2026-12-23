@@ -49,6 +49,10 @@ jobs:
             done
           fi
 
+      - name: Copy plain web pages from web/
+        run: |
+          if [ -d web ]; then cp -r web/. site/; fi
+
       - name: Publish APKs and page to the apk branch
         run: |
           cd site
